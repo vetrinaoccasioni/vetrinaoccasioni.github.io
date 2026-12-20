@@ -1,0 +1,120 @@
+// Annunci degli utenti registrati (Firebase Firestore, raccolta "annunci").
+// - Pagina pubblica.html: chi è registrato può inviare il suo annuncio;
+//   entra con stato "attesa" e viene pubblicato solo dopo l'approvazione del gestore.
+// - Pagina account.html: elenco "I miei annunci" con lo stato di ciascuno.
+// - Home: sezione "Ultimi annunci" con i soli annunci approvati.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, query, where, orderBy, limit,
+  getDocs, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const cfg = window.FIREBASE_CONFIG || {};
+if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
+  const app = initializeApp(cfg);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  // --- Home: ultimi annunci approvati ---
+  const ultimi = document.getElementById("ultimi-annunci");
+  if (ultimi) {
+    (async () => {
+      try {
+        const q = query(collection(db, "annunci"),
+          where("stato", "==", "approvato"), orderBy("creato", "desc"), limit(12));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          ultimi.innerHTML = '<div class="segnaposto"><p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>' +
+            '<p>Registrati e pubblica il tuo annuncio da solo, oppure mandacelo su Messenger o via email e lo pubblichiamo noi gratis: <a href="pubblica.html">scopri come fare</a>.</p></div>';
+          return;
+        }
+        let html = '<div class="griglia-categorie">';
+        snap.forEach((d) => {
+          const a = d.data();
+          html += '<div class="riquadro"><h3>' + esc(a.titolo) + '</h3><p>' +
+            esc(a.descrizione) + '</p><p><strong>' + esc(a.prezzo) + '</strong> · ' +
+            esc(a.zona) + ' · ' + esc(a.categoria) + '</p></div>';
+        });
+        ultimi.innerHTML = html + "</div>";
+      } catch (e) {
+        ultimi.innerHTML = '<div class="segnaposto"><p>La vetrina è appena partita: mandaci il tuo annuncio su Messenger o via email e lo pubblichiamo gratis: <a href="pubblica.html">scopri come fare</a>.</p></div>';
+      }
+    })();
+  }
+
+  // --- Account: i miei annunci ---
+  const miei = document.getElementById("miei-annunci");
+  if (miei) {
+    onAuthStateChanged(auth, async (u) => {
+      if (!u) { miei.innerHTML = ""; return; }
+      try {
+        const q = query(collection(db, "annunci"),
+          where("uid", "==", u.uid), orderBy("creato", "desc"));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          miei.innerHTML = "<p>Non hai ancora inviato annunci. <a href=\"pubblica.html\">Pubblica il primo</a>.</p>";
+          return;
+        }
+        let html = "<ul class='elenco'>";
+        snap.forEach((d) => {
+          const a = d.data();
+          const stato = a.stato === "approvato" ? "Pubblicato"
+            : a.stato === "attesa" ? "In attesa di approvazione" : a.stato;
+          html += "<li><strong>" + esc(a.titolo) + "</strong> — " + esc(stato) + "</li>";
+        });
+        miei.innerHTML = html + "</ul>";
+      } catch (e) {
+        miei.innerHTML = "<p>Impossibile caricare i tuoi annunci al momento.</p>";
+      }
+    });
+  }
+
+  // --- Pubblica: modulo per gli utenti registrati ---
+  const form = document.getElementById("form-annuncio");
+  if (form) {
+    const avviso = document.getElementById("avviso-login");
+    onAuthStateChanged(auth, (u) => {
+      if (u) {
+        form.style.display = "block";
+        if (avviso) avviso.style.display = "none";
+      } else {
+        form.style.display = "none";
+        if (avviso) avviso.style.display = "block";
+      }
+    });
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const u = auth.currentUser;
+      if (!u) return;
+      const msg = document.getElementById("annuncio-msg");
+      try {
+        await addDoc(collection(db, "annunci"), {
+          titolo: document.getElementById("an-titolo").value.trim(),
+          categoria: document.getElementById("an-categoria").value,
+          descrizione: document.getElementById("an-descrizione").value.trim(),
+          prezzo: document.getElementById("an-prezzo").value.trim(),
+          zona: document.getElementById("an-zona").value.trim(),
+          uid: u.uid,
+          email: u.email,
+          stato: "attesa",
+          creato: serverTimestamp()
+        });
+        form.reset();
+        msg.textContent = "Annuncio inviato! Lo pubblichiamo dopo una breve verifica del gestore.";
+        msg.className = "auth-msg ok";
+        msg.style.display = "block";
+      } catch (e) {
+        msg.textContent = "Invio non riuscito: riprova tra poco.";
+        msg.className = "auth-msg errore";
+        msg.style.display = "block";
+      }
+    });
+  }
+}

@@ -6,6 +6,7 @@
 <title>Pubblica un annuncio — Vetrina Occasioni Termini Imerese</title>
 <meta name="description" content="Come pubblicare gratis un annuncio sulla Vetrina Occasioni Termini Imerese: cosa scrivere, dove inviarlo (Messenger o email contatti@vetrina2027.it) e le regole base.">
 <link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
 </head>
 <body>
 <header>
@@ -18,12 +19,43 @@
       <li><a href="pubblica.html">Pubblica un annuncio</a></li>
       <li><a href="chi-siamo.html">Chi siamo</a></li>
       <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
     </ul>
   </nav>
 </header>
 <main>
   <h1>Pubblica il tuo annuncio, gratis</h1>
-  <p>Non serve registrarsi: prepari il testo dell'annuncio, ce lo mandi e lo pubblichiamo noi sulla vetrina e sulla Pagina Facebook. La pubblicazione è <strong>gratuita</strong>.</p>
+  <p>Hai due modi, entrambi <strong>gratuiti</strong>: se sei registrato puoi <strong>pubblicare da solo</strong> con il modulo qui sotto (l'annuncio va online dopo la verifica del gestore), oppure prepari il testo e ce lo mandi su Messenger o via email e lo pubblichiamo noi.</p>
+
+  <h2>Pubblica da solo (utenti registrati)</h2>
+  <p id="avviso-login">Per usare il modulo devi prima <a href="account.html">accedere o registrarti</a>: è gratis e richiede un minuto.</p>
+  <form id="form-annuncio" class="auth-box" style="display:none">
+    <label>Titolo dell'annuncio
+      <input type="text" id="an-titolo" required maxlength="80" placeholder="Es. Divano 3 posti come nuovo">
+    </label>
+    <label>Categoria
+      <select id="an-categoria" required>
+        <option value="Casa e arredamento">Casa e arredamento</option>
+        <option value="Elettronica e telefoni">Elettronica e telefoni</option>
+        <option value="Auto, moto e ricambi">Auto, moto e ricambi</option>
+        <option value="Lavoro e servizi">Lavoro e servizi</option>
+        <option value="Animali e accessori">Animali e accessori</option>
+        <option value="Varie e collezionismo">Varie e collezionismo</option>
+      </select>
+    </label>
+    <label>Descrizione
+      <textarea id="an-descrizione" required rows="4" maxlength="600" placeholder="Cosa vendi o offri, condizioni, eventuali difetti"></textarea>
+    </label>
+    <label>Prezzo
+      <input type="text" id="an-prezzo" required maxlength="30" placeholder="Es. 120 € oppure Trattabile">
+    </label>
+    <label>Zona
+      <input type="text" id="an-zona" required maxlength="50" placeholder="Es. Termini Imerese">
+    </label>
+    <button type="submit" class="pulsante">Invia l'annuncio</button>
+    <p class="nota">L'annuncio entra in attesa e viene pubblicato dopo la verifica del gestore. Per le foto e per farti contattare dagli interessati, il canale resta Messenger della Pagina Facebook. Puoi seguire lo stato dei tuoi annunci in <a href="account.html">Il mio account</a>.</p>
+  </form>
+  <p id="annuncio-msg" class="auth-msg" style="display:none"></p>
 
   <h2>Cosa scrivere nell'annuncio</h2>
   <ul class="elenco">
@@ -55,5 +87,7 @@
   <p>Vetrina Occasioni Termini Imerese — annunci locali gestiti da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
   <p>Email: <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> · <a href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Pagina Facebook</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="annunci.js"></script>
 </body>
 </html>

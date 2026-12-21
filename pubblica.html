@@ -4,20 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/webp" href="logo.webp">
-<title>Pubblica un annuncio — Vetrina Occasioni Termini Imerese</title>
-<meta name="description" content="Come pubblicare gratis un annuncio sulla Vetrina Occasioni Termini Imerese: cosa scrivere, dove inviarlo (Messenger o email contatti@vetrina2027.it) e le regole base.">
-<link rel="stylesheet" href="style.css">
+<title>Pubblica un annuncio — Vetrina Occasioni</title>
+<meta name="description" content="Come pubblicare gratis un annuncio sulla Vetrina Occasioni: cosa scrivere, dove inviarlo (Messenger o email contatti@vetrina2027.it) e le regole base.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 <script src="firebase-config.js"></script>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pubblica un annuncio — Vetrina Occasioni Termini Imerese">
-  <meta property="og:description" content="Come pubblicare gratis un annuncio sulla Vetrina Occasioni Termini Imerese: cosa scrivere, dove inviarlo (Messenger o email contatti@vetrina2027.it) e le regole base.">
+  <meta property="og:title" content="Pubblica un annuncio — Vetrina Occasioni">
+  <meta property="og:description" content="Come pubblicare gratis un annuncio sulla Vetrina Occasioni: cosa scrivere, dove inviarlo (Messenger o email contatti@vetrina2027.it) e le regole base.">
   <meta property="og:url" content="https://vetrinaoccasioni.site/pubblica.html">
   <meta property="og:image" content="https://vetrinaoccasioni.site/logo.webp">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header>
-  <p class="nome-sito">Vetrina Occasioni Termini Imerese</p>
+  <p class="nome-sito">Vetrina Occasioni</p>
   <p class="sottotitolo">Annunci di compra/vendita e servizi locali a Termini Imerese e dintorni</p>
   <nav>
     <ul>
@@ -30,6 +31,14 @@
     </ul>
   </nav>
 </header>
+<section class="ricerca">
+  <form id="cerca-form" class="cerca-box" autocomplete="off">
+    <input type="search" id="cerca-input" placeholder="Cerca nel sito… (es. casa, auto, lavoro)" aria-label="Cerca nel sito">
+    <button type="submit" aria-label="Cerca"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="16" y1="16" x2="21.5" y2="21.5"></line></svg></button>
+    <div id="cerca-risultati" class="cerca-risultati"></div>
+  </form>
+</section>
+<script src="cerca.js" defer></script>
 <main>
   <h1>Pubblica il tuo annuncio, gratis</h1>
   <p>Hai due modi, entrambi <strong>gratuiti</strong>: se sei registrato puoi <strong>pubblicare da solo</strong> con il modulo qui sotto (l'annuncio va online dopo la verifica del gestore), oppure prepari il testo e ce lo mandi su Messenger o via email e lo pubblichiamo noi.</p>
@@ -76,8 +85,8 @@
 
   <h2>Dove inviare l'annuncio</h2>
   <ul class="elenco">
-    <li><strong>Messenger</strong>: scrivi alla Pagina Facebook <a href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">«Vetrina Occasioni Termini Imerese»</a> — è il canale più veloce, e gli interessati ti risponderanno lì.</li>
-    <li><strong>Email</strong>: scrivi a <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> allegando le foto.</li>
+    <li><strong>Messenger</strong>: scrivi alla Pagina Facebook <a href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">«Vetrina Occasioni»</a> — è il canale più veloce, e gli interessati ti risponderanno lì.</li>
+    <li><strong>Email</strong>: usa il bottone «Scrivimi via email» in fondo alla pagina, allegando le foto.</li>
   </ul>
   <p>Dopo la pubblicazione, chi è interessato ti contatta su Messenger: trattativa, pagamento e scambio li gestisci direttamente tu.</p>
 
@@ -91,8 +100,9 @@
   </ul>
 </main>
 <footer>
-  <p>Vetrina Occasioni Termini Imerese — annunci locali gestiti da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
-  <p>Email: <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> · <a href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Pagina Facebook</a> · <a href="privacy.html">Privacy</a></p>
+  <p>Vetrina Occasioni — annunci locali gestiti da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni%20da%20Vetrina%20Occasioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Pagina Facebook</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 <script type="module" src="auth.js"></script>
 <script type="module" src="annunci.js"></script>

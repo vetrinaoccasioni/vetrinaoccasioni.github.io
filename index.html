@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vetrina Occasioni Termini Imerese — Annunci di compra/vendita e servizi locali</title>
-<meta name="description" content="Vetrina Occasioni Termini Imerese: annunci gratuiti di compra/vendita e servizi locali a Termini Imerese e dintorni. Mandi l'annuncio su Messenger o via email, lo pubblichiamo noi gratis.">
-<link rel="stylesheet" href="style.css">
+<title>Vetrina Occasioni — Annunci di compra/vendita e servizi locali</title>
+<meta name="description" content="Vetrina Occasioni: annunci gratuiti di compra/vendita e servizi locali a Termini Imerese e dintorni. Mandi l'annuncio su Messenger o via email, lo pubblichiamo noi gratis.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 <script src="firebase-config.js"></script>
-<link rel="icon" type="image/webp" href="logo.webp">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Vetrina Occasioni Termini Imerese — Annunci di compra/vendita e servizi locali">
-<meta property="og:description" content="Vetrina Occasioni Termini Imerese: annunci gratuiti di compra/vendita e servizi locali a Termini Imerese e dintorni. Mandi l'annuncio su Messenger o via email, lo pubblichiamo noi gratis.">
-<meta property="og:url" content="https://vetrinaoccasioni.site/">
-<meta property="og:image" content="https://vetrinaoccasioni.site/logo.webp">
-<meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vetrina Occasioni — Annunci di compra/vendita e servizi locali">
+  <meta property="og:description" content="Vetrina Occasioni: annunci gratuiti di compra/vendita e servizi locali a Termini Imerese e dintorni. Mandi l&#x27;annuncio su Messenger o via email, lo pubblichiamo noi gratis.">
+  <meta property="og:url" content="https://vetrinaoccasioni.site/">
+  <meta property="og:image" content="https://vetrinaoccasioni.site/logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header>
-<img src="logo.webp" alt="Logo Vetrina Occasioni Termini Imerese" style="display:block;margin:10px auto;max-width:200px;height:auto">
-  <p class="nome-sito">Vetrina Occasioni Termini Imerese</p>
+  <img src="logo.webp" alt="Logo Vetrina Occasioni" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Vetrina Occasioni</p>
   <p class="sottotitolo">Annunci di compra/vendita e servizi locali a Termini Imerese e dintorni</p>
   <nav>
     <ul>
@@ -31,9 +32,17 @@
     </ul>
   </nav>
 </header>
+<section class="ricerca">
+  <form id="cerca-form" class="cerca-box" autocomplete="off">
+    <input type="search" id="cerca-input" placeholder="Cerca nel sito… (es. casa, auto, lavoro)" aria-label="Cerca nel sito">
+    <button type="submit" aria-label="Cerca"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="16" y1="16" x2="21.5" y2="21.5"></line></svg></button>
+    <div id="cerca-risultati" class="cerca-risultati"></div>
+  </form>
+</section>
+<script src="cerca.js" defer></script>
 <main>
-  <h1>La vetrina degli annunci di Termini Imerese</h1>
-  <p>Benvenuto su <strong>Vetrina Occasioni Termini Imerese</strong>: qui trovi annunci di compra e vendita di oggetti nuovi e usati e offerte di servizi locali, a Termini Imerese e nei paesi vicini. Puoi <strong>registrarti gratis e pubblicare il tuo annuncio da solo</strong>, oppure mandarcelo su Messenger o via email e lo pubblichiamo noi: in entrambi i casi è <strong>gratis</strong> e ogni annuncio viene controllato dal gestore prima di andare online.</p>
+  <h1>La vetrina degli annunci</h1>
+  <p>Benvenuto su <strong>Vetrina Occasioni</strong>: qui trovi annunci di compra e vendita di oggetti nuovi e usati e offerte di servizi locali, a Termini Imerese e nei paesi vicini. Puoi <strong>registrarti gratis e pubblicare il tuo annuncio da solo</strong>, oppure mandarcelo su Messenger o via email e lo pubblichiamo noi: in entrambi i casi è <strong>gratis</strong> e ogni annuncio viene controllato dal gestore prima di andare online.</p>
 
   <h2>Categorie</h2>
   <div class="griglia-categorie">
@@ -68,7 +77,7 @@
   <div class="passaggi">
     <div class="passaggio">
       <span class="numero">1</span>
-      <p><strong>Mandi l'annuncio</strong> su Messenger della Pagina oppure via email a <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a>, con foto, descrizione e prezzo.</p>
+      <p><strong>Mandi l'annuncio</strong> su Messenger della Pagina oppure con il bottone email in fondo alla pagina, con foto, descrizione e prezzo.</p>
     </div>
     <div class="passaggio">
       <span class="numero">2</span>
@@ -82,7 +91,7 @@
   <p><a class="pulsante" href="pubblica.html">Pubblica il tuo annuncio</a></p>
 
   <h2>Seguici su Facebook</h2>
-  <p>Gli annunci escono anche sulla Pagina Facebook <strong>«Vetrina Occasioni Termini Imerese»</strong>: seguila per non perdere le nuove occasioni e per mandarci il tuo annuncio su Messenger.</p>
+  <p>Gli annunci escono anche sulla Pagina Facebook <strong>«Vetrina Occasioni»</strong>: seguila per non perdere le nuove occasioni e per mandarci il tuo annuncio su Messenger.</p>
   <p><a class="pulsante" href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Vai alla Pagina Facebook</a></p>
 
   <h2>Ultimi annunci</h2>
@@ -94,11 +103,13 @@
   </div>
 </main>
 <footer>
-  <p>Vetrina Occasioni Termini Imerese — annunci locali gestiti da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
-  <p>Email: <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> · <a href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Pagina Facebook</a> · <a href="privacy.html">Privacy</a></p>
+  <p>Vetrina Occasioni — annunci locali gestiti da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni%20da%20Vetrina%20Occasioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Pagina Facebook</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 <script type="module" src="auth.js"></script>
 <script type="module" src="annunci.js"></script>
+
 <!-- RETE VETRINA -->
 <div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
 <strong>La nostra rete</strong><br>
@@ -107,7 +118,7 @@
 <a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
 <a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
-  <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
 </div>
 </body>
 </html>

@@ -6,7 +6,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getFirestore, collection, addDoc, query, where, orderBy, limit,
+  getFirestore, collection, addDoc, query, where, limit,
   getDocs, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -16,6 +16,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
   const auth = getAuth(app);
   const db = getFirestore(app);
 
+  function ordina(lista){return lista.sort(function(x,y){return (((y.creato||{}).seconds)||0)-(((x.creato||{}).seconds)||0);});}
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -28,16 +29,18 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
     (async () => {
       try {
         const q = query(collection(db, "annunci"),
-          where("stato", "==", "approvato"), orderBy("creato", "desc"), limit(12));
+          where("stato", "==", "approvato"), limit(60));
         const snap = await getDocs(q);
-        if (snap.empty) {
+        const approvati = [];
+        snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") approvati.push(a); });
+        ordina(approvati);
+        if (!approvati.length) {
           ultimi.innerHTML = '<div class="segnaposto"><p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>' +
             '<p>Registrati e pubblica il tuo annuncio da solo, oppure mandacelo su Messenger o via email e lo pubblichiamo noi gratis: <a href="pubblica.html">scopri come fare</a>.</p></div>';
           return;
         }
         let html = '<div class="griglia-categorie">';
-        snap.forEach((d) => {
-          const a = d.data();
+        approvati.slice(0, 12).forEach((a) => {
           html += '<div class="riquadro"><h3>' + esc(a.titolo) + '</h3><p>' +
             esc(a.descrizione) + '</p><p><strong>' + esc(a.prezzo) + '</strong> · ' +
             esc(a.zona) + ' · ' + esc(a.categoria) + '</p></div>';
@@ -56,15 +59,17 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       if (!u) { miei.innerHTML = ""; return; }
       try {
         const q = query(collection(db, "annunci"),
-          where("uid", "==", u.uid), orderBy("creato", "desc"));
+          where("uid", "==", u.uid));
         const snap = await getDocs(q);
-        if (snap.empty) {
+        const mieiLista = [];
+        snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") mieiLista.push(a); });
+        ordina(mieiLista);
+        if (!mieiLista.length) {
           miei.innerHTML = "<p>Non hai ancora inviato annunci. <a href=\"pubblica.html\">Pubblica il primo</a>.</p>";
           return;
         }
         let html = "<ul class='elenco'>";
-        snap.forEach((d) => {
-          const a = d.data();
+        mieiLista.forEach((a) => {
           const stato = a.stato === "approvato" ? "Pubblicato"
             : a.stato === "attesa" ? "In attesa di approvazione" : a.stato;
           html += "<li><strong>" + esc(a.titolo) + "</strong> — " + esc(stato) + "</li>";
@@ -103,6 +108,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           zona: document.getElementById("an-zona").value.trim(),
           uid: u.uid,
           email: u.email,
+          sito: "occasioni",
           stato: "attesa",
           creato: serverTimestamp()
         });

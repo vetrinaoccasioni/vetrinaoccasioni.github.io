@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CV Europeo">
+<title>CV Europeo di Bisesi Gianluca</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --blu:#1f4e79; --blu-scuro:#173c5e; --oro:#d4a020; --oro-chiaro:#f5c542;
+    --sfondo:#f2f5f8; --carta:#ffffff; --testo:#1c2733; --testo-soft:#5a6a78;
+    --bordo:#d7e0e8; --ok:#1e7a34; --pericolo:#b3261e;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{font-size:17px;}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--sfondo); color:var(--testo); line-height:1.45;}
+  header.app{background:var(--blu); color:#fff; padding:14px 16px 12px; position:sticky; top:0; z-index:20;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);}
+  header.app .titolo{display:flex; align-items:center; gap:12px;}
+  header.app img{width:44px; height:44px; border-radius:10px;}
+  header.app h1{font-size:1.06rem; margin:0; line-height:1.25; font-weight:700;}
+  header.app .sotto{font-size:.82rem; opacity:.85; margin-top:2px;}
+  nav.tabs{display:flex; background:var(--blu-scuro); position:sticky; top:0; z-index:19;}
+  nav.tabs button{flex:1; background:none; border:none; color:#cfe0ee; font-size:.95rem; font-weight:600;
+    padding:12px 4px; cursor:pointer; border-bottom:3px solid transparent;}
+  nav.tabs button.attiva{color:#fff; border-bottom-color:var(--oro-chiaro);}
+  main{max-width:820px; margin:0 auto; padding:14px 12px 40px;}
+  section.vista{display:none;}
+  section.vista.attiva{display:block;}
+  .carta{background:var(--carta); border:1px solid var(--bordo); border-radius:14px; padding:14px; margin-bottom:14px;
+    box-shadow:0 1px 3px rgba(20,40,60,.05);}
+  h2{font-size:1.12rem; margin:2px 0 10px; color:var(--blu);}
+  h3{font-size:1rem; margin:14px 0 8px; color:var(--blu);}
+  input, select, textarea{font-size:1rem; padding:11px 12px; border:1.5px solid var(--bordo); border-radius:10px;
+    background:#fff; color:var(--testo); width:100%; font-family:inherit;}
+  textarea{resize:vertical; min-height:74px;}
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--blu);}
+  label.campo{display:block; font-weight:600; font-size:.92rem; margin:12px 0 5px; color:var(--blu-scuro);}
+  label.campo:first-of-type{margin-top:0;}
+  .aiuto{font-size:.85rem; color:var(--testo-soft); margin-top:4px;}
+  .due-col{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .due-col label.campo{margin-top:12px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer;
+    background:var(--blu); color:#fff; font-size:1rem; font-weight:700; padding:13px 18px; border-radius:12px;
+    min-height:50px; text-decoration:none;}
+  .btn:active{background:var(--blu-scuro);}
+  .btn.oro{background:var(--oro); color:#221a04;}
+  .btn.oro:active{background:#b8891b;}
+  .btn.secondario{background:#e8eef4; color:var(--blu);}
+  .btn.secondario:active{background:#d7e0e8;}
+  .btn.pericolo{background:#f7e6e4; color:var(--pericolo);}
+  .btn.blocco{width:100%;}
+  .btn.piccolo{min-height:42px; padding:9px 13px; font-size:.92rem; border-radius:10px;}
+  .voce{border:1.5px solid var(--bordo); border-radius:12px; padding:12px; margin-bottom:12px; background:#fbfcfe;}
+  .voce .testa-voce{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;}
+  .voce .testa-voce .num{font-weight:800; color:var(--blu); font-size:.95rem;}
+  .voce .mini-azioni{display:flex; gap:6px;}
+  .voce .mini-azioni button{border:1px solid var(--bordo); background:#fff; border-radius:8px; padding:6px 10px;
+    font-size:.85rem; font-weight:600; cursor:pointer; color:var(--blu);}
+  .voce .mini-azioni button.togli{color:var(--pericolo);}
+  .check-riga{display:flex; align-items:center; gap:9px; margin-top:10px; font-weight:600; font-size:.95rem; color:var(--blu-scuro);}
+  .check-riga input{width:22px; height:22px; flex:none;}
+  .foto-box{display:flex; gap:14px; align-items:center; flex-wrap:wrap;}
+  .foto-box img{width:104px; height:104px; object-fit:cover; border-radius:12px; border:1.5px solid var(--bordo); background:#e8eef4;}
+  .foto-box .foto-vuota{width:104px; height:104px; border-radius:12px; border:1.5px dashed var(--bordo);
+    display:flex; align-items:center; justify-content:center; color:var(--testo-soft); font-size:.8rem; text-align:center; padding:6px; background:#f7fafc;}
+  .patenti-box{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+  .patenti-box label{display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--bordo); border-radius:9px;
+    padding:8px 11px; font-weight:700; font-size:.92rem; cursor:pointer; background:#fff;}
+  .patenti-box input{width:19px; height:19px;}
+  .patenti-box label:has(input:checked){background:var(--blu); color:#fff; border-color:var(--blu);}
+  .stili-box{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;}
+  .stile-card{border:2px solid var(--bordo); border-radius:12px; padding:12px; cursor:pointer; background:#fff; display:block;}
+  .stile-card .nome-stile{font-weight:800; color:var(--blu); font-size:1rem;}
+  .stile-card .desc-stile{font-size:.85rem; color:var(--testo-soft); margin-top:3px;}
+  .stile-card:has(input:checked){border-color:var(--oro); background:#fdf6e0;}
+  .stile-card input{width:19px; height:19px; vertical-align:-3px; margin-right:6px;}
+  details.faq{background:var(--carta); border:1px solid var(--bordo); border-radius:12px; margin-bottom:10px; padding:4px 14px;}
+  details.faq summary{font-weight:700; color:var(--blu); cursor:pointer; padding:11px 0; font-size:1.02rem;}
+  details.faq ol{margin:6px 0 14px; padding-left:22px;}
+  details.faq li{margin-bottom:7px;}
+  details.faq p{margin:6px 0 12px;}
+  .nascosto{display:none !important;}
+  footer.app{max-width:820px; margin:0 auto; padding:0 12px 30px; color:var(--testo-soft); font-size:.82rem; text-align:center;}
+  .avviso{background:#fdf6e0; border:1px solid var(--oro); border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:.95rem;}
+</style>
+<style>
+  /* ============ DOCUMENTO CV (anteprima e stampa) ============ */
+  .cv{background:#fff; color:#222; max-width:800px; margin:0 auto; padding:13mm 12mm;
+    box-shadow:0 2px 14px rgba(20,40,60,.14); font-size:14px; line-height:1.5;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .cv *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .cv .foto-cv{object-fit:cover;}
+  .cv-vuoto{background:#fff; max-width:800px; margin:0 auto; padding:34px 22px; text-align:center; color:var(--testo-soft);
+    box-shadow:0 2px 14px rgba(20,40,60,.14); border-radius:4px;}
+  .cv-vuoto .grande{font-size:2.2rem;}
+  .cv table.lingue{width:100%; border-collapse:collapse; margin-top:6px; font-size:.92em;}
+  .cv table.lingue th, .cv table.lingue td{border:1px solid #b9c6d2; padding:4px 7px; text-align:center;}
+  .cv table.lingue th{background:#eef3f8; font-weight:700;}
+  .cv table.lingue td.lingua-nome, .cv table.lingue th.lingua-nome{text-align:left; font-weight:700;}
+  .cv .desc{white-space:normal;}
+  .cv ul.contatti{list-style:none; margin:0; padding:0;}
+  .cv .sezione{margin-top:16px;}
+  .cv .voce-cv{margin-bottom:11px;}
+  .cv .voce-cv:last-child{margin-bottom:0;}
+  .cv .periodo{font-weight:700;}
+  .cv p{margin:0 0 6px;}
+  @media (max-width:560px){ .cv{padding:20px 16px; font-size:13px;} }
+
+  /* ---- Stile 1: Europass Classico ---- */
+  .cv-europass{font-family:Arial,Helvetica,sans-serif; color:#262626;}
+  .cv-europass .testata{display:flex; justify-content:space-between; gap:14px; align-items:flex-start;}
+  .cv-europass .nome{font-size:25px; font-weight:700; color:#1f4e79; margin:0; line-height:1.15;}
+  .cv-europass .sottotitolo{color:#1f4e79; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; margin-top:3px;}
+  .cv-europass .foto-cv{width:30mm; height:36mm; border:1px solid #b9c6d2;}
+  .cv-europass ul.contatti{margin-top:10px;}
+  .cv-europass ul.contatti li{display:flex; padding:2.5px 0; border-bottom:1px dotted #d7e0e8;}
+  .cv-europass ul.contatti .etic{width:31%; flex:none; color:#1f4e79; font-weight:700; font-size:.88em; padding-right:10px;}
+  .cv-europass h2.titolo-sez{font-size:14.5px; color:#fff; background:#1f4e79; padding:4px 9px; margin:0 0 9px;
+    text-transform:uppercase; letter-spacing:.05em;}
+  .cv-europass .riga-voce{display:flex; gap:12px;}
+  .cv-europass .riga-voce .periodo{width:31%; flex:none; color:#1f4e79; font-size:.93em; text-align:left;}
+  .cv-europass .riga-voce .corpo-voce{flex:1;}
+  .cv-europass .titolo-voce{font-weight:700; font-size:1.02em;}
+  .cv-europass .sotto-voce{color:#444;}
+  .cv-europass table.lingue th{background:#dce7f1;}
+
+  /* ---- Stile 2: Moderno (banda laterale) ---- */
+  .cv-moderno{font-family:"Segoe UI",Arial,sans-serif; padding:0; display:flex; padding:0;}
+  .cv-moderno .banda{width:33%; flex:none; background:#1f4e79; color:#eaf2f9; padding:11mm 7mm;}
+  .cv-moderno .banda .foto-cv{width:34mm; height:34mm; border-radius:50%; border:3px solid #f5c542; display:block; margin:0 auto 10px;}
+  .cv-moderno .banda h3{color:#f5c542; font-size:12.5px; text-transform:uppercase; letter-spacing:.08em;
+    border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:4px; margin:16px 0 8px;}
+  .cv-moderno .banda h3:first-of-type{margin-top:2px;}
+  .cv-moderno .banda ul{list-style:none; margin:0; padding:0; font-size:.9em;}
+  .cv-moderno .banda ul li{margin-bottom:6px; word-break:break-word;}
+  .cv-moderno .banda .etic{display:block; font-size:.78em; text-transform:uppercase; letter-spacing:.05em; color:#a9c6de;}
+  .cv-moderno .banda p{font-size:.92em;}
+  .cv-moderno .principale{flex:1; padding:11mm 9mm;}
+  .cv-moderno .nome{font-size:26px; font-weight:800; color:#1f4e79; margin:0; line-height:1.12; text-transform:uppercase;}
+  .cv-moderno .sottotitolo{color:#d4a020; font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-size:12.5px; margin-top:3px;}
+  .cv-moderno h2.titolo-sez{font-size:15px; color:#1f4e79; text-transform:uppercase; letter-spacing:.06em;
+    border-bottom:2.5px solid #d4a020; padding-bottom:3px; margin:0 0 9px;}
+  .cv-moderno .periodo{color:#1f4e79; font-size:.9em;}
+  .cv-moderno .titolo-voce{font-weight:700; font-size:1.03em;}
+  .cv-moderno .sotto-voce{color:#555;}
+  .cv-moderno table.lingue th{background:#eef3f8;}
+
+  /* ---- Stile 3: Elegante ---- */
+  .cv-elegante{font-family:Georgia,"Times New Roman",serif; color:#33302a;}
+  .cv-elegante .testata{text-align:center;}
+  .cv-elegante .foto-cv{width:30mm; height:36mm; border:2px solid #b08d2f; padding:2px; background:#fff;}
+  .cv-elegante .nome{font-size:27px; font-weight:400; letter-spacing:.14em; text-transform:uppercase; color:#4a3f22; margin:0; line-height:1.2;}
+  .cv-elegante .sottotitolo{color:#a8842c; letter-spacing:.22em; text-transform:uppercase; font-size:11.5px; margin-top:4px;}
+  .cv-elegante .regola{border:none; border-top:1px solid #b08d2f; margin:10px auto 4px; width:64%;}
+  .cv-elegante .regola2{border:none; border-top:3px double #b08d2f; margin:0 auto 12px; width:64%;}
+  .cv-elegante ul.contatti{text-align:center;}
+  .cv-elegante ul.contatti li{display:inline;}
+  .cv-elegante ul.contatti li::after{content:" · "; color:#a8842c;}
+  .cv-elegante ul.contatti li:last-child::after{content:"";}
+  .cv-elegante ul.contatti .etic{font-style:italic; color:#8a7a4a; margin-right:3px;}
+  .cv-elegante h2.titolo-sez{font-size:14px; font-weight:400; text-align:center; letter-spacing:.2em;
+    text-transform:uppercase; color:#4a3f22; margin:0 0 10px;}
+  .cv-elegante h2.titolo-sez::before, .cv-elegante h2.titolo-sez::after{content:"—"; color:#b08d2f; margin:0 10px;}
+  .cv-elegante .riga-voce{display:flex; gap:12px;}
+  .cv-elegante .riga-voce .periodo{width:27%; flex:none; font-style:italic; color:#8a7a4a; font-size:.93em;}
+  .cv-elegante .riga-voce .corpo-voce{flex:1;}
+  .cv-elegante .titolo-voce{font-weight:700;}
+  .cv-elegante .sotto-voce{font-style:italic; color:#555;}
+  .cv-elegante table.lingue th, .cv-elegante table.lingue td{border-color:#cfc39f;}
+  .cv-elegante table.lingue th{background:#f5efdd;}
+
+  /* ---- Stile 4: Essenziale ---- */
+  .cv-essenziale{font-family:Arial,Helvetica,sans-serif; color:#111;}
+  .cv-essenziale .testata{display:flex; justify-content:space-between; gap:14px; align-items:flex-start;}
+  .cv-essenziale .nome{font-size:24px; font-weight:800; margin:0; line-height:1.15;}
+  .cv-essenziale .sottotitolo{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#444; margin-top:2px;}
+  .cv-essenziale .foto-cv{width:26mm; height:31mm;}
+  .cv-essenziale ul.contatti{margin-top:8px; font-size:.94em;}
+  .cv-essenziale ul.contatti li{display:inline; margin-right:12px;}
+  .cv-essenziale ul.contatti .etic{font-weight:700;}
+  .cv-essenziale h2.titolo-sez{font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:#000;
+    border-bottom:1.5px solid #000; padding-bottom:3px; margin:0 0 8px;}
+  .cv-essenziale .periodo{font-size:.92em;}
+  .cv-essenziale .titolo-voce{font-weight:700;}
+  .cv-essenziale .sotto-voce{color:#333;}
+  .cv-essenziale table.lingue th, .cv-essenziale table.lingue td{border-color:#999;}
+  .cv-essenziale table.lingue th{background:#eee;}
+
+  /* ============ STAMPA: solo il CV, A4 ============ */
+  @media print{
+    header.app, nav.tabs, footer.app, .no-print{display:none !important;}
+    body{background:#fff;}
+    main{max-width:none; margin:0; padding:0;}
+    section.vista{display:none !important;}
+    #vista-anteprima{display:block !important;}
+    .cv{box-shadow:none; max-width:none; margin:0; padding:6mm 4mm; font-size:12.5px;}
+    .cv-vuoto{box-shadow:none;}
+    .cv .sezione, .cv .voce-cv{page-break-inside:avoid;}
+    @page{size:A4; margin:11mm;}
+  }
+</style>
+</head>
+<body>
+
+<header class="app">
+  <div class="titolo">
+    <img src="icon-192.png" alt="">
+    <div>
+      <h1>CV Europeo<br>di Bisesi Gianluca</h1>
+      <div class="sotto">Crea il tuo curriculum in formato europeo, con foto e stili diversi</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button type="button" data-vista="dati" class="attiva">✏️ Dati</button>
+  <button type="button" data-vista="anteprima">👁️ Anteprima</button>
+  <button type="button" data-vista="faq">❓ FAQ</button>
+</nav>
+
+<main>
+
+<!-- ================= VISTA DATI ================= -->
+<section class="vista attiva" id="vista-dati">
+
+  <div class="carta">
+    <h2>📷 Foto e dati personali</h2>
+    <div class="foto-box">
+      <span id="foto-contenitore"><span class="foto-vuota">Nessuna<br>foto</span></span>
+      <div>
+        <input type="file" id="foto-input" accept="image/*" class="nascosto">
+        <button type="button" class="btn piccolo" id="foto-scegli">📷 Scegli la foto</button>
+        <button type="button" class="btn piccolo pericolo nascosto" id="foto-togli">Togli foto</button>
+        <div class="aiuto">Scegli una foto dal telefono: verrà mostrata nel curriculum. Resta salvata solo su questo dispositivo.</div>
+      </div>
+    </div>
+    <div class="due-col">
+      <div><label class="campo" for="p-nome">Nome</label><input id="p-nome" type="text" autocomplete="given-name" placeholder="Es. Mario"></div>
+      <div><label class="campo" for="p-cognome">Cognome</label><input id="p-cognome" type="text" autocomplete="family-name" placeholder="Es. Rossi"></div>
+    </div>
+    <label class="campo" for="p-indirizzo">Indirizzo</label>
+    <input id="p-indirizzo" type="text" autocomplete="street-address" placeholder="Via, numero civico, CAP, città (provincia)">
+    <div class="due-col">
+      <div><label class="campo" for="p-telefono">Telefono</label><input id="p-telefono" type="tel" autocomplete="tel" placeholder="Es. 333 1234567"></div>
+      <div><label class="campo" for="p-email">Email</label><input id="p-email" type="email" autocomplete="email" placeholder="nome@esempio.it"></div>
+    </div>
+    <label class="campo" for="p-sito">Sito web / profilo online (facoltativo)</label>
+    <input id="p-sito" type="text" placeholder="Es. www.esempio.it oppure profilo LinkedIn">
+    <div class="due-col">
+      <div><label class="campo" for="p-datanascita">Data di nascita</label><input id="p-datanascita" type="date"></div>
+      <div><label class="campo" for="p-luogonascita">Luogo di nascita</label><input id="p-luogonascita" type="text" placeholder="Es. Palermo"></div>
+    </div>
+    <div class="due-col">
+      <div><label class="campo" for="p-nazionalita">Nazionalità</label><input id="p-nazionalita" type="text" placeholder="Es. Italiana"></div>
+      <div><label class="campo" for="p-sesso">Sesso (facoltativo)</label>
+        <select id="p-sesso">
+          <option value="">— Non indicato —</option>
+          <option value="Femminile">Femminile</option>
+          <option value="Maschile">Maschile</option>
+        </select>
+      </div>
+    </div>
+    <h3>➕ Campi extra nei dati personali</h3>
+    <p class="aiuto" style="margin-top:0">Aggiungi altre voci ai dati personali, per esempio «Codice fiscale», «Disponibilità» o «Automunito».</p>
+    <div id="lista-campi-extra"></div>
+    <button type="button" class="btn secondario piccolo" data-add="campiExtra">➕ Aggiungi campo extra</button>
+  </div>
+
+  <div class="carta">
+    <h2>🎯 Profilo professionale</h2>
+    <label class="campo" for="p-profilo">Presentati in poche righe: chi sei, cosa sai fare, cosa cerchi</label>
+    <textarea id="p-profilo" rows="4" placeholder="Es. Autista con esperienza pluriennale nel trasporto merci, patente C e CQC…"></textarea>
+  </div>
+
+  <div class="carta">
+    <h2>💼 Esperienze lavorative</h2>
+    <div id="lista-esperienze"></div>
+    <button type="button" class="btn secondario piccolo" data-add="esperienze">➕ Aggiungi esperienza</button>
+  </div>
+
+  <div class="carta">
+    <h2>🎓 Istruzione e formazione</h2>
+    <div id="lista-formazione"></div>
+    <button type="button" class="btn secondario piccolo" data-add="formazione">➕ Aggiungi titolo o corso</button>
+  </div>
+
+  <div class="carta">
+    <h2>🗣️ Lingue</h2>
+    <label class="campo" for="p-linguamadre">Lingua madre</label>
+    <input id="p-linguamadre" type="text" placeholder="Es. Italiano">
+    <h3>Altre lingue conosciute</h3>
+    <p class="aiuto" style="margin-top:0">Per ogni lingua indica il livello (da A1 = base a C2 = madrelingua) come nel formato europeo Europass.</p>
+    <div id="lista-lingue"></div>
+    <button type="button" class="btn secondario piccolo" data-add="lingue">➕ Aggiungi lingua</button>
+  </div>
+
+  <div class="carta">
+    <h2>🧩 Competenze e patente</h2>
+    <label class="campo" for="p-compdigitali">Competenze digitali</label>
+    <textarea id="p-compdigitali" rows="3" placeholder="Es. Pacchetto Office, posta elettronica, gestionali alberghieri, social network…"></textarea>
+    <label class="campo" for="p-comppersonali">Competenze personali e organizzative</label>
+    <textarea id="p-comppersonali" rows="3" placeholder="Es. Lavoro in squadra, gestione degli imprevisti, contatto con il pubblico…"></textarea>
+    <label class="campo">Patente di guida (tocca le categorie che hai)</label>
+    <div class="patenti-box" id="patenti-box"></div>
+  </div>
+
+  <div class="carta">
+    <h2>📂 Sezioni supplementari</h2>
+    <p class="aiuto" style="margin-top:0">Crea sezioni in più con il titolo che vuoi tu — per esempio «Certificazioni», «Hobby e interessi», «Volontariato», «Ulteriori informazioni» — e scrivi il contenuto. Compariranno nel curriculum dopo le sezioni normali.</p>
+    <div id="lista-sezioni-extra"></div>
+    <button type="button" class="btn secondario piccolo" data-add="sezioniExtra">➕ Crea una sezione supplementare</button>
+  </div>
+
+  <div class="carta">
+    <h2>🗂️ Operazioni</h2>
+    <p class="aiuto" style="margin-top:0">I dati si salvano da soli su questo telefono a ogni modifica. Quando il CV è pronto, vai su «Anteprima», scegli lo stile e premi «Stampa / Salva PDF».</p>
+    <button type="button" class="btn pericolo blocco" id="nuovo-cv">🗑️ Nuovo CV (cancella tutto e ricomincia)</button>
+  </div>
+
+</section>
+
+<!-- ================= VISTA ANTEPRIMA ================= -->
+<section class="vista" id="vista-anteprima">
+  <div class="carta no-print">
+    <h2>🎨 Scegli lo stile del CV</h2>
+    <div class="stili-box" id="stili-box">
+      <label class="stile-card"><span class="nome-stile"><input type="radio" name="stile" value="europass">Europass Classico</span><div class="desc-stile">Blu istituzionale, colonna etichette a sinistra: il formato europeo ufficiale.</div></label>
+      <label class="stile-card"><span class="nome-stile"><input type="radio" name="stile" value="moderno">Moderno</span><div class="desc-stile">Banda laterale colorata con foto e contatti, contenuto a destra.</div></label>
+      <label class="stile-card"><span class="nome-stile"><input type="radio" name="stile" value="elegante">Elegante</span><div class="desc-stile">Caratteri classici, oro e grigio, intestazione centrata.</div></label>
+      <label class="stile-card"><span class="nome-stile"><input type="radio" name="stile" value="essenziale">Essenziale</span><div class="desc-stile">Minimal bianco e nero, una colonna, pulito e diretto.</div></label>
+    </div>
+    <button type="button" class="btn oro blocco" id="stampa">🖨️ Stampa / Salva PDF</button>
+    <p class="aiuto">L'anteprima qui sotto si aggiorna da sola mentre scrivi i dati. Con «Stampa / Salva PDF» ottieni il curriculum in formato A4 nello stile scelto: nel menu di stampa puoi salvarlo come PDF.</p>
+  </div>
+  <div id="cv-wrap"></div>
+</section>
+
+<!-- ================= VISTA FAQ ================= -->
+<section class="vista" id="vista-faq">
+  <details class="faq" open>
+    <summary>Come si compila il curriculum?</summary>
+    <ol>
+      <li>Vai nella scheda <strong>Dati</strong> e compila le sezioni: dati personali, profilo, esperienze di lavoro, istruzione, lingue e competenze.</li>
+      <li>Per esperienze, titoli di studio e lingue usa i pulsanti «Aggiungi» per inserire più voci; con «Togli» elimini una voce e con «Duplica» ne copi una uguale da modificare.</li>
+      <li>Vai nella scheda <strong>Anteprima</strong>: il curriculum si aggiorna da solo mentre scrivi.</li>
+      <li>Scegli uno dei 4 stili e premi <strong>«Stampa / Salva PDF»</strong> per ottenere il file in formato A4.</li>
+    </ol>
+  </details>
+  <details class="faq">
+    <summary>Come si mette la foto?</summary>
+    <ol>
+      <li>Nella scheda Dati, in alto, premi <strong>«Scegli la foto»</strong>.</li>
+      <li>Seleziona un'immagine dalla galleria del telefono: compare subito nell'anteprima del CV, ritagliata in formato quadrato.</li>
+      <li>Con «Togli foto» puoi rimuoverla in qualsiasi momento.</li>
+      <li>Consiglio: usa una foto recente, con sfondo neutro e il viso ben visibile.</li>
+    </ol>
+  </details>
+  <details class="faq">
+    <summary>Cosa sono le sezioni supplementari e i campi extra?</summary>
+    <p>Se il formato classico non basta, puoi allungare il curriculum come vuoi:</p>
+    <ol>
+      <li><strong>Campi extra</strong> (in «Foto e dati personali»): aggiungono voci ai dati personali, per esempio «Codice fiscale», «Disponibilità: immediata» o «Automunito: sì».</li>
+      <li><strong>Sezioni supplementari</strong> (in fondo alla scheda Dati): crei una sezione con il titolo che scegli tu — «Certificazioni», «Corsi di aggiornamento», «Hobby e interessi», «Volontariato» — e il suo testo. Puoi crearne quante ne vuoi, rinominarle e cancellarle: compaiono nel CV dopo le sezioni normali.</li>
+    </ol>
+  </details>
+  <details class="faq">
+    <summary>I miei dati sono al sicuro? Chi li vede?</summary>
+    <p>Tutto resta <strong>sul tuo telefono</strong>: i dati e la foto sono salvati solo nella memoria di questa app sul tuo dispositivo (localStorage). Non c'è nessun server, nessun account e nessuna registrazione: nessuno può vedere il tuo curriculum, e l'app funziona anche senza connessione internet. Se cancelli i dati del browser o dell'app, il CV salvato si perde: dopo averlo completato, salva una copia PDF dal pulsante di stampa.</p>
+  </details>
+  <details class="faq">
+    <summary>Come salvo il CV in PDF?</summary>
+    <ol>
+      <li>Dalla scheda Anteprima premi <strong>«Stampa / Salva PDF»</strong>.</li>
+      <li>Nel menu che si apre scegli la stampante oppure «Salva come PDF».</li>
+      <li>Viene stampato <strong>solo il curriculum</strong>, in formato A4 e con i colori dello stile scelto.</li>
+    </ol>
+  </details>
+</section>
+
+</main>
+
+<footer class="app">
+  CV Europeo di Bisesi Gianluca — crea il tuo curriculum in formato europeo, gratis e senza registrazione.<br>
+  I tuoi dati restano sul tuo telefono: nessun server, nessun invio esterno.
+</footer>
+
+<script>
+/* === LOGICA CV (pura) === */
+var LIVELLI_LINGUA = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+var STILI_CV = ['europass', 'moderno', 'elegante', 'essenziale'];
+
+function datiVuotiCV() {
+  return {
+    foto: '',
+    nome: '', cognome: '', indirizzo: '', telefono: '', email: '', sito: '',
+    dataNascita: '', luogoNascita: '', nazionalita: '', sesso: '',
+    campiExtra: [],
+    profilo: '',
+    esperienze: [],
+    formazione: [],
+    linguaMadre: '',
+    lingue: [],
+    competenzeDigitali: '', competenzePersonali: '',
+    patenti: [],
+    sezioniExtra: [],
+    stile: 'europass'
+  };
+}
+
+function esc(t) {
+  return String(t == null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function nl2br(t) { return esc(t).replace(/\n/g, '<br>'); }
+function nonVuoto(t) { return String(t == null ? '' : t).trim() !== ''; }
+
+function dataIT(iso) {
+  if (!iso) return '';
+  var p = String(iso).split('-');
+  if (p.length !== 3) return esc(iso);
+  return p[2] + '/' + p[1] + '/' + p[0];
+}
+function periodoTxt(v) {
+  var da = nonVuoto(v.da) ? v.da : '';
+  var a = v.inCorso ? 'in corso' : (nonVuoto(v.a) ? v.a : '');
+  if (!da && !a) return '';
+  if (da && a) return da + ' — ' + a;
+  return da || a;
+}
+function nomeCompleto(d) {
+  return ((d.nome || '') + ' ' + (d.cognome || '')).trim();
+}
+function contattiCV(d) {
+  var c = [];
+  if (nonVuoto(d.indirizzo)) c.push(['Indirizzo', d.indirizzo]);
+  if (nonVuoto(d.telefono)) c.push(['Telefono', d.telefono]);
+  if (nonVuoto(d.email)) c.push(['Email', d.email]);
+  if (nonVuoto(d.sito)) c.push(['Sito web', d.sito]);
+  if (nonVuoto(d.dataNascita) || nonVuoto(d.luogoNascita)) {
+    var n = dataIT(d.dataNascita);
+    if (nonVuoto(d.luogoNascita)) n = n ? n + ' — ' + d.luogoNascita : d.luogoNascita;
+    c.push(['Data e luogo di nascita', n]);
+  }
+  if (nonVuoto(d.nazionalita)) c.push(['Nazionalità', d.nazionalita]);
+  if (nonVuoto(d.sesso)) c.push(['Sesso', d.sesso]);
+  (d.campiExtra || []).forEach(function (ce) {
+    if (nonVuoto(ce.etichetta) && nonVuoto(ce.valore)) c.push([ce.etichetta, ce.valore]);
+    else if (nonVuoto(ce.valore)) c.push(['', ce.valore]);
+    else if (nonVuoto(ce.etichetta)) c.push([ce.etichetta, '']);
+  });
+  return c;
+}
+function cvHaContenuti(d) {
+  if (nonVuoto(nomeCompleto(d)) || nonVuoto(d.profilo) || nonVuoto(d.foto)) return true;
+  if (contattiCV(d).length) return true;
+  var liste = ['esperienze', 'formazione', 'lingue', 'sezioniExtra'];
+  for (var i = 0; i < liste.length; i++) {
+    var arr = d[liste[i]] || [];
+    for (var j = 0; j < arr.length; j++) {
+      var o = arr[j];
+      for (var k in o) { if (nonVuoto(o[k])) return true; }
+    }
+  }
+  return nonVuoto(d.linguaMadre) || nonVuoto(d.competenzeDigitali) ||
+    nonVuoto(d.competenzePersonali) || (d.patenti && d.patenti.length > 0);
+}
+
+function htmlVociLavoro(lista, titolo1, titolo2) {
+  var h = '';
+  lista.forEach(function (v) {
+    var t1 = v[titolo1] || '', t2 = v[titolo2] || '';
+    if (!nonVuoto(periodoTxt(v)) && !nonVuoto(t1) && !nonVuoto(t2) && !nonVuoto(v.citta) && !nonVuoto(v.descrizione)) return;
+    h += '<div class="voce-cv"><div class="riga-voce">' +
+      '<div class="periodo">' + esc(periodoTxt(v)) + '</div>' +
+      '<div class="corpo-voce">' +
+      (nonVuoto(t1) ? '<div class="titolo-voce">' + esc(t1) + '</div>' : '') +
+      (nonVuoto(t2) || nonVuoto(v.citta) ? '<div class="sotto-voce">' + esc(t2) + (nonVuoto(t2) && nonVuoto(v.citta) ? ' — ' : '') + esc(v.citta || '') + '</div>' : '') +
+      (nonVuoto(v.descrizione) ? '<div class="desc">' + nl2br(v.descrizione) + '</div>' : '') +
+      '</div></div></div>';
+  });
+  return h;
+}
+function htmlTabellaLingue(d) {
+  var righe = '';
+  (d.lingue || []).forEach(function (l) {
+    if (!nonVuoto(l.lingua)) return;
+    righe += '<tr><td class="lingua-nome">' + esc(l.lingua) + '</td><td>' + esc(l.ascolto || '—') +
+      '</td><td>' + esc(l.lettura || '—') + '</td><td>' + esc(l.interazione || '—') +
+      '</td><td>' + esc(l.produzione || '—') + '</td><td>' + esc(l.scrittura || '—') + '</td></tr>';
+  });
+  if (!righe && !nonVuoto(d.linguaMadre)) return '';
+  var h = '';
+  if (nonVuoto(d.linguaMadre)) h += '<p><strong>Lingua madre:</strong> ' + esc(d.linguaMadre) + '</p>';
+  if (righe) {
+    h += '<table class="lingue"><thead>' +
+      '<tr><th rowspan="2" class="lingua-nome">Lingua</th><th colspan="2">Comprensione</th><th colspan="2">Parlato</th><th rowspan="2">Scrittura</th></tr>' +
+      '<tr><th>Ascolto</th><th>Lettura</th><th>Interazione</th><th>Produzione</th></tr></thead>' +
+      '<tbody>' + righe + '</tbody></table>' +
+      '<p style="font-size:.8em;color:#666;margin-top:4px">Livelli: A1/A2 base — B1/B2 autonomo — C1/C2 avanzato (Quadro comune europeo di riferimento per le lingue).</p>';
+  }
+  return h;
+}
+function htmlSezione(titolo, contenuto) {
+  if (!contenuto) return '';
+  return '<div class="sezione"><h2 class="titolo-sez">' + esc(titolo) + '</h2>' + contenuto + '</div>';
+}
+function htmlExtra(d) {
+  var h = '';
+  (d.sezioniExtra || []).forEach(function (s) {
+    if (!nonVuoto(s.titolo) && !nonVuoto(s.testo)) return;
+    h += htmlSezione(nonVuoto(s.titolo) ? s.titolo : 'Altre informazioni',
+      nonVuoto(s.testo) ? '<div class="desc">' + nl2br(s.testo) + '</div>' : '');
+  });
+  return h;
+}
+function htmlCompetenze(d) {
+  var h = '';
+  if (nonVuoto(d.competenzeDigitali)) h += '<div class="voce-cv"><div class="titolo-voce">Competenze digitali</div><div class="desc">' + nl2br(d.competenzeDigitali) + '</div></div>';
+  if (nonVuoto(d.competenzePersonali)) h += '<div class="voce-cv"><div class="titolo-voce">Competenze personali e organizzative</div><div class="desc">' + nl2br(d.competenzePersonali) + '</div></div>';
+  if (d.patenti && d.patenti.length) h += '<div class="voce-cv"><div class="titolo-voce">Patente di guida</div><div class="desc">' + esc(d.patenti.join(', ')) + '</div></div>';
+  return h;
+}
+
+/* --- Stile a colonna singola (Europass / Elegante / Essenziale) --- */
+function renderSingola(d, stile) {
+  var contatti = contattiCV(d);
+  var h = '<div class="cv cv-' + stile + '">';
+  h += '<div class="testata"><div class="testata-testo">' +
+    '<h1 class="nome">' + esc(nomeCompleto(d) || 'Nome Cognome') + '</h1>' +
+    '<div class="sottotitolo">Curriculum Vitae — Formato Europeo</div></div>' +
+    (nonVuoto(d.foto) ? '<img class="foto-cv" src="' + d.foto + '" alt="Foto">' : '') + '</div>';
+  if (stile === 'elegante') h += '<hr class="regola"><hr class="regola2">';
+  if (contatti.length) {
+    h += '<ul class="contatti">';
+    contatti.forEach(function (c) {
+      h += '<li>' + (nonVuoto(c[0]) ? '<span class="etic">' + esc(c[0]) + ':</span> ' : '') + esc(c[1]) + '</li>';
+    });
+    h += '</ul>';
+  }
+  if (nonVuoto(d.profilo)) h += htmlSezione('Profilo professionale', '<div class="desc">' + nl2br(d.profilo) + '</div>');
+  h += htmlSezione('Esperienza lavorativa', htmlVociLavoro(d.esperienze || [], 'ruolo', 'datore'));
+  h += htmlSezione('Istruzione e formazione', htmlVociLavoro(d.formazione || [], 'titolo', 'istituto'));
+  h += htmlSezione('Competenze linguistiche', htmlTabellaLingue(d));
+  h += htmlSezione('Competenze e patente', htmlCompetenze(d));
+  h += htmlExtra(d);
+  h += '</div>';
+  return h;
+}
+
+/* --- Stile Moderno (banda laterale) --- */
+function renderModerno(d) {
+  var contatti = contattiCV(d);
+  var h = '<div class="cv cv-moderno"><aside class="banda">';
+  if (nonVuoto(d.foto)) h += '<img class="foto-cv" src="' + d.foto + '" alt="Foto">';
+  if (contatti.length) {
+    h += '<h3>Contatti e dati</h3><ul>';
+    contatti.forEach(function (c) {
+      h += '<li>' + (nonVuoto(c[0]) ? '<span class="etic">' + esc(c[0]) + '</span>' : '') + esc(c[1]) + '</li>';
+    });
+    h += '</ul>';
+  }
+  var ling = d.lingue || [];
+  var lingHtml = '';
+  if (nonVuoto(d.linguaMadre)) lingHtml += '<p><span class="etic">Madrelingua</span>' + esc(d.linguaMadre) + '</p>';
+  ling.forEach(function (l) {
+    if (!nonVuoto(l.lingua)) return;
+    var liv = [l.ascolto, l.lettura, l.interazione, l.produzione, l.scrittura].filter(nonVuoto);
+    lingHtml += '<p><strong>' + esc(l.lingua) + '</strong>' + (liv.length ? ' — ' + esc(liv.join(' · ')) : '') + '</p>';
+  });
+  if (lingHtml) h += '<h3>Lingue</h3>' + lingHtml;
+  if (nonVuoto(d.competenzeDigitali)) h += '<h3>Competenze digitali</h3><p>' + nl2br(d.competenzeDigitali) + '</p>';
+  if (d.patenti && d.patenti.length) h += '<h3>Patente</h3><p>' + esc(d.patenti.join(', ')) + '</p>';
+  h += '</aside><div class="principale">';
+  h += '<h1 class="nome">' + esc(nomeCompleto(d) || 'Nome Cognome') + '</h1>' +
+    '<div class="sottotitolo">Curriculum Vitae</div>';
+  if (nonVuoto(d.profilo)) h += htmlSezione('Profilo', '<div class="desc">' + nl2br(d.profilo) + '</div>');
+  h += htmlSezione('Esperienza lavorativa', htmlVociLavoro(d.esperienze || [], 'ruolo', 'datore'));
+  h += htmlSezione('Istruzione e formazione', htmlVociLavoro(d.formazione || [], 'titolo', 'istituto'));
+  if (nonVuoto(d.competenzePersonali)) h += htmlSezione('Competenze personali', '<div class="desc">' + nl2br(d.competenzePersonali) + '</div>');
+  h += htmlExtra(d);
+  h += '</div></div>';
+  return h;
+}
+
+function renderCV(d) {
+  if (!cvHaContenuti(d)) {
+    return '<div class="cv-vuoto"><div class="grande">📄</div>' +
+      '<p><strong>Il tuo curriculum comparirà qui.</strong></p>' +
+      '<p>Vai nella scheda «Dati» e inizia a compilare: l\u2019anteprima si aggiorna da sola mentre scrivi.</p></div>';
+  }
+  var stile = STILI_CV.indexOf(d.stile) >= 0 ? d.stile : 'europass';
+  if (stile === 'moderno') return renderModerno(d);
+  return renderSingola(d, stile);
+}
+/* === FINE LOGICA CV === */
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var CHIAVE = 'cv-europeo-dati-v1';
+  var PATENTI = ['AM', 'A1', 'A2', 'A', 'B', 'BE', 'C', 'CE', 'D', 'DE', 'CQC'];
+  var CONTENITORI = {
+    campiExtra: 'lista-campi-extra', esperienze: 'lista-esperienze',
+    formazione: 'lista-formazione', lingue: 'lista-lingue', sezioniExtra: 'lista-sezioni-extra'
+  };
+  var stato = datiVuotiCV();
+  try {
+    var salvato = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+    if (salvato && typeof salvato === 'object') {
+      var base = datiVuotiCV();
+      for (var k in base) { if (salvato[k] !== undefined) base[k] = salvato[k]; }
+      stato = base;
+    }
+  } catch (e) { /* dati non leggibili: si riparte da vuoto */ }
+
+  function salva() {
+    try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) { /* memoria piena o non disponibile */ }
+  }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- editor delle voci ripetibili ---------- */
+  function opzioniLivello(sel) {
+    var h = '<option value="">—</option>';
+    LIVELLI_LINGUA.forEach(function (l) {
+      h += '<option value="' + l + '"' + (sel === l ? ' selected' : '') + '>' + l + '</option>';
+    });
+    return h;
+  }
+  function testaVoce(testo) {
+    return '<div class="testa-voce"><span class="num">' + testo + '</span>' +
+      '<span class="mini-azioni"><button type="button" data-azione="duplica">⧉ Duplica</button>' +
+      '<button type="button" class="togli" data-azione="togli">✕ Togli</button></span></div>';
+  }
+  function editorCampoExtra(v) {
+    return '<div class="voce" data-lista="campiExtra">' + testaVoce('Campo extra') +
+      '<div class="due-col"><div><label class="campo">Etichetta</label>' +
+      '<input type="text" data-campo="etichetta" value="' + esc(v.etichetta || '') + '" placeholder="Es. Codice fiscale"></div>' +
+      '<div><label class="campo">Valore</label>' +
+      '<input type="text" data-campo="valore" value="' + esc(v.valore || '') + '" placeholder="Es. RSSMRA80A01G273X"></div></div></div>';
+  }
+  function editorLavoro(v, lista) {
+    var lavoro = lista === 'esperienze';
+    return '<div class="voce" data-lista="' + lista + '">' + testaVoce(lavoro ? 'Esperienza' : 'Titolo / corso') +
+      '<div class="due-col"><div><label class="campo">Da (mese/anno)</label>' +
+      '<input type="text" data-campo="da" value="' + esc(v.da || '') + '" placeholder="Es. 01/2020"></div>' +
+      '<div><label class="campo">A (mese/anno)</label>' +
+      '<input type="text" data-campo="a" value="' + esc(v.a || '') + '" placeholder="Es. 12/2023"></div></div>' +
+      '<label class="check-riga"><input type="checkbox" data-campo="inCorso"' + (v.inCorso ? ' checked' : '') + '> È la mia posizione attuale (in corso)</label>' +
+      '<label class="campo">' + (lavoro ? 'Ruolo / mansione' : 'Titolo di studio / qualifica') + '</label>' +
+      '<input type="text" data-campo="' + (lavoro ? 'ruolo' : 'titolo') + '" value="' + esc(lavoro ? (v.ruolo || '') : (v.titolo || '')) + '" placeholder="' + (lavoro ? 'Es. Receptionist' : 'Es. Diploma di ragioneria') + '">' +
+      '<label class="campo">' + (lavoro ? 'Datore di lavoro' : 'Istituto / ente di formazione') + '</label>' +
+      '<input type="text" data-campo="' + (lavoro ? 'datore' : 'istituto') + '" value="' + esc(lavoro ? (v.datore || '') : (v.istituto || '')) + '" placeholder="' + (lavoro ? 'Es. Hotel Esempio S.r.l.' : 'Es. Istituto Tecnico…') + '">' +
+      '<label class="campo">Città</label>' +
+      '<input type="text" data-campo="citta" value="' + esc(v.citta || '') + '" placeholder="Es. Termini Imerese">' +
+      '<label class="campo">Descrizione delle attività</label>' +
+      '<textarea data-campo="descrizione" rows="3" placeholder="Cosa facevi, responsabilità, risultati…">' + esc(v.descrizione || '') + '</textarea></div>';
+  }
+  function editorLingua(v) {
+    function sel(campo, etichetta) {
+      return '<div><label class="campo">' + etichetta + '</label><select data-campo="' + campo + '">' + opzioniLivello(v[campo] || '') + '</select></div>';
+    }
+    return '<div class="voce" data-lista="lingue">' + testaVoce('Lingua') +
+      '<label class="campo">Lingua</label>' +
+      '<input type="text" data-campo="lingua" value="' + esc(v.lingua || '') + '" placeholder="Es. Inglese">' +
+      '<h3 style="margin-bottom:2px">Comprensione</h3><div class="due-col">' + sel('ascolto', 'Ascolto') + sel('lettura', 'Lettura') + '</div>' +
+      '<h3 style="margin-bottom:2px">Parlato</h3><div class="due-col">' + sel('interazione', 'Interazione orale') + sel('produzione', 'Produzione orale') + '</div>' +
+      '<label class="campo">Scrittura</label><select data-campo="scrittura">' + opzioniLivello(v.scrittura || '') + '</select></div>';
+  }
+  function editorSezioneExtra(v) {
+    return '<div class="voce" data-lista="sezioniExtra">' + testaVoce('Sezione supplementare') +
+      '<label class="campo">Titolo della sezione</label>' +
+      '<input type="text" data-campo="titolo" value="' + esc(v.titolo || '') + '" placeholder="Es. Certificazioni">' +
+      '<label class="campo">Contenuto</label>' +
+      '<textarea data-campo="testo" rows="4" placeholder="Scrivi qui il contenuto della sezione…">' + esc(v.testo || '') + '</textarea></div>';
+  }
+  var EDITOR = { campiExtra: editorCampoExtra, lingue: editorLingua, sezioniExtra: editorSezioneExtra };
+
+  function renderLista(nome, vuota) {
+    var box = $(CONTENITORI[nome]);
+    var arr = stato[nome] || [];
+    if (!arr.length) { box.innerHTML = vuota || ''; return; }
+    box.innerHTML = arr.map(function (v) {
+      if (nome === 'esperienze' || nome === 'formazione') return editorLavoro(v, nome);
+      return EDITOR[nome](v);
+    }).join('');
+  }
+  function aggiornaFotoUI() {
+    if (stato.foto) {
+      $('foto-contenitore').innerHTML = '<img src="' + stato.foto + '" alt="La tua foto">';
+      $('foto-togli').classList.remove('nascosto');
+    } else {
+      $('foto-contenitore').innerHTML = '<span class="foto-vuota">Nessuna<br>foto</span>';
+      $('foto-togli').classList.add('nascosto');
+    }
+  }
+  function renderModulo() {
+    $('p-nome').value = stato.nome || ''; $('p-cognome').value = stato.cognome || '';
+    $('p-indirizzo').value = stato.indirizzo || ''; $('p-telefono').value = stato.telefono || '';
+    $('p-email').value = stato.email || ''; $('p-sito').value = stato.sito || '';
+    $('p-datanascita').value = stato.dataNascita || ''; $('p-luogonascita').value = stato.luogoNascita || '';
+    $('p-nazionalita').value = stato.nazionalita || ''; $('p-sesso').value = stato.sesso || '';
+    $('p-profilo').value = stato.profilo || ''; $('p-linguamadre').value = stato.linguaMadre || '';
+    $('p-compdigitali').value = stato.competenzeDigitali || ''; $('p-comppersonali').value = stato.competenzePersonali || '';
+    document.querySelectorAll('#patenti-box input').forEach(function (cb) {
+      cb.checked = (stato.patenti || []).indexOf(cb.value) >= 0;
+    });
+    renderLista('campiExtra');
+    renderLista('esperienze');
+    renderLista('formazione');
+    renderLista('lingue');
+    renderLista('sezioniExtra');
+    document.querySelectorAll('input[name="stile"]').forEach(function (r) {
+      r.checked = r.value === stato.stile;
+    });
+    aggiornaFotoUI();
+  }
+  function renderAnteprima() { $('cv-wrap').innerHTML = renderCV(stato); }
+
+  /* ---------- raccolta dati dal modulo ---------- */
+  function raccogliLista(nome) {
+    var box = $(CONTENITORI[nome]);
+    var out = [];
+    box.querySelectorAll('.voce').forEach(function (voce) {
+      var o = {};
+      voce.querySelectorAll('[data-campo]').forEach(function (el) {
+        o[el.getAttribute('data-campo')] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+      out.push(o);
+    });
+    return out;
+  }
+  function raccogli() {
+    stato.nome = $('p-nome').value; stato.cognome = $('p-cognome').value;
+    stato.indirizzo = $('p-indirizzo').value; stato.telefono = $('p-telefono').value;
+    stato.email = $('p-email').value; stato.sito = $('p-sito').value;
+    stato.dataNascita = $('p-datanascita').value; stato.luogoNascita = $('p-luogonascita').value;
+    stato.nazionalita = $('p-nazionalita').value; stato.sesso = $('p-sesso').value;
+    stato.profilo = $('p-profilo').value; stato.linguaMadre = $('p-linguamadre').value;
+    stato.competenzeDigitali = $('p-compdigitali').value; stato.competenzePersonali = $('p-comppersonali').value;
+    stato.patenti = [];
+    document.querySelectorAll('#patenti-box input:checked').forEach(function (cb) { stato.patenti.push(cb.value); });
+    for (var nome in CONTENITORI) stato[nome] = raccogliLista(nome);
+    var r = document.querySelector('input[name="stile"]:checked');
+    if (r) stato.stile = r.value;
+  }
+  function aggiorna() { raccogli(); salva(); renderAnteprima(); }
+
+  /* ---------- eventi ---------- */
+  var main = document.querySelector('main');
+  main.addEventListener('input', function (e) {
+    if (e.target.id === 'foto-input') return;
+    aggiorna();
+  });
+  main.addEventListener('change', function (e) {
+    if (e.target.id === 'foto-input') return;
+    aggiorna();
+  });
+  main.addEventListener('click', function (e) {
+    var add = e.target.closest('[data-add]');
+    if (add) {
+      raccogli();
+      var nome = add.getAttribute('data-add');
+      var vuota = { campiExtra: { etichetta: '', valore: '' },
+        esperienze: { da: '', a: '', inCorso: false, ruolo: '', datore: '', citta: '', descrizione: '' },
+        formazione: { da: '', a: '', inCorso: false, titolo: '', istituto: '', citta: '', descrizione: '' },
+        lingue: { lingua: '', ascolto: '', lettura: '', interazione: '', produzione: '', scrittura: '' },
+        sezioniExtra: { titolo: '', testo: '' } };
+      stato[nome].push(vuota[nome]);
+      salva(); renderModulo(); renderAnteprima();
+      return;
+    }
+    var az = e.target.closest('[data-azione]');
+    if (az) {
+      var voce = az.closest('.voce');
+      var lista = voce.getAttribute('data-lista');
+      var box = $(CONTENITORI[lista]);
+      var idx = Array.prototype.indexOf.call(box.querySelectorAll('.voce'), voce);
+      raccogli();
+      if (az.getAttribute('data-azione') === 'togli') stato[lista].splice(idx, 1);
+      else if (az.getAttribute('data-azione') === 'duplica') {
+        stato[lista].splice(idx + 1, 0, JSON.parse(JSON.stringify(stato[lista][idx])));
+      }
+      salva(); renderModulo(); renderAnteprima();
+    }
+  });
+
+  document.querySelectorAll('nav.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('nav.tabs button').forEach(function (x) { x.classList.remove('attiva'); });
+      b.classList.add('attiva');
+      document.querySelectorAll('section.vista').forEach(function (s) { s.classList.remove('attiva'); });
+      $('vista-' + b.getAttribute('data-vista')).classList.add('attiva');
+      if (b.getAttribute('data-vista') === 'anteprima') renderAnteprima();
+      window.scrollTo(0, 0);
+    });
+  });
+
+  /* ---------- foto ---------- */
+  $('foto-scegli').addEventListener('click', function () { $('foto-input').click(); });
+  $('foto-togli').addEventListener('click', function () {
+    stato.foto = ''; $('foto-input').value = ''; salva(); aggiornaFotoUI(); renderAnteprima();
+  });
+  $('foto-input').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 480, sc = Math.min(1, max / Math.max(img.width, img.height));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        stato.foto = cv.toDataURL('image/jpeg', 0.85);
+        salva(); aggiornaFotoUI(); renderAnteprima();
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+
+  /* ---------- stampa e reset ---------- */
+  $('stampa').addEventListener('click', function () { renderAnteprima(); window.print(); });
+  $('nuovo-cv').addEventListener('click', function () {
+    if (!confirm('Vuoi cancellare tutti i dati e ricominciare con un CV vuoto?')) return;
+    stato = datiVuotiCV();
+    try { localStorage.removeItem(CHIAVE); } catch (e) {}
+    salva(); renderModulo(); renderAnteprima();
+  });
+
+  /* ---------- avvio ---------- */
+  $('patenti-box').innerHTML = PATENTI.map(function (p) {
+    return '<label><input type="checkbox" value="' + p + '"> ' + p + '</label>';
+  }).join('');
+  renderModulo();
+  renderAnteprima();
+})();
+</script>
+<script data-goatcounter="https://vetrinaoccasioni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* uso offline non disponibile */ });
+    });
+  }
+</script>
+</body>
+</html>

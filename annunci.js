@@ -46,8 +46,11 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") approvati.push(a); });
         ordina(approvati);
         if (!approvati.length) {
-          ultimi.innerHTML = '<div class="segnaposto"><p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>' +
-            '<p>Registrati e pubblica il tuo annuncio da solo, oppure mandacelo su Messenger o via email e lo pubblichiamo noi gratis: <a href="pubblica.html">scopri come fare</a>.</p></div>';
+          // Nessun annuncio: nascondi la sezione (titolo e contenitore),
+          // niente riquadro vuoto. Ricompare da sola al primo annuncio.
+          ultimi.style.display = "none";
+          const tit = ultimi.previousElementSibling;
+          if (tit && tit.tagName === "H2") tit.style.display = "none";
           return;
         }
         let html = '<div class="griglia-categorie">';
@@ -58,7 +61,9 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         });
         ultimi.innerHTML = html + "</div>";
       } catch (e) {
-        ultimi.innerHTML = '<div class="segnaposto"><p>La vetrina è appena partita: mandaci il tuo annuncio su Messenger o via email e lo pubblichiamo gratis: <a href="pubblica.html">scopri come fare</a>.</p></div>';
+        ultimi.style.display = "none";
+        const tit2 = ultimi.previousElementSibling;
+        if (tit2 && tit2.tagName === "H2") tit2.style.display = "none";
       }
     })();
   }

@@ -322,7 +322,8 @@
 
   <div class="carta">
     <h2>🗂️ Operazioni</h2>
-    <p class="aiuto" style="margin-top:0">I dati si salvano da soli su questo telefono a ogni modifica. Quando il CV è pronto, vai su «Anteprima», scegli lo stile e premi «Stampa / Salva PDF».</p>
+    <p class="aiuto" style="margin-top:0">I dati si salvano da soli su questo telefono a ogni modifica. Quando il CV è pronto, premi il bottone qui sotto: si apre la pagina per scegliere il modello e stamparlo in PDF.</p>
+    <button type="button" class="btn oro blocco" id="vai-stampa">🖨️ Stampa o salva il tuo curriculum vitae in PDF ora</button>
     <button type="button" class="btn pericolo blocco" id="nuovo-cv">🗑️ Nuovo CV (cancella tutto e ricomincia)</button>
   </div>
 
@@ -832,6 +833,7 @@ function renderCV(d) {
 
   /* ---------- stampa e reset ---------- */
   $('stampa').addEventListener('click', function () { renderAnteprima(); window.print(); });
+  $('vai-stampa').addEventListener('click', function () { document.querySelector('nav.tabs button[data-vista="anteprima"]').click(); });
   $('nuovo-cv').addEventListener('click', function () {
     if (!confirm('Vuoi cancellare tutti i dati e ricominciare con un CV vuoto?')) return;
     stato = datiVuotiCV();

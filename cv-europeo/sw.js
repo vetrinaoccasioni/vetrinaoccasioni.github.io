@@ -1,5 +1,5 @@
 /* CV Europeo di Bisesi Gianluca — Service Worker: cache offline di base */
-const CACHE_NAME = 'cv-europeo-v1';
+const CACHE_NAME = 'cv-europeo-v2';
 const CORE_ASSETS = [
   './',
   './index.html',

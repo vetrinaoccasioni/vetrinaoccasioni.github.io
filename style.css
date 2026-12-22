@@ -210,11 +210,11 @@ footer a { color: #ffd9ae; }
   nav ul { gap: 0.3rem 0.9rem; }
 }
 
-/* Caratteri particolari e sfondo bandiera imerese */
+/* Caratteri particolari e sfondo nei colori imeresi (verde e amaranto, niente bandiera ufficiale) */
 h1, h2, h3, header .nome-sito { font-family: "Playfair Display", Georgia, serif; }
 header .sottotitolo { font-family: "Dancing Script", cursive; font-size: 1.35rem; }
 header {
-  background: linear-gradient(rgba(15, 35, 60, 0.60), rgba(15, 35, 60, 0.60)), url("bandiera-termini.webp") center / cover no-repeat;
+  background: linear-gradient(rgba(15, 35, 60, 0.60), rgba(15, 35, 60, 0.60)), url("sfondo-colori.webp") center / cover no-repeat;
 }
 .pulsante-whatsapp { background: #25d366; }
 /* Ricerca immediata con lente, in alto su tutte le pagine */

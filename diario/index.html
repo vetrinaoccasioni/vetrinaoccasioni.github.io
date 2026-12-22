@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Diario Tratte">
+<title>Diario Giornaliero Tratte di Bisesi Gianluca</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --blu:#1f4e79; --blu-scuro:#173c5e; --oro:#d4a020; --oro-chiaro:#f5c542;
+    --sfondo:#f2f5f8; --carta:#ffffff; --testo:#1c2733; --testo-soft:#5a6a78;
+    --bordo:#d7e0e8; --ok:#1e7a34; --pericolo:#b3261e;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{font-size:17px;}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--sfondo); color:var(--testo); line-height:1.45;}
+  header.app{background:var(--blu); color:#fff; padding:14px 16px 12px; position:sticky; top:0; z-index:20;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);}
+  header.app .titolo{display:flex; align-items:center; gap:12px;}
+  header.app img{width:44px; height:44px; border-radius:10px;}
+  header.app h1{font-size:1.06rem; margin:0; line-height:1.25; font-weight:700;}
+  header.app .sotto{font-size:.82rem; opacity:.85; margin-top:2px;}
+  nav.tabs{display:flex; background:var(--blu-scuro);}
+  nav.tabs button{flex:1; background:none; border:none; color:#cfe0ee; font-size:.95rem; font-weight:600;
+    padding:12px 4px; cursor:pointer; border-bottom:3px solid transparent;}
+  nav.tabs button.attiva{color:#fff; border-bottom-color:var(--oro-chiaro);}
+  main{max-width:760px; margin:0 auto; padding:14px 12px 40px;}
+  section.vista{display:none;}
+  section.vista.attiva{display:block;}
+  .carta{background:var(--carta); border:1px solid var(--bordo); border-radius:14px; padding:14px; margin-bottom:14px;
+    box-shadow:0 1px 3px rgba(20,40,60,.05);}
+  h2{font-size:1.12rem; margin:2px 0 10px; color:var(--blu);}
+  h3{font-size:1rem; margin:14px 0 8px; color:var(--blu);}
+  .riga-data{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .riga-data input[type="date"]{flex:1; min-width:150px;}
+  input, select, textarea{font-size:1rem; padding:11px 12px; border:1.5px solid var(--bordo); border-radius:10px;
+    background:#fff; color:var(--testo); width:100%;}
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--blu);}
+  label.campo{display:block; font-weight:600; font-size:.92rem; margin:12px 0 5px; color:var(--blu-scuro);}
+  label.campo:first-of-type{margin-top:0;}
+  .aiuto{font-size:.85rem; color:var(--testo-soft); margin-top:4px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer;
+    background:var(--blu); color:#fff; font-size:1rem; font-weight:700; padding:13px 18px; border-radius:12px;
+    min-height:50px; text-decoration:none;}
+  .btn:active{background:var(--blu-scuro);}
+  .btn.oro{background:var(--oro); color:#221a04;}
+  .btn.oro:active{background:#b8891b;}
+  .btn.secondario{background:#e8eef4; color:var(--blu);}
+  .btn.secondario:active{background:#d7e0e8;}
+  .btn.pericolo{background:#f7e6e4; color:var(--pericolo);}
+  .btn.blocco{width:100%;}
+  .btn.piccolo{min-height:42px; padding:9px 13px; font-size:.92rem; border-radius:10px;}
+  .azioni{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;}
+  .azioni .btn.blocco{grid-column:1 / -1;}
+  .griglia-totali{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .totale{background:#eef3f8; border:1px solid var(--bordo); border-radius:12px; padding:11px 12px;}
+  .totale .etichetta{font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--testo-soft);}
+  .totale .valore{font-size:1.35rem; font-weight:800; color:var(--blu); margin-top:2px;}
+  .totale .valore.oro{color:var(--oro);}
+  .totale.larga{grid-column:1 / -1;}
+  table.mezzi{width:100%; border-collapse:collapse; margin-top:6px;}
+  table.mezzi td{padding:7px 4px; border-bottom:1px solid var(--bordo); font-size:.98rem;}
+  table.mezzi td:last-child{text-align:right; font-weight:700; color:var(--blu); white-space:nowrap;}
+  table.mezzi tr:last-child td{border-bottom:none;}
+  .evento{display:flex; gap:11px; padding:11px 2px; border-bottom:1px solid var(--bordo);}
+  .evento:last-child{border-bottom:none;}
+  .evento .icona{font-size:1.45rem; line-height:1.2; width:34px; text-align:center; flex:none;}
+  .evento .corpo{flex:1; min-width:0;}
+  .evento .titolo-ev{font-weight:700;}
+  .evento .dettagli{font-size:.9rem; color:var(--testo-soft);}
+  .evento .orari{font-weight:700; color:var(--blu); white-space:nowrap; font-size:.95rem; text-align:right;}
+  .evento .cancella{background:none; border:none; color:var(--pericolo); font-size:1.05rem; cursor:pointer; padding:2px 4px; flex:none;}
+  .vuoto{text-align:center; color:var(--testo-soft); padding:22px 10px; font-size:.98rem;}
+  .avviso{background:#fdf6e0; border:1px solid var(--oro); border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:.95rem;}
+  .avviso.ok{background:#e7f4ea; border-color:var(--ok);}
+  .giorno-storico{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left;
+    background:var(--carta); border:1px solid var(--bordo); border-radius:12px; padding:13px 14px; margin-bottom:10px; cursor:pointer; font-size:1rem;}
+  .giorno-storico .data{font-weight:800; color:var(--blu); text-transform:capitalize;}
+  .giorno-storico .riepilogo{font-size:.88rem; color:var(--testo-soft); text-align:right;}
+  details.faq{background:var(--carta); border:1px solid var(--bordo); border-radius:12px; margin-bottom:10px; padding:4px 14px;}
+  details.faq summary{font-weight:700; color:var(--blu); cursor:pointer; padding:11px 0; font-size:1.02rem;}
+  details.faq ol{margin:6px 0 14px; padding-left:22px;}
+  details.faq li{margin-bottom:7px;}
+  details.faq p{margin:6px 0 12px;}
+  .nascosto{display:none !important;}
+  #print-area{display:none;}
+  footer.app{max-width:760px; margin:0 auto; padding:0 12px 30px; color:var(--testo-soft); font-size:.82rem; text-align:center;}
+
+  @media print{
+    header.app, nav.tabs, main, footer.app{display:none !important;}
+    #print-area{display:block !important; color:#000; font-size:12pt;}
+    #print-area h1{font-size:17pt; margin:0 0 2mm; color:#000;}
+    #print-area h2{font-size:13pt; margin:5mm 0 2mm; color:#000;}
+    #print-area .data-report{font-size:12pt; margin-bottom:4mm;}
+    #print-area table{width:100%; border-collapse:collapse; margin-bottom:4mm;}
+    #print-area td, #print-area th{border:1px solid #999; padding:2mm 2.5mm; text-align:left; font-size:11pt;}
+    #print-area td.num, #print-area th.num{text-align:right;}
+    #print-area .nota{font-size:9.5pt; color:#333; margin-top:5mm;}
+    @page{margin:14mm;}
+  }
+</style>
+</head>
+<body>
+
+<header class="app">
+  <div class="titolo">
+    <img src="icon-192.png" alt="">
+    <div>
+      <h1>Diario Giornaliero Tratte<br>di Bisesi Gianluca</h1>
+      <div class="sotto">Percorsi, visite, chilometri e report di fine giornata</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button id="tab-giornata" class="attiva" onclick="mostraVista('giornata')">Giornata</button>
+    <button id="tab-storico" onclick="mostraVista('storico')">Storico</button>
+    <button id="tab-impostazioni" onclick="mostraVista('impostazioni')">Impostazioni</button>
+    <button id="tab-faq" onclick="mostraVista('faq')">FAQ</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= GIORNATA ================= -->
+  <section id="vista-giornata" class="vista attiva">
+    <div class="carta">
+      <div class="riga-data">
+        <button class="btn secondario piccolo" onclick="cambiaGiorno(-1)" aria-label="Giorno precedente">‹ Prec.</button>
+        <input type="date" id="data-scelta" onchange="giornoScelto(this.value)">
+        <button class="btn secondario piccolo" onclick="cambiaGiorno(1)" aria-label="Giorno successivo">Succ. ›</button>
+      </div>
+      <div class="aiuto" id="info-report"></div>
+    </div>
+
+    <div id="avviso-casa" class="avviso nascosto"></div>
+
+    <div class="azioni">
+      <label class="btn oro blocco" for="file-import">📥 Importa file Spostamenti</label>
+      <input type="file" id="file-import" accept=".json,application/json" class="nascosto">
+      <button class="btn" onclick="apriFormTratta()">➕ Aggiungi tratta</button>
+      <button class="btn secondario" onclick="stampaReport()">🖨️ Stampa report</button>
+    </div>
+
+    <div id="form-tratta" class="carta nascosto">
+      <h2>Nuova tratta manuale</h2>
+      <label class="campo" for="f-da">Luogo di partenza</label>
+      <input id="f-da" type="text" placeholder="Es. Casa">
+      <label class="campo" for="f-a">Luogo di arrivo</label>
+      <input id="f-a" type="text" placeholder="Es. Centro">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="campo" for="f-partenza">Ora di partenza</label>
+          <input id="f-partenza" type="time">
+        </div>
+        <div>
+          <label class="campo" for="f-arrivo">Ora di arrivo</label>
+          <input id="f-arrivo" type="time">
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="campo" for="f-km">Chilometri</label>
+          <input id="f-km" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0,0">
+        </div>
+        <div>
+          <label class="campo" for="f-pausa">Pausa (minuti)</label>
+          <input id="f-pausa" type="number" inputmode="numeric" step="1" min="0" placeholder="0">
+        </div>
+      </div>
+      <label class="campo" for="f-mezzo">Mezzo</label>
+      <select id="f-mezzo">
+        <option value="piedi">🚶 A piedi</option>
+        <option value="auto" selected>🚗 Auto</option>
+        <option value="bici">🚲 Bici</option>
+        <option value="moto">🏍️ Moto</option>
+        <option value="mezzi">🚌 Mezzi pubblici</option>
+      </select>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;">
+        <button class="btn secondario" onclick="chiudiFormTratta()">Annulla</button>
+        <button class="btn" onclick="salvaTratta()">Salva tratta</button>
+      </div>
+    </div>
+
+    <div class="carta">
+      <h2 id="titolo-giornata">Giornata</h2>
+      <div class="griglia-totali" id="totali"></div>
+      <h3>Chilometri per mezzo</h3>
+      <table class="mezzi" id="tabella-mezzi"></table>
+    </div>
+
+    <div class="carta">
+      <h2>Tratte e visite</h2>
+      <div id="linea-tempo"></div>
+    </div>
+  </section>
+
+  <!-- ================= STORICO ================= -->
+  <section id="vista-storico" class="vista">
+    <div id="elenco-storico"></div>
+  </section>
+
+  <!-- ================= IMPOSTAZIONI ================= -->
+  <section id="vista-impostazioni" class="vista">
+    <div class="carta">
+      <h2>Luogo «Casa»</h2>
+      <label class="campo" for="s-indirizzo">Indirizzo o nome del luogo Casa</label>
+      <input id="s-indirizzo" type="text" placeholder="Da compilare: es. Via Esempio 1, Città">
+      <div class="aiuto">Serve solo come nome da mostrare nel diario e nel report.</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="campo" for="s-lat">Latitudine (facoltativa)</label>
+          <input id="s-lat" type="number" inputmode="decimal" step="any" placeholder="Es. 37,983000">
+        </div>
+        <div>
+          <label class="campo" for="s-lng">Longitudine (facoltativa)</label>
+          <input id="s-lng" type="number" inputmode="decimal" step="any" placeholder="Es. 13,700000">
+        </div>
+      </div>
+      <div class="aiuto">Le coordinate servono a riconoscere in automatico quando esci e rientri a casa.
+        Se non le inserisci, l'app prova a rilevare Casa da sola dal file importato (la sosta più lunga e frequente).</div>
+      <label class="campo" for="s-raggio">Raggio di Casa (metri)</label>
+      <input id="s-raggio" type="number" inputmode="numeric" step="10" min="20" value="200">
+      <div class="aiuto">Entro questa distanza dal punto Casa, una sosta conta come «a casa».</div>
+    </div>
+    <div class="carta">
+      <h2>Report di fine giornata</h2>
+      <label class="campo" for="s-orario">Orario del report</label>
+      <input id="s-orario" type="time" value="21:00">
+      <div class="aiuto">A quest'ora il report della giornata è completo e pronto da stampare dalla scheda «Giornata».</div>
+      <button class="btn blocco" style="margin-top:16px;" onclick="salvaImpostazioni()">💾 Salva impostazioni</button>
+    </div>
+    <div class="carta">
+      <h2>Dati</h2>
+      <p class="aiuto" style="margin-top:0;">Tutti i dati restano salvati solo su questo dispositivo (nel browser).
+        Nessun dato viene inviato a server esterni.</p>
+      <button class="btn pericolo blocco" onclick="cancellaTuttiIDati()">🗑️ Cancella tutti i dati del diario</button>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="vista-faq" class="vista">
+    <details class="faq" open>
+      <summary>1. Come esporto il file degli Spostamenti dal telefono?</summary>
+      <ol>
+        <li>Apri le <strong>Impostazioni</strong> del telefono.</li>
+        <li>Tocca <strong>Posizione</strong>.</li>
+        <li>Tocca <strong>Servizi di localizzazione</strong>.</li>
+        <li>Tocca <strong>Spostamenti</strong> (Timeline).</li>
+        <li>Tocca <strong>Esporta dati Spostamenti</strong>.</li>
+        <li>Salva il file (è un file JSON) sul telefono o condividilo: ti servirà nel passaggio successivo.</li>
+      </ol>
+    </details>
+    <details class="faq">
+      <summary>2. Come importo il file nel Diario?</summary>
+      <ol>
+        <li>Apri il Diario e vai nella scheda <strong>Giornata</strong>.</li>
+        <li>Tocca <strong>«Importa file Spostamenti»</strong>.</li>
+        <li>Scegli il file JSON esportato dal telefono.</li>
+        <li>L'app elabora tutto da sola: tratte, visite, chilometri, pause, uscita e rientro da casa.</li>
+        <li>Le tratte inserite a mano restano: l'importazione aggiorna solo i dati provenienti dal file.</li>
+      </ol>
+    </details>
+    <details class="faq">
+      <summary>3. Come stampo il report di fine giornata?</summary>
+      <ol>
+        <li>Vai nella scheda <strong>Giornata</strong> e scegli la data che ti interessa.</li>
+        <li>Tocca <strong>«Stampa report»</strong>.</li>
+        <li>Si apre la stampa del telefono o del computer: puoi stampare oppure salvare in PDF.</li>
+        <li>Il report è una pagina pulita per giornata: uscita e rientro da casa, tempo fuori casa, chilometri per mezzo, tratte, visite e pause.</li>
+      </ol>
+    </details>
+    <details class="faq">
+      <summary>4. Perché la versione web non registra da sola in sottofondo?</summary>
+      <p>Una pagina web non può seguire gli spostamenti del telefono mentre è chiusa o in sottofondo:
+        i sistemi dei telefoni lo impediscono per proteggere batteria e privacy. Per questo il Diario web
+        lavora con il file degli Spostamenti che esporti dal telefono (passaggi 1 e 2 qui sopra),
+        oppure con le tratte inserite a mano. La registrazione automatica in sottofondo arriverà con la
+        <strong>versione Android installabile</strong>, che potrà chiedere il permesso di posizione «sempre».</p>
+    </details>
+    <details class="faq">
+      <summary>5. I miei dati sono privati?</summary>
+      <p>Sì. I dati del diario restano <strong>solo su questo dispositivo</strong>, salvati nel browser
+        (localStorage): nessun server li riceve e nessuna condivisione esterna è prevista.
+        Se cancelli i dati del browser o usi il pulsante «Cancella tutti i dati del diario» nelle
+        Impostazioni, il diario viene svuotato.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="app">Diario Giornaliero Tratte — i dati restano sul tuo dispositivo.</footer>
+
+<div id="print-area"></div>
+
+<script>
+'use strict';
+/* =============== Diario Giornaliero Tratte — logica lato client =============== */
+var CHIAVE_IMPOSTAZIONI = 'diarioTratte.settings.v1';
+var CHIAVE_GIORNI = 'diarioTratte.days.v1';
+var CHIAVE_CASA_RILEVATA = 'diarioTratte.detectedHome.v1';
+
+var MEZZI = {
+  piedi: { nome: 'A piedi',        icona: '🚶' },
+  auto:  { nome: 'Auto',           icona: '🚗' },
+  bici:  { nome: 'Bici',           icona: '🚲' },
+  moto:  { nome: 'Moto',           icona: '🏍️' },
+  mezzi: { nome: 'Mezzi pubblici', icona: '🚌' }
+};
+
+var impostazioni = caricaImpostazioni();
+var giorni = caricaGiorni();
+var casaRilevata = caricaCasaRilevata();
+var giornoCorrente = chiaveGiorno(new Date());
+
+function caricaImpostazioni(){
+  var base = { indirizzo:'', lat:null, lng:null, raggio:200, orarioReport:'21:00' };
+  try {
+    var salvate = JSON.parse(localStorage.getItem(CHIAVE_IMPOSTAZIONI) || 'null');
+    if (salvate) { for (var k in base) if (salvate[k] !== undefined) base[k] = salvate[k]; }
+  } catch(e) {}
+  return base;
+}
+function caricaGiorni(){
+  try { return JSON.parse(localStorage.getItem(CHIAVE_GIORNI) || '{}') || {}; }
+  catch(e) { return {}; }
+}
+function caricaCasaRilevata(){
+  try { return JSON.parse(localStorage.getItem(CHIAVE_CASA_RILEVATA) || 'null'); }
+  catch(e) { return null; }
+}
+function salvaDati(){
+  try {
+    localStorage.setItem(CHIAVE_IMPOSTAZIONI, JSON.stringify(impostazioni));
+    localStorage.setItem(CHIAVE_GIORNI, JSON.stringify(giorni));
+    if (casaRilevata) localStorage.setItem(CHIAVE_CASA_RILEVATA, JSON.stringify(casaRilevata));
+  } catch(e) { alert('Impossibile salvare i dati su questo dispositivo.'); }
+}
+
+/* ---------- utilita' ---------- */
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function chiaveGiornoDaMs(ms){
+  var d = new Date(ms);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function chiaveGiorno(d){ return chiaveGiornoDaMs(d.getTime()); }
+function fmtOra(ms){
+  if (ms == null || isNaN(ms)) return '—';
+  var d = new Date(ms);
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function fmtKm(km){
+  if (km == null || isNaN(km)) return '—';
+  return (Math.round(km * 10) / 10).toFixed(1).replace('.', ',') + ' km';
+}
+function fmtDurata(min){
+  if (min == null || isNaN(min)) return '—';
+  min = Math.round(min);
+  var h = Math.floor(min / 60), m = min % 60;
+  if (h <= 0) return m + ' min';
+  if (m === 0) return h + ' h';
+  return h + ' h ' + pad2(m) + ' min';
+}
+function fmtDataLunga(chiave){
+  var p = chiave.split('-');
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  var s = d.toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function distanzaMetri(lat1, lng1, lat2, lng2){
+  var R = 6371000, rad = Math.PI / 180;
+  var dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+function nuovoId(){ return 'v' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+function parseNumero(v){
+  if (v === null || v === undefined || v === '') return null;
+  var n = parseFloat(String(v).replace(',', '.'));
+  return isNaN(n) ? null : n;
+}
+
+/* ---------- Casa ---------- */
+function puntoCasa(){
+  if (impostazioni.lat != null && impostazioni.lng != null)
+    return { lat: impostazioni.lat, lng: impostazioni.lng, nome: impostazioni.indirizzo || 'Casa', daImpostazioni: true };
+  if (casaRilevata)
+    return { lat: casaRilevata.lat, lng: casaRilevata.lng, nome: casaRilevata.nome || 'Casa', daImpostazioni: false };
+  return null;
+}
+function eCasaVisita(v){
+  if (v.casaSegnata) return true;
+  var pc = puntoCasa();
+  if (!pc || v.lat == null) return false;
+  return distanzaMetri(v.lat, v.lng, pc.lat, pc.lng) <= (impostazioni.raggio || 200);
+}
+function eCasaPunto(lat, lng){
+  var pc = puntoCasa();
+  if (!pc || lat == null) return false;
+  return distanzaMetri(lat, lng, pc.lat, pc.lng) <= (impostazioni.raggio || 200);
+}
+function rilevaCasa(visite){
+  var gruppi = {};
+  visite.forEach(function(v){
+    if (v.lat == null) return;
+    var k = v.lat.toFixed(3) + '|' + v.lng.toFixed(3);
+    if (!gruppi[k]) gruppi[k] = { lat: v.lat, lng: v.lng, nome: v.nome, totaleMs: 0, conteggio: 0 };
+    gruppi[k].totaleMs += Math.max(0, v.fine - v.inizio);
+    gruppi[k].conteggio++;
+    if (v.casaSegnata) gruppi[k].casaSegnata = true;
+  });
+  var migliore = null;
+  for (var k in gruppi) {
+    var g = gruppi[k];
+    if (g.casaSegnata) g.totaleMs += 24 * 3600 * 1000; /* il tipo "Casa" del file vince */
+    if (!migliore || g.totaleMs > migliore.totaleMs) migliore = g;
+  }
+  if (migliore && migliore.totaleMs >= 30 * 60000) {
+    casaRilevata = { lat: migliore.lat, lng: migliore.lng, nome: migliore.nome || 'Casa' };
+  }
+}
+
+/* ---------- calcolo giornata ---------- */
+function giornoVuoto(){ return { tratte: [], visite: [] }; }
+function calcolaGiornata(chiave){
+  var g = giorni[chiave] || giornoVuoto();
+  var tratte = (g.tratte || []).slice().sort(function(a, b){ return a.inizio - b.inizio; });
+  var visite = (g.visite || []).slice().sort(function(a, b){ return a.inizio - b.inizio; });
+  var kmTot = 0, kmMezzi = { piedi: 0, auto: 0, bici: 0, moto: 0, mezzi: 0 }, movMin = 0, pauseMin = 0;
+  tratte.forEach(function(t){
+    kmTot += t.km || 0;
+    if (kmMezzi[t.mezzo] === undefined) kmMezzi[t.mezzo] = 0;
+    kmMezzi[t.mezzo] += t.km || 0;
+    movMin += Math.max(0, (t.fine - t.inizio) / 60000);
+    pauseMin += t.pausaMin || 0;
+  });
+  visite.forEach(function(v){
+    if (!eCasaVisita(v)) pauseMin += Math.max(0, (v.fine - v.inizio) / 60000);
+  });
+  /* tempi scoperti tra una tratta e la successiva = pause */
+  for (var i = 1; i < tratte.length; i++) {
+    var da = tratte[i - 1].fine, a = tratte[i].inizio;
+    if (a > da) {
+      var coperto = 0;
+      visite.forEach(function(v){
+        var s = Math.max(v.inizio, da), e = Math.min(v.fine, a);
+        if (e > s) coperto += (e - s) / 60000;
+      });
+      pauseMin += Math.max(0, (a - da) / 60000 - coperto);
+    }
+  }
+  /* uscita e rientro */
+  var uscita = null, rientro = null;
+  visite.forEach(function(v){
+    if (!eCasaVisita(v)) return;
+    var segueFuori = tratte.some(function(t){ return t.inizio >= v.fine - 60000; }) ||
+                     visite.some(function(x){ return !eCasaVisita(x) && x.inizio >= v.fine - 60000; });
+    if (segueFuori && (uscita === null || v.fine < uscita)) uscita = v.fine;
+    var precedeFuori = tratte.some(function(t){ return t.fine <= v.inizio + 60000; }) ||
+                       visite.some(function(x){ return !eCasaVisita(x) && x.fine <= v.inizio + 60000; });
+    if (precedeFuori && (rientro === null || v.inizio > rientro)) rientro = v.inizio;
+  });
+  tratte.forEach(function(t){
+    if (eCasaPunto(t.daLat, t.daLng) && (uscita === null || t.inizio < uscita)) uscita = t.inizio;
+    if (eCasaPunto(t.aLat, t.aLng) && (rientro === null || t.fine > rientro)) rientro = t.fine;
+  });
+  var fuoriMin = (uscita !== null && rientro !== null && rientro > uscita) ? (rientro - uscita) / 60000 : null;
+  return { tratte: tratte, visite: visite, kmTot: kmTot, kmMezzi: kmMezzi, movMin: movMin,
+           pauseMin: pauseMin, uscita: uscita, rientro: rientro, fuoriMin: fuoriMin };
+}
+
+/* ---------- navigazione ---------- */
+function mostraVista(nome){
+  ['giornata', 'storico', 'impostazioni', 'faq'].forEach(function(v){
+    document.getElementById('vista-' + v).classList.toggle('attiva', v === nome);
+    document.getElementById('tab-' + v).classList.toggle('attiva', v === nome);
+  });
+  if (nome === 'storico') renderStorico();
+  if (nome === 'giornata') renderGiornata();
+  window.scrollTo(0, 0);
+}
+function giornoScelto(valore){ if (valore) { giornoCorrente = valore; renderGiornata(); } }
+function cambiaGiorno(delta){
+  var p = giornoCorrente.split('-');
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + delta);
+  giornoCorrente = chiaveGiorno(d);
+  document.getElementById('data-scelta').value = giornoCorrente;
+  renderGiornata();
+}
+
+/* ---------- rendering giornata ---------- */
+function renderGiornata(){
+  document.getElementById('data-scelta').value = giornoCorrente;
+  document.getElementById('titolo-giornata').textContent = fmtDataLunga(giornoCorrente);
+  var info = 'Orario del report impostato: ' + esc(impostazioni.orarioReport || '21:00') + '.';
+  if (giornoCorrente === chiaveGiorno(new Date())) info += ' La giornata di oggi potrebbe essere ancora in corso.';
+  document.getElementById('info-report').textContent = info;
+
+  var c = calcolaGiornata(giornoCorrente);
+  var tot = document.getElementById('totali');
+  tot.innerHTML =
+    '<div class="totale larga"><div class="etichetta">Chilometri totali</div><div class="valore">' + fmtKm(c.kmTot) + '</div></div>' +
+    '<div class="totale"><div class="etichetta">Uscita da casa</div><div class="valore">' + fmtOra(c.uscita) + '</div></div>' +
+    '<div class="totale"><div class="etichetta">Rientro a casa</div><div class="valore">' + fmtOra(c.rientro) + '</div></div>' +
+    '<div class="totale"><div class="etichetta">Tempo fuori casa</div><div class="valore oro">' + fmtDurata(c.fuoriMin) + '</div></div>' +
+    '<div class="totale"><div class="etichetta">In movimento</div><div class="valore">' + fmtDurata(c.movMin) + '</div></div>' +
+    '<div class="totale larga"><div class="etichetta">Pause e soste (fuori casa)</div><div class="valore">' + fmtDurata(c.pauseMin) + '</div></div>';
+
+  var righe = '';
+  Object.keys(MEZZI).forEach(function(m){
+    if (c.kmMezzi[m] > 0)
+      righe += '<tr><td>' + MEZZI[m].icona + ' ' + MEZZI[m].nome + '</td><td>' + fmtKm(c.kmMezzi[m]) + '</td></tr>';
+  });
+  document.getElementById('tabella-mezzi').innerHTML =
+    righe || '<tr><td>Nessuna tratta registrata</td><td>—</td></tr>';
+
+  var eventi = [];
+  c.tratte.forEach(function(t){ eventi.push({ tipo: 'tratta', inizio: t.inizio, dati: t }); });
+  c.visite.forEach(function(v){ eventi.push({ tipo: 'visita', inizio: v.inizio, dati: v }); });
+  eventi.sort(function(a, b){ return a.inizio - b.inizio; });
+
+  var lt = document.getElementById('linea-tempo');
+  if (!eventi.length) {
+    lt.innerHTML = '<div class="vuoto">Nessuna tratta o visita in questa giornata.<br>Importa il file degli Spostamenti oppure aggiungi una tratta a mano.</div>';
+    return;
+  }
+  lt.innerHTML = eventi.map(function(ev){
+    if (ev.tipo === 'tratta') {
+      var t = ev.dati, m = MEZZI[t.mezzo] || MEZZI.auto;
+      var det = m.nome + ' • ' + fmtKm(t.km) + ' • ' + fmtDurata((t.fine - t.inizio) / 60000);
+      if (t.pausaMin) det += ' • pausa ' + fmtDurata(t.pausaMin);
+      if (t.fonte === 'manuale') det += ' • inserita a mano';
+      return '<div class="evento"><div class="icona">' + m.icona + '</div>' +
+        '<div class="corpo"><div class="titolo-ev">' + esc(t.da || 'Partenza') + ' → ' + esc(t.a || 'Arrivo') + '</div>' +
+        '<div class="dettagli">' + esc(det) + '</div></div>' +
+        '<div class="orari">' + fmtOra(t.inizio) + '<br>' + fmtOra(t.fine) + '</div>' +
+        '<button class="cancella" title="Elimina tratta" onclick="cancellaVoce(\'tratta\',\'' + t.id + '\')">✕</button></div>';
+    }
+    var v = ev.dati, casa = eCasaVisita(v);
+    return '<div class="evento"><div class="icona">' + (casa ? '🏠' : '📍') + '</div>' +
+      '<div class="corpo"><div class="titolo-ev">' + esc(v.nome || 'Sosta') + '</div>' +
+      '<div class="dettagli">' + (casa ? 'A casa' : 'Sosta') + ' • ' + fmtDurata((v.fine - v.inizio) / 60000) + '</div></div>' +
+      '<div class="orari">' + fmtOra(v.inizio) + '<br>' + fmtOra(v.fine) + '</div>' +
+      '<button class="cancella" title="Elimina visita" onclick="cancellaVoce(\'visita\',\'' + v.id + '\')">✕</button></div>';
+  }).join('');
+}
+
+function cancellaVoce(tipo, id){
+  if (!confirm('Eliminare questa voce dal diario?')) return;
+  var g = giorni[giornoCorrente];
+  if (!g) return;
+  if (tipo === 'tratta') g.tratte = (g.tratte || []).filter(function(t){ return t.id !== id; });
+  else g.visite = (g.visite || []).filter(function(v){ return v.id !== id; });
+  salvaDati();
+  renderGiornata();
+}
+
+/* ---------- storico ---------- */
+function renderStorico(){
+  var chiavi = Object.keys(giorni).sort().reverse();
+  var el = document.getElementById('elenco-storico');
+  if (!chiavi.length) {
+    el.innerHTML = '<div class="carta"><div class="vuoto">Ancora nessuna giornata nel diario.<br>Importa il file degli Spostamenti dalla scheda «Giornata».</div></div>';
+    return;
+  }
+  el.innerHTML = chiavi.map(function(k){
+    var c = calcolaGiornata(k);
+    var riep = fmtKm(c.kmTot) + ' • ' + c.tratte.length + (c.tratte.length === 1 ? ' tratta' : ' tratte');
+    if (c.fuoriMin !== null) riep += '<br>fuori casa ' + fmtDurata(c.fuoriMin);
+    return '<button class="giorno-storico" onclick="apriGiorno(\'' + k + '\')">' +
+      '<span class="data">' + esc(fmtDataLunga(k)) + '</span>' +
+      '<span class="riepilogo">' + riep + '</span></button>';
+  }).join('');
+}
+function apriGiorno(k){
+  giornoCorrente = k;
+  mostraVista('giornata');
+}
+
+/* ---------- impostazioni ---------- */
+function compilaImpostazioni(){
+  document.getElementById('s-indirizzo').value = impostazioni.indirizzo || '';
+  document.getElementById('s-lat').value = impostazioni.lat != null ? impostazioni.lat : '';
+  document.getElementById('s-lng').value = impostazioni.lng != null ? impostazioni.lng : '';
+  document.getElementById('s-raggio').value = impostazioni.raggio || 200;
+  document.getElementById('s-orario').value = impostazioni.orarioReport || '21:00';
+}
+function salvaImpostazioni(){
+  impostazioni.indirizzo = document.getElementById('s-indirizzo').value.trim();
+  impostazioni.lat = parseNumero(document.getElementById('s-lat').value);
+  impostazioni.lng = parseNumero(document.getElementById('s-lng').value);
+  var r = parseInt(document.getElementById('s-raggio').value, 10);
+  impostazioni.raggio = (!isNaN(r) && r >= 20) ? r : 200;
+  impostazioni.orarioReport = document.getElementById('s-orario').value || '21:00';
+  salvaDati();
+  renderGiornata();
+  alert('Impostazioni salvate.');
+}
+function impostaCasaRilevata(){
+  if (!casaRilevata) return;
+  impostazioni.lat = casaRilevata.lat;
+  impostazioni.lng = casaRilevata.lng;
+  if (!impostazioni.indirizzo) impostazioni.indirizzo = casaRilevata.nome || 'Casa';
+  salvaDati();
+  compilaImpostazioni();
+  renderGiornata();
+  mostraAvvisoCasa('Casa impostata dalle coordinate rilevate dal file. Puoi correggerla nelle Impostazioni.', true);
+}
+function cancellaTuttiIDati(){
+  if (!confirm('Cancellare TUTTI i dati del diario (giornate, tratte e impostazioni)?')) return;
+  if (!confirm('Sei sicuro? L\u2019operazione non si pu\u00f2 annullare.')) return;
+  localStorage.removeItem(CHIAVE_IMPOSTAZIONI);
+  localStorage.removeItem(CHIAVE_GIORNI);
+  localStorage.removeItem(CHIAVE_CASA_RILEVATA);
+  location.reload();
+}
+function mostraAvvisoCasa(testo, ok){
+  var box = document.getElementById('avviso-casa');
+  box.className = 'avviso' + (ok ? ' ok' : '');
+  box.innerHTML = esc(testo);
+  box.classList.remove('nascosto');
+}
+
+/* ---------- form tratta manuale ---------- */
+function apriFormTratta(){
+  document.getElementById('form-tratta').classList.remove('nascosto');
+  document.getElementById('f-da').focus();
+}
+function chiudiFormTratta(){
+  document.getElementById('form-tratta').classList.add('nascosto');
+}
+function salvaTratta(){
+  var da = document.getElementById('f-da').value.trim() || 'Partenza';
+  var a = document.getElementById('f-a').value.trim() || 'Arrivo';
+  var op = document.getElementById('f-partenza').value;
+  var oa = document.getElementById('f-arrivo').value;
+  if (!op || !oa) { alert('Inserisci ora di partenza e ora di arrivo.'); return; }
+  var p = giornoCorrente.split('-');
+  var base = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  function msDaOra(hhmm){
+    var parti = hhmm.split(':');
+    var d = new Date(base.getTime());
+    d.setHours(Number(parti[0]), Number(parti[1]), 0, 0);
+    return d.getTime();
+  }
+  var inizio = msDaOra(op), fine = msDaOra(oa);
+  if (fine <= inizio) fine += 24 * 3600 * 1000; /* arrivo dopo mezzanotte */
+  var km = parseNumero(document.getElementById('f-km').value) || 0;
+  var pausa = parseInt(document.getElementById('f-pausa').value, 10);
+  if (isNaN(pausa) || pausa < 0) pausa = 0;
+  if (!giorni[giornoCorrente]) giorni[giornoCorrente] = giornoVuoto();
+  giorni[giornoCorrente].tratte.push({
+    id: nuovoId(), inizio: inizio, fine: fine, da: da, a: a,
+    daLat: null, daLng: null, aLat: null, aLng: null,
+    km: km, mezzo: document.getElementById('f-mezzo').value,
+    pausaMin: pausa, fonte: 'manuale'
+  });
+  salvaDati();
+  chiudiFormTratta();
+  document.getElementById('f-da').value = '';
+  document.getElementById('f-a').value = '';
+  document.getElementById('f-km').value = '';
+  document.getElementById('f-pausa').value = '';
+  renderGiornata();
+}
+
+/* ---------- importazione file Spostamenti ---------- */
+function mappaMezzo(tipo){
+  var t = String(tipo || '').toUpperCase();
+  if (t.indexOf('WALK') >= 0 || t.indexOf('FOOT') >= 0 || t.indexOf('RUN') >= 0) return 'piedi';
+  if (t.indexOf('CYCL') >= 0 || t.indexOf('BICYCLE') >= 0) return 'bici';
+  if (t.indexOf('MOTORCYCLE') >= 0) return 'moto';
+  if (t.indexOf('BUS') >= 0 || t.indexOf('TRAIN') >= 0 || t.indexOf('SUBWAY') >= 0 ||
+      t.indexOf('TRAM') >= 0 || t.indexOf('FERRY') >= 0 || t.indexOf('METRO') >= 0 ||
+      t.indexOf('TRANSIT') >= 0) return 'mezzi';
+  return 'auto'; /* IN_PASSENGER_VEHICLE, IN_CAR, ecc. */
+}
+function tsDaDurata(dur, nomeInizio, nomeFine){
+  var ini = null, fin = null;
+  if (dur) {
+    if (dur[nomeInizio + 'Ms'] != null) ini = Number(dur[nomeInizio + 'Ms']);
+    else if (dur[nomeInizio]) ini = Date.parse(dur[nomeInizio]);
+    if (dur[nomeFine + 'Ms'] != null) fin = Number(dur[nomeFine + 'Ms']);
+    else if (dur[nomeFine]) fin = Date.parse(dur[nomeFine]);
+  }
+  return { inizio: ini, fine: fin };
+}
+function coordE7(loc){
+  if (!loc) return { lat: null, lng: null };
+  var lat = loc.latitudeE7 != null ? loc.latitudeE7 / 1e7 : (loc.latitude != null ? loc.latitude : null);
+  var lng = loc.longitudeE7 != null ? loc.longitudeE7 / 1e7 : (loc.longitude != null ? loc.longitude : null);
+  return { lat: lat, lng: lng };
+}
+function parseClassico(oggetti, tratte, visite){
+  oggetti.forEach(function(o){
+    if (o.activitySegment) {
+      var s = o.activitySegment;
+      var tempi = tsDaDurata(s.duration, 'startTimestamp', 'endTimestamp');
+      if (tempi.inizio == null && s.startTimestamp) tempi.inizio = Date.parse(s.startTimestamp);
+      if (tempi.fine == null && s.endTimestamp) tempi.fine = Date.parse(s.endTimestamp);
+      if (tempi.inizio == null || tempi.fine == null || isNaN(tempi.inizio) || isNaN(tempi.fine)) return;
+      var da = coordE7(s.startLocation), a = coordE7(s.endLocation);
+      var metri = null;
+      if (s.distance != null) metri = Number(s.distance);
+      else if (s.distanceMeters != null) metri = Number(s.distanceMeters);
+      else if (s.waypointPath && s.waypointPath.distanceMeters != null) metri = Number(s.waypointPath.distanceMeters);
+      if (metri == null && da.lat != null && a.lat != null) metri = distanzaMetri(da.lat, da.lng, a.lat, a.lng);
+      tratte.push({
+        id: nuovoId(), inizio: tempi.inizio, fine: tempi.fine,
+        da: (s.startLocation && s.startLocation.name) || '', a: (s.endLocation && s.endLocation.name) || '',
+        daLat: da.lat, daLng: da.lng, aLat: a.lat, aLng: a.lng,
+        km: metri != null ? metri / 1000 : 0,
+        mezzo: mappaMezzo(s.activityType), pausaMin: 0, fonte: 'import'
+      });
+    }
+    if (o.placeVisit) {
+      var pv = o.placeVisit, loc = pv.location || {};
+      var t2 = tsDaDurata(pv.duration, 'startTimestamp', 'endTimestamp');
+      if (t2.inizio == null || t2.fine == null || isNaN(t2.inizio) || isNaN(t2.fine)) return;
+      var c = coordE7(loc);
+      visite.push({
+        id: nuovoId(), inizio: t2.inizio, fine: t2.fine,
+        nome: loc.name || loc.address || 'Sosta',
+        lat: c.lat, lng: c.lng, casaSegnata: false, fonte: 'import'
+      });
+    }
+  });
+}
+function parseLatLng(s){
+  if (!s) return null;
+  var parti = String(s).split(',');
+  if (parti.length < 2) return null;
+  var lat = parseFloat(parti[0]), lng = parseFloat(parti[1]);
+  return (isNaN(lat) || isNaN(lng)) ? null : { lat: lat, lng: lng };
+}
+function parseNuovoFormato(elenco, tratte, visite){
+  elenco.forEach(function(o){
+    var inizio = o.startTime ? Date.parse(o.startTime) : null;
+    var fine = o.endTime ? Date.parse(o.endTime) : null;
+    if (inizio == null || fine == null || isNaN(inizio) || isNaN(fine)) return;
+    if (o.activity) {
+      var act = o.activity;
+      var da = parseLatLng(act.start && act.start.latLng);
+      var a = parseLatLng(act.end && act.end.latLng);
+      var tipo = act.topCandidate && act.topCandidate.type ? act.topCandidate.type : '';
+      var metri = act.distanceMeters != null ? Number(act.distanceMeters) : null;
+      if (metri == null && da && a) metri = distanzaMetri(da.lat, da.lng, a.lat, a.lng);
+      tratte.push({
+        id: nuovoId(), inizio: inizio, fine: fine, da: '', a: '',
+        daLat: da ? da.lat : null, daLng: da ? da.lng : null,
+        aLat: a ? a.lat : null, aLng: a ? a.lng : null,
+        km: metri != null ? metri / 1000 : 0,
+        mezzo: mappaMezzo(tipo), pausaMin: 0, fonte: 'import'
+      });
+    }
+    if (o.visit) {
+      var tc = o.visit.topCandidate || {};
+      var pos = parseLatLng(tc.placeLocation && tc.placeLocation.latLng);
+      var sem = String(tc.semanticType || '');
+      var nome = 'Sosta';
+      if (/home/i.test(sem)) nome = impostazioni.indirizzo || 'Casa';
+      else if (/work/i.test(sem)) nome = 'Lavoro';
+      visite.push({
+        id: nuovoId(), inizio: inizio, fine: fine, nome: nome,
+        lat: pos ? pos.lat : null, lng: pos ? pos.lng : null,
+        casaSegnata: /home/i.test(sem), fonte: 'import'
+      });
+    }
+  });
+}
+function collegaNomi(tratte, visite){
+  tratte.forEach(function(t){
+    if (!t.da) {
+      var best = null;
+      visite.forEach(function(v){
+        if (v.fine <= t.inizio + 60000 && v.fine >= t.inizio - 15 * 60000)
+          if (!best || v.fine > best.fine) best = v;
+      });
+      t.da = best ? best.nome : 'Partenza';
+    }
+    if (!t.a) {
+      var best2 = null;
+      visite.forEach(function(v){
+        if (v.inizio >= t.fine - 60000 && v.inizio <= t.fine + 15 * 60000)
+          if (!best2 || v.inizio < best2.inizio) best2 = v;
+      });
+      t.a = best2 ? best2.nome : 'Arrivo';
+    }
+  });
+}
+function importaFile(file){
+  var lettore = new FileReader();
+  lettore.onload = function(){
+    var dati;
+    try { dati = JSON.parse(lettore.result); }
+    catch(e) { alert('Il file scelto non è un file JSON valido degli Spostamenti.'); return; }
+    var tratte = [], visite = [];
+    if (dati && Array.isArray(dati.timelineObjects)) parseClassico(dati.timelineObjects, tratte, visite);
+    else if (Array.isArray(dati)) parseNuovoFormato(dati, tratte, visite);
+    else if (dati && Array.isArray(dati.timelineObjects) === false && dati.locations) {
+      alert('Questo sembra un file di cronologia delle posizioni, non l\u2019esportazione degli Spostamenti. Usa: Impostazioni → Posizione → Servizi di localizzazione → Spostamenti → Esporta dati Spostamenti.');
+      return;
+    }
+    if (!tratte.length && !visite.length) {
+      alert('Nel file non ho trovato tratte o visite leggibili. Controlla di aver esportato i dati Spostamenti (Timeline) dal telefono.');
+      return;
+    }
+    collegaNomi(tratte, visite);
+    /* raggruppa per giornata e unisci, tenendo le voci manuali */
+    var perGiorno = {};
+    tratte.forEach(function(t){
+      var k = chiaveGiornoDaMs(t.inizio);
+      if (!perGiorno[k]) perGiorno[k] = { tratte: [], visite: [] };
+      perGiorno[k].tratte.push(t);
+    });
+    visite.forEach(function(v){
+      var k = chiaveGiornoDaMs(v.inizio);
+      if (!perGiorno[k]) perGiorno[k] = { tratte: [], visite: [] };
+      perGiorno[k].visite.push(v);
+    });
+    var chiavi = Object.keys(perGiorno).sort();
+    chiavi.forEach(function(k){
+      var esistente = giorni[k] || giornoVuoto();
+      var manuali = (esistente.tratte || []).filter(function(t){ return t.fonte === 'manuale'; });
+      giorni[k] = { tratte: manuali.concat(perGiorno[k].tratte), visite: perGiorno[k].visite };
+    });
+    /* rilevamento Casa */
+    if (impostazioni.lat == null || impostazioni.lng == null) rilevaCasa(visite);
+    salvaDati();
+    giornoCorrente = chiavi[chiavi.length - 1];
+    document.getElementById('data-scelta').value = giornoCorrente;
+    renderGiornata();
+    var pc = puntoCasa();
+    var testo = 'Importazione completata: ' + chiavi.length + (chiavi.length === 1 ? ' giornata' : ' giornate') +
+      ', ' + tratte.length + (tratte.length === 1 ? ' tratta' : ' tratte') +
+      ', ' + visite.length + (visite.length === 1 ? ' visita' : ' visite') + '.';
+    if (pc && !pc.daImpostazioni) {
+      testo += ' Casa rilevata dal file: «' + (pc.nome || 'Casa') + '».';
+      mostraAvvisoCasa(testo, false);
+      var box = document.getElementById('avviso-casa');
+      var btn = document.createElement('div');
+      btn.innerHTML = '<button class="btn piccolo" style="margin-top:10px;" onclick="impostaCasaRilevata()">🏠 Imposta come Casa</button>';
+      box.appendChild(btn);
+    } else if (pc) {
+      mostraAvvisoCasa(testo + ' Uscita e rientro calcolati rispetto a Casa.', true);
+    } else {
+      mostraAvvisoCasa(testo + ' Non sono riuscito a rilevare Casa: impostala dalla scheda Impostazioni per avere uscita e rientro precisi.', false);
+    }
+  };
+  lettore.onerror = function(){ alert('Errore nella lettura del file.'); };
+  lettore.readAsText(file);
+}
+
+/* ---------- stampa report ---------- */
+function stampaReport(){
+  var c = calcolaGiornata(giornoCorrente);
+  var pc = puntoCasa();
+  var nomeCasa = impostazioni.indirizzo || (pc ? pc.nome : 'Casa');
+  var html = '<h1>Diario Giornaliero Tratte di Bisesi Gianluca</h1>' +
+    '<div class="data-report"><strong>' + esc(fmtDataLunga(giornoCorrente)) + '</strong></div>' +
+    '<table><tr><th>Uscita da casa (' + esc(nomeCasa) + ')</th><td class="num">' + fmtOra(c.uscita) + '</td>' +
+    '<th>Rientro a casa</th><td class="num">' + fmtOra(c.rientro) + '</td></tr>' +
+    '<tr><th>Tempo fuori casa</th><td class="num">' + fmtDurata(c.fuoriMin) + '</td>' +
+    '<th>Chilometri totali</th><td class="num">' + fmtKm(c.kmTot) + '</td></tr>' +
+    '<tr><th>Tempo in movimento</th><td class="num">' + fmtDurata(c.movMin) + '</td>' +
+    '<th>Pause e soste</th><td class="num">' + fmtDurata(c.pauseMin) + '</td></tr></table>' +
+    '<h2>Chilometri per mezzo</h2><table>';
+  var haMezzi = false;
+  Object.keys(MEZZI).forEach(function(m){
+    if (c.kmMezzi[m] > 0) {
+      haMezzi = true;
+      html += '<tr><td>' + MEZZI[m].nome + '</td><td class="num">' + fmtKm(c.kmMezzi[m]) + '</td></tr>';
+    }
+  });
+  if (!haMezzi) html += '<tr><td colspan="2">Nessuna tratta registrata</td></tr>';
+  html += '</table><h2>Tratte e visite</h2><table><tr><th>Orario</th><th>Voce</th><th>Dettagli</th></tr>';
+  var eventi = [];
+  c.tratte.forEach(function(t){ eventi.push({ tipo: 'tratta', inizio: t.inizio, dati: t }); });
+  c.visite.forEach(function(v){ eventi.push({ tipo: 'visita', inizio: v.inizio, dati: v }); });
+  eventi.sort(function(a, b){ return a.inizio - b.inizio; });
+  if (!eventi.length) html += '<tr><td colspan="3">Nessuna voce registrata in questa giornata.</td></tr>';
+  eventi.forEach(function(ev){
+    if (ev.tipo === 'tratta') {
+      var t = ev.dati;
+      html += '<tr><td>' + fmtOra(t.inizio) + ' – ' + fmtOra(t.fine) + '</td>' +
+        '<td>' + esc(t.da || 'Partenza') + ' → ' + esc(t.a || 'Arrivo') + '</td>' +
+        '<td>' + (MEZZI[t.mezzo] ? MEZZI[t.mezzo].nome : t.mezzo) + ' • ' + fmtKm(t.km) +
+        (t.pausaMin ? ' • pausa ' + fmtDurata(t.pausaMin) : '') + '</td></tr>';
+    } else {
+      var v = ev.dati;
+      html += '<tr><td>' + fmtOra(v.inizio) + ' – ' + fmtOra(v.fine) + '</td>' +
+        '<td>' + esc(v.nome || 'Sosta') + '</td>' +
+        '<td>' + (eCasaVisita(v) ? 'A casa' : 'Sosta') + ' • ' + fmtDurata((v.fine - v.inizio) / 60000) + '</td></tr>';
+    }
+  });
+  html += '</table><div class="nota">Report generato dal Diario Giornaliero Tratte. Orario del report impostato: ' +
+    esc(impostazioni.orarioReport || '21:00') + '. I dati restano salvati sul dispositivo.</div>';
+  document.getElementById('print-area').innerHTML = html;
+  window.print();
+}
+
+/* ---------- avvio ---------- */
+document.getElementById('file-import').addEventListener('change', function(){
+  if (this.files && this.files[0]) importaFile(this.files[0]);
+  this.value = '';
+});
+compilaImpostazioni();
+document.getElementById('data-scelta').value = giornoCorrente;
+renderGiornata();
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){ /* uso offline non disponibile */ });
+  });
+}
+</script>
+</body>
+</html>

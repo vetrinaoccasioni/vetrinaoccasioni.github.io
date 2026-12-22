@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Buste Paga di Bisesi Gianluca</title><meta property="og:type" content="website"><meta property="og:title" content="App Buste Paga di Bisesi Gianluca"><meta property="og:description" content="Genera le buste paga dei tuoi dipendenti: dati azienda e dipendente, voci, trattenute e netto calcolati in automatico, PDF pronto da scaricare."><meta property="og:url" content="https://vetrinaoccasioni.site/buste-paga/"><meta property="og:image" content="https://gianlucabisesisocialmediamanager.space/og-condivisione.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="App Buste Paga di Bisesi Gianluca"><meta name="twitter:description" content="Genera le buste paga dei tuoi dipendenti: dati azienda e dipendente, voci, trattenute e netto calcolati in automatico, PDF pronto da scaricare."><meta name="twitter:image" content="https://gianlucabisesisocialmediamanager.space/og-condivisione.jpg">
+<meta name="description" content="Genera le buste paga dei tuoi dipendenti: voci, trattenute e netto calcolati in automatico, con PDF da scaricare. Dati salvati solo sul tuo dispositivo.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--blu:#1f4e79;--blu2:#2e75b6;--oro:#c98a12;--bg:#eef3f8;--card:#fff;--tx:#1c2733;--mut:#5a6b7d;--bd:#cfdce8;--ok:#1e7a34;--rosso:#b02a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+header{background:linear-gradient(135deg,#14324f,var(--blu) 55%,var(--blu2));color:#fff;padding:18px 16px 14px;text-align:center;border-bottom:4px solid var(--oro)}
+header h1{font-size:1.28rem;line-height:1.25}
+header p{opacity:.92;font-size:.85rem;margin-top:4px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(20,50,80,.06)}
+.card h2{font-size:1.05rem;color:var(--blu);margin-bottom:10px}
+.card h3{font-size:.95rem;color:var(--blu);margin:12px 0 8px}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--mut);margin:9px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;font-size:.95rem;background:#fbfdff;color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blu2);border-color:var(--blu2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{display:inline-block;border:none;cursor:pointer;border-radius:10px;padding:12px 18px;font-size:.95rem;font-weight:700;text-align:center}
+.btn-blu{background:var(--blu);color:#fff}.btn-oro{background:var(--oro);color:#fff}.btn-ok{background:var(--ok);color:#fff}
+.btn-ghost{background:#fff;color:var(--blu);border:2px solid var(--blu)}
+.btn-sm{padding:8px 12px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:12px}.mb{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:7px 8px;border-bottom:1px solid #e3ebf2;text-align:left;vertical-align:top}
+th{color:var(--blu);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:800;border-top:2px solid var(--blu);color:var(--blu)}
+tr.netto td{font-weight:800;font-size:1.05rem;background:#eaf4ec;color:var(--ok);border-top:2px solid var(--ok)}
+.mut{color:var(--mut);font-size:.85rem}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);display:flex;z-index:20}
+nav.tabs button{flex:1;background:none;border:none;padding:11px 4px;font-size:.82rem;font-weight:700;color:var(--mut);cursor:pointer}
+nav.tabs button.on{color:var(--blu);border-top:3px solid var(--oro)}
+.pagina{display:none}.pagina.on{display:block}
+.item{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fbfdff}
+.faq dt{font-weight:700;color:var(--blu);margin-top:12px}
+.faq dd{margin:4px 0 0;color:var(--tx);font-size:.92rem;line-height:1.45}
+.avviso{background:#fdf6e0;border:1px solid #e5cf8a;border-radius:10px;padding:10px 12px;font-size:.86rem;margin-bottom:12px}
+/* ===== Cedolino (anteprima e stampa) ===== */
+#cedolino{background:#fff;color:#111;border:1px solid #999;padding:18px;font-size:.82rem;line-height:1.35}
+#cedolino .cz-head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:8px}
+#cedolino h4{font-size:1rem}
+#cedolino table{font-size:.8rem}
+#cedolino th,#cedolino td{border-bottom:1px solid #ccc;padding:4px 6px}
+#cedolino .cz-netto{background:#eaf4ec;font-weight:800;font-size:.95rem}
+#cedolino .cz-foot{margin-top:10px;border-top:1px solid #999;padding-top:6px;font-size:.72rem;color:#444}
+@media print{
+  body{padding:0;background:#fff}
+  header,nav.tabs,.noprint{display:none!important}
+  main{max-width:none;padding:0}
+  .card{border:none;box-shadow:none;padding:0;margin:0}
+  .pagina{display:none!important}
+  #pg-cedolino{display:block!important}
+  #cedolino{border:none;padding:0}
+  @page{margin:12mm}
+}
+</style>
+<script>window.goatcounter={path:'/buste-paga/'}</script>
+<script data-goatcounter="https://vetrinaoccasioni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <h1>🧾 App Buste Paga di Bisesi Gianluca</h1>
+  <p>Genera le buste paga dei tuoi dipendenti: calcoli automatici e PDF da scaricare. I dati restano sul tuo dispositivo.</p>
+</header>
+<main>
+
+<!-- ================= DATI ================= -->
+<section class="pagina on" id="pg-dati">
+  <div class="card">
+    <h2>🏢 Dati azienda (datore di lavoro)</h2>
+    <label>Ragione sociale / Nome azienda</label>
+    <input id="az-nome" placeholder="Es. Rossi S.r.l.">
+    <div class="grid2">
+      <div><label>Indirizzo sede</label><input id="az-indirizzo" placeholder="Via, civico, CAP, città"></div>
+      <div><label>Partita IVA</label><input id="az-piva" placeholder="Es. 01234567890"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Codice fiscale azienda</label><input id="az-cf"></div>
+      <div><label>Posizione INPS / Matricola (facoltativo)</label><input id="az-inps"></div>
+    </div>
+    <div class="row mt"><button class="btn btn-blu btn-sm" onclick="salvaAzienda()">💾 Salva dati azienda</button></div>
+  </div>
+
+  <div class="card">
+    <h2>👥 Dipendenti</h2>
+    <div id="elenco-dip"></div>
+    <h3 id="tit-dip">➕ Nuovo dipendente</h3>
+    <div class="grid2">
+      <div><label>Nome</label><input id="dp-nome"></div>
+      <div><label>Cognome</label><input id="dp-cognome"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Codice fiscale</label><input id="dp-cf"></div>
+      <div><label>Qualifica / Mansione</label><input id="dp-qualifica" placeholder="Es. Operaio, Impiegato, Cameriere"></div>
+    </div>
+    <div class="grid3">
+      <div><label>Livello / Categoria</label><input id="dp-livello" placeholder="Es. 5° livello"></div>
+      <div><label>Data di assunzione</label><input id="dp-assunzione" type="date"></div>
+      <div><label>Tipo contratto</label>
+        <select id="dp-contratto"><option>Indeterminato</option><option>Determinato</option><option>Apprendistato</option><option>Part-time</option><option>Stagionale</option><option>Altro</option></select></div>
+    </div>
+    <label>IBAN del dipendente (per il bonifico dello stipendio)</label>
+    <input id="dp-iban" placeholder="IT...">
+    <div class="row mt">
+      <button class="btn btn-blu btn-sm" onclick="salvaDipendente()">💾 Salva dipendente</button>
+      <button class="btn btn-ghost btn-sm" onclick="azzeraDipendente()">Azzera campi</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CEDOLINO ================= -->
+<section class="pagina" id="pg-cedolino-pg">
+  <div class="card noprint">
+    <h2>🧾 Nuovo cedolino</h2>
+    <div class="avviso">⚠️ Questo strumento genera un cedolino di cortesia con calcoli semplificati (aliquote e percentuali sono modificabili). Per le buste paga ufficiali fai sempre verificare i conteggi dal tuo consulente del lavoro.</div>
+    <div class="grid3">
+      <div><label>Dipendente</label><select id="cd-dip"></select></div>
+      <div><label>Mese</label>
+        <select id="cd-mese"><option>Gennaio</option><option>Febbraio</option><option>Marzo</option><option>Aprile</option><option>Maggio</option><option>Giugno</option><option>Luglio</option><option>Agosto</option><option>Settembre</option><option>Ottobre</option><option>Novembre</option><option>Dicembre</option></select></div>
+      <div><label>Anno</label><input id="cd-anno" type="number"></div>
+    </div>
+    <div class="grid3">
+      <div><label>Giorni lavorati</label><input id="cd-giorni" type="number" step="1" value="26"></div>
+      <div><label>Ore lavorate</label><input id="cd-ore" type="number" step="0.5" value="168"></div>
+      <div><label>Data di pagamento</label><input id="cd-pagamento" type="date"></div>
+    </div>
+
+    <h3>💶 Competenze (quanto matura il dipendente)</h3>
+    <div class="grid2">
+      <div><label>Paga base (€)</label><input id="v-base" type="number" step="0.01" value="0"></div>
+      <div><label>Contingenza (€)</label><input id="v-contingenza" type="number" step="0.01" value="0"></div>
+    </div>
+    <div class="grid3">
+      <div><label>EDR (€)</label><input id="v-edr" type="number" step="0.01" value="10.33"></div>
+      <div><label>Scatti di anzianità (€)</label><input id="v-scatti" type="number" step="0.01" value="0"></div>
+      <div><label>Superminimo (€)</label><input id="v-super" type="number" step="0.01" value="0"></div>
+    </div>
+    <div class="grid3">
+      <div><label>Ore straordinario</label><input id="v-stra-ore" type="number" step="0.5" value="0"></div>
+      <div><label>Tariffa oraria straordinario (€)</label><input id="v-stra-tar" type="number" step="0.01" value="0"></div>
+      <div><label>Festività / domeniche (€)</label><input id="v-fest" type="number" step="0.01" value="0"></div>
+    </div>
+    <div class="grid3">
+      <div><label>Premio / bonus (€)</label><input id="v-premio" type="number" step="0.01" value="0"></div>
+      <div><label>Indennità / trasferte (€)</label><input id="v-indennita" type="number" step="0.01" value="0"></div>
+      <div><label>Altre competenze (€)</label><input id="v-altre" type="number" step="0.01" value="0"></div>
+    </div>
+
+    <h3>➖ Trattenute (quanto viene tolto)</h3>
+    <div class="grid3">
+      <div><label>Contributi INPS dipendente (%)</label><input id="t-inps" type="number" step="0.01" value="9.19"></div>
+      <div><label>Detrazioni totali (€) — lavoro dipendente, coniuge, figli</label><input id="t-detr" type="number" step="0.01" value="0"></div>
+      <div><label>Altre trattenute (€)</label><input id="t-altre" type="number" step="0.01" value="0"></div>
+    </div>
+    <div class="grid3">
+      <div><label>Addizionale regionale (%)</label><input id="t-reg" type="number" step="0.01" value="1.23"></div>
+      <div><label>Addizionale comunale (%)</label><input id="t-com" type="number" step="0.01" value="0.80"></div>
+      <div><label>Anticipo già dato (€)</label><input id="t-anticipo" type="number" step="0.01" value="0"></div>
+    </div>
+
+    <h3>🌴 Ferie e permessi (situazione del mese)</h3>
+    <div class="grid3">
+      <div><label>Ferie residue (giorni)</label><input id="f-residue" type="number" step="0.5" value="0"></div>
+      <div><label>Ferie godute nel mese (giorni)</label><input id="f-godute" type="number" step="0.5" value="0"></div>
+      <div><label>Permessi/ROL residui (ore)</label><input id="f-rol" type="number" step="0.5" value="0"></div>
+    </div>
+    <label>Note sul cedolino (facoltativo)</label>
+    <input id="cd-note" placeholder="Es. mensilità di dicembre con tredicesima">
+    <div class="row mt">
+      <button class="btn btn-oro" onclick="calcolaEMostra()">🧮 Calcola e mostra il cedolino</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="noprint">📄 Anteprima cedolino</h2>
+    <div id="cedolino"><p class="mut">Compila i dati qui sopra e premi «Calcola e mostra il cedolino»: qui compare la busta paga pronta da scaricare.</p></div>
+    <div class="row mt noprint">
+      <button class="btn btn-ok" id="btn-pdf" onclick="scaricaPDF()" disabled>⬇️ Scarica il PDF</button>
+      <button class="btn btn-blu" id="btn-salva" onclick="salvaCedolino()" disabled>💾 Salva nello storico</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORICO ================= -->
+<section class="pagina" id="pg-storico">
+  <div class="card">
+    <h2>🗂️ Storico cedolini</h2>
+    <div id="elenco-cedolini"></div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="pagina" id="pg-faq">
+  <div class="card">
+    <h2>❓ Domande frequenti</h2>
+    <dl class="faq">
+      <dt>Come creo una busta paga?</dt>
+      <dd>1) Nella scheda «Dati» salva i dati della tua azienda e aggiungi il dipendente. 2) Vai su «Cedolino», scegli il dipendente e il mese. 3) Inserisci paga base, contingenza e le altre voci. 4) Premi «Calcola e mostra il cedolino». 5) Premi «Scarica il PDF» per salvare o stampare la busta paga.</dd>
+      <dt>Come vengono calcolate le trattenute?</dt>
+      <dd>I contributi INPS a carico del dipendente (di norma 9,19%, modificabile) si calcolano sul totale delle competenze. L'IRPEF si calcola sull'imponibile rimasto, con gli scaglioni vigenti (23% fino a 28.000 € annui, 35% fino a 50.000 €, 43% oltre, rapportati al mese), meno le detrazioni che inserisci tu. Poi si aggiungono le addizionali regionale e comunale con le percentuali che imposti.</dd>
+      <dt>Questo cedolino è una busta paga ufficiale?</dt>
+      <dd>È un cedolino di cortesia generato con calcoli semplificati: utile per preventivi, simulazioni e promemoria. Per le buste paga ufficiali e gli adempimenti (UniEmens, F24, CU) rivolgiti sempre al tuo consulente del lavoro.</dd>
+      <dt>Dove vengono salvati i dati?</dt>
+      <dd>Solo su questo dispositivo, nel browser: niente account e niente invio a server. Se cambi telefono o cancelli i dati del browser, lo storico si perde: salva i PDF dei cedolini che ti servono.</dd>
+      <dt>Cos'è il TFR indicato nel cedolino?</dt>
+      <dd>È la quota di trattamento di fine rapporto maturata nel mese (retribuzione utile diviso 13,5): è un accantonamento dell'azienda, non viene tolto dal netto del mese.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<nav class="tabs">
+  <button class="on" data-pg="pg-dati" onclick="vai('pg-dati',this)">🏢 Dati</button>
+  <button data-pg="pg-cedolino-pg" onclick="vai('pg-cedolino-pg',this)">🧾 Cedolino</button>
+  <button data-pg="pg-storico" onclick="vai('pg-storico',this)">🗂️ Storico</button>
+  <button data-pg="pg-faq" onclick="vai('pg-faq',this)">❓ FAQ</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const eur=n=>'€ '+Number(n||0).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=id=>{const v=parseFloat(($(id).value||'').toString().replace(',','.'));return isNaN(v)?0:v};
+let db={azienda:{},dipendenti:[],cedolini:[]};
+try{const s=localStorage.getItem('bustepagaGB');if(s)db=JSON.parse(s)}catch(e){}
+let dipModifica=-1, ultimoCedolino=null;
+function salvaDB(){try{localStorage.setItem('bustepagaGB',JSON.stringify(db))}catch(e){}}
+function vai(id,btn){document.querySelectorAll('.pagina').forEach(p=>p.classList.remove('on'));$(id).classList.add('on');document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');window.scrollTo(0,0)}
+/* ===== Azienda ===== */
+function salvaAzienda(){db.azienda={nome:$('az-nome').value.trim(),indirizzo:$('az-indirizzo').value.trim(),piva:$('az-piva').value.trim(),cf:$('az-cf').value.trim(),inps:$('az-inps').value.trim()};salvaDB();alert('Dati azienda salvati ✅')}
+function caricaAzienda(){const a=db.azienda||{};$('az-nome').value=a.nome||'';$('az-indirizzo').value=a.indirizzo||'';$('az-piva').value=a.piva||'';$('az-cf').value=a.cf||'';$('az-inps').value=a.inps||''}
+/* ===== Dipendenti ===== */
+function azzeraDipendente(){dipModifica=-1;['dp-nome','dp-cognome','dp-cf','dp-qualifica','dp-livello','dp-assunzione','dp-iban'].forEach(i=>$(i).value='');$('dp-contratto').value='Indeterminato';$('tit-dip').textContent='➕ Nuovo dipendente'}
+function salvaDipendente(){
+  const d={nome:$('dp-nome').value.trim(),cognome:$('dp-cognome').value.trim(),cf:$('dp-cf').value.trim(),qualifica:$('dp-qualifica').value.trim(),livello:$('dp-livello').value.trim(),assunzione:$('dp-assunzione').value,contratto:$('dp-contratto').value,iban:$('dp-iban').value.trim()};
+  if(!d.nome||!d.cognome){alert('Inserisci almeno nome e cognome del dipendente.');return}
+  if(dipModifica>=0)db.dipendenti[dipModifica]=d;else db.dipendenti.push(d);
+  salvaDB();azzeraDipendente();mostraDipendenti();aggiornaSelectDip();alert('Dipendente salvato ✅')}
+function mostraDipendenti(){
+  const box=$('elenco-dip');
+  if(!db.dipendenti.length){box.innerHTML='<p class="mut">Nessun dipendente salvato: aggiungi il primo con il modulo qui sotto.</p>';return}
+  box.innerHTML=db.dipendenti.map((d,i)=>'<div class="item"><b>'+esc(d.cognome)+' '+esc(d.nome)+'</b> — '+esc(d.qualifica||'')+(d.livello?' · '+esc(d.livello):'')+'<br><span class="mut">'+esc(d.contratto||'')+(d.assunzione?' · assunto il '+d.assunzione:'')+'</span><div class="row mt"><button class="btn btn-ghost btn-sm" onclick="modificaDip('+i+')">✏️ Modifica</button><button class="btn btn-ghost btn-sm" onclick="eliminaDip('+i+')">🗑️ Elimina</button></div></div>').join('')}
+function modificaDip(i){const d=db.dipendenti[i];dipModifica=i;$('dp-nome').value=d.nome||'';$('dp-cognome').value=d.cognome||'';$('dp-cf').value=d.cf||'';$('dp-qualifica').value=d.qualifica||'';$('dp-livello').value=d.livello||'';$('dp-assunzione').value=d.assunzione||'';$('dp-contratto').value=d.contratto||'Indeterminato';$('dp-iban').value=d.iban||'';$('tit-dip').textContent='✏️ Modifica dipendente';window.scrollTo(0,document.body.scrollHeight)}
+function eliminaDip(i){if(!confirm('Eliminare questo dipendente dalla rubrica?'))return;db.dipendenti.splice(i,1);salvaDB();mostraDipendenti();aggiornaSelectDip()}
+function aggiornaSelectDip(){const s=$('cd-dip');s.innerHTML=db.dipendenti.map((d,i)=>'<option value="'+i+'">'+esc(d.cognome)+' '+esc(d.nome)+'</option>').join('')||'<option value="-1">Nessun dipendente: aggiungilo nella scheda Dati</option>'}
+function esc(t){return (t||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* ===== Calcolo cedolino ===== */
+function irpefMensile(imponibileMese){
+  const annuo=imponibileMese*12;let lorda;
+  if(annuo<=28000)lorda=annuo*0.23;
+  else if(annuo<=50000)lorda=28000*0.23+(annuo-28000)*0.35;
+  else lorda=28000*0.23+22000*0.35+(annuo-50000)*0.43;
+  return lorda/12}
+function calcolaEMostra(){
+  const idx=parseInt($('cd-dip').value);if(idx<0||!db.dipendenti[idx]){alert('Prima aggiungi un dipendente nella scheda Dati.');return}
+  const d=db.dipendenti[idx],a=db.azienda||{};
+  const stra=num('v-stra-ore')*num('v-stra-tar');
+  const voci=[['Paga base',num('v-base')],['Contingenza',num('v-contingenza')],['EDR',num('v-edr')],['Scatti di anzianità',num('v-scatti')],['Superminimo',num('v-super')],['Straordinari ('+num('v-stra-ore')+' ore)',stra],['Festività / domeniche',num('v-fest')],['Premio / bonus',num('v-premio')],['Indennità / trasferte',num('v-indennita')],['Altre competenze',num('v-altre')]].filter(v=>v[1]!==0);
+  const totComp=voci.reduce((s,v)=>s+v[1],0);
+  const inps=totComp*num('t-inps')/100;
+  const impFisc=Math.max(0,totComp-inps);
+  const irpef=Math.max(0,irpefMensile(impFisc)-num('t-detr'));
+  const addReg=impFisc*num('t-reg')/100, addCom=impFisc*num('t-com')/100;
+  const trat=[[ 'Contributi INPS ('+num('t-inps')+'%)',inps],['IRPEF netta',irpef],['Addizionale regionale ('+num('t-reg')+'%)',addReg],['Addizionale comunale ('+num('t-com')+'%)',addCom],['Altre trattenute',num('t-altre')],['Anticipo già dato',num('t-anticipo')]].filter(v=>v[1]!==0);
+  const totTrat=trat.reduce((s,v)=>s+v[1],0);
+  const netto=totComp-totTrat;
+  const tfr=totComp/13.5;
+  ultimoCedolino={dipendente:d.cognome+' '+d.nome,mese:$('cd-mese').value,anno:$('cd-anno').value,netto:Math.round(netto*100)/100,data:new Date().toISOString()};
+  const righeC=voci.map(v=>'<tr><td>'+v[0]+'</td><td class="num">'+eur(v[1])+'</td></tr>').join('');
+  const righeT=trat.map(v=>'<tr><td>'+v[0]+'</td><td class="num">'+eur(v[1])+'</td></tr>').join('');
+  $('cedolino').innerHTML=
+   '<div class="cz-head"><div><h4>'+esc(a.nome||'Azienda')+'</h4><div>'+esc(a.indirizzo||'')+'</div><div>'+(a.piva?'P.IVA '+esc(a.piva):'')+(a.cf?' · CF '+esc(a.cf):'')+(a.inps?' · Matr. INPS '+esc(a.inps):'')+'</div></div>'
+  +'<div style="text-align:right"><h4>CEDOLINO PAGA</h4><div>'+$('cd-mese').value+' '+$('cd-anno').value+'</div><div>Pagamento: '+($('cd-pagamento').value||'—')+'</div></div></div>'
+  +'<table><tr><th>Dipendente</th><th>Qualifica</th><th>Livello</th><th>Contratto</th><th>Assunzione</th></tr><tr><td><b>'+esc(d.cognome)+' '+esc(d.nome)+'</b>'+(d.cf?'<br>CF '+esc(d.cf):'')+'</td><td>'+esc(d.qualifica||'—')+'</td><td>'+esc(d.livello||'—')+'</td><td>'+esc(d.contratto||'—')+'</td><td>'+(d.assunzione||'—')+'</td></tr></table>'
+  +'<p style="margin:6px 0">Giorni lavorati: <b>'+num('cd-giorni')+'</b> · Ore lavorate: <b>'+num('cd-ore')+'</b>'+(d.iban?' · IBAN: '+esc(d.iban):'')+'</p>'
+  +'<h4 style="margin-top:8px">Competenze</h4><table>'+righeC+'<tr class="tot"><td>Totale competenze</td><td class="num">'+eur(totComp)+'</td></tr></table>'
+  +'<h4 style="margin-top:8px">Trattenute</h4><table>'+(righeT||'<tr><td>Nessuna trattenuta</td><td class="num">'+eur(0)+'</td></tr>')+'<tr class="tot"><td>Totale trattenute</td><td class="num">'+eur(totTrat)+'</td></tr></table>'
+  +'<table><tr class="cz-netto"><td>NETTO IN BUSTA</td><td class="num">'+eur(netto)+'</td></tr></table>'
+  +'<p style="margin-top:6px">TFR maturato nel mese (accantonamento azienda): <b>'+eur(tfr)+'</b> · Ferie residue: <b>'+num('f-residue')+' giorni</b> (godute nel mese: '+num('f-godute')+') · Permessi/ROL residui: <b>'+num('f-rol')+' ore</b></p>'
+  +($('cd-note').value?'<p>Note: '+esc($('cd-note').value)+'</p>':'')
+  +'<div class="cz-foot">Cedolino di cortesia generato con l\'App Buste Paga di Bisesi Gianluca: calcoli semplificati, da far verificare al consulente del lavoro per gli usi ufficiali.</div>';
+  $('btn-pdf').disabled=false;$('btn-salva').disabled=false;
+  document.getElementById('cedolino').scrollIntoView({behavior:'smooth'})}
+function scaricaPDF(){window.print()}
+function salvaCedolino(){if(!ultimoCedolino)return;db.cedolini.unshift(ultimoCedolino);if(db.cedolini.length>200)db.cedolini.length=200;salvaDB();mostraStorico();alert('Cedolino salvato nello storico ✅')}
+function mostraStorico(){const box=$('elenco-cedolini');if(!db.cedolini.length){box.innerHTML='<p class="mut">Nessun cedolino salvato.</p>';return}box.innerHTML=db.cedolini.map((c,i)=>'<div class="item"><b>'+esc(c.dipendente)+'</b> — '+esc(c.mese)+' '+esc(c.anno)+'<br><span class="mut">Netto: <b>'+eur(c.netto)+'</b> · salvato il '+new Date(c.data).toLocaleDateString('it-IT')+'</span> <button class="btn btn-ghost btn-sm" onclick="eliminaCed('+i+')">🗑️</button></div>').join('')}
+function eliminaCed(i){db.cedolini.splice(i,1);salvaDB();mostraStorico()}
+/* ===== Avvio ===== */
+(function(){const oggi=new Date();$('cd-anno').value=oggi.getFullYear();$('cd-mese').selectedIndex=oggi.getMonth();caricaAzienda();mostraDipendenti();aggiornaSelectDip();mostraStorico();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}})();
+</script>
+</body>
+</html>

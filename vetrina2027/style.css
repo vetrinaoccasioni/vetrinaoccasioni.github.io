@@ -1,0 +1,185 @@
+/* Siti Web & Social Media Manager — stile clone vetrina (GitHub Pages) */
+:root{
+  --blue-dark:#0d2b4c;
+  --blue:#14508c;
+  --azure:#2f8fdd;
+  --azure-light:#e8f3fb;
+  --accent:#f59e0b;
+  --accent-dark:#d97706;
+  --text:#1f2937;
+  --muted:#5b6b7c;
+  --bg:#ffffff;
+  --bg-alt:#f2f7fc;
+  --border:#d7e3ef;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
+}
+.container{max-width:1080px;margin:0 auto;padding:0 20px}
+.container.narrow{max-width:760px}
+a{color:var(--blue)}
+a:hover{color:var(--azure)}
+h1,h2,h3{color:var(--blue-dark);line-height:1.25}
+h2{font-size:1.8rem;margin-bottom:14px;text-align:center}
+h3{font-size:1.15rem;margin-bottom:8px}
+
+/* Header */
+.site-header{
+  background:var(--blue-dark);
+  color:#fff;
+  position:sticky;top:0;z-index:10;
+  box-shadow:0 2px 8px rgba(13,43,76,.25);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column}
+.brand-name{font-weight:700;font-size:1.15rem;letter-spacing:.2px}
+.brand-sub{font-size:.85rem;color:#bcd7f0}
+.main-nav{display:flex;gap:18px;flex-wrap:wrap}
+.main-nav a{color:#eaf4fd;text-decoration:none;font-weight:600;font-size:.95rem}
+.main-nav a:hover{color:var(--accent)}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 55%,var(--azure) 100%);
+  color:#fff;
+  text-align:center;
+  padding:64px 0 56px;
+}
+.hero h1{color:#fff;font-size:2.4rem;margin-bottom:16px}
+.hero-lead{max-width:720px;margin:0 auto 26px;font-size:1.1rem;color:#e6f2fc}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* Buttons */
+.btn{
+  display:inline-block;padding:12px 24px;border-radius:999px;
+  font-weight:700;text-decoration:none;font-size:1rem;
+  transition:background .2s,color .2s,transform .1s;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#231a02}
+.btn-primary:hover{background:var(--accent-dark);color:#fff}
+.btn-light{background:#fff;color:var(--blue-dark)}
+.btn-light:hover{background:var(--azure-light);color:var(--blue-dark)}
+.btn-social{background:var(--blue);color:#fff}
+.btn-social:hover{background:var(--blue-dark);color:#fff}
+
+/* Highlights */
+.highlights{padding:34px 0 6px}
+.highlights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.highlight-card{
+  background:var(--azure-light);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;text-align:center;
+}
+
+/* Sections */
+.section{padding:52px 0}
+.section-alt{background:var(--bg-alt)}
+.section-lead{max-width:760px;margin:0 auto;text-align:center;color:var(--muted)}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.service-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:0 2px 6px rgba(13,43,76,.05);
+}
+.service-card p{color:var(--muted);margin-bottom:10px}
+.service-card p:last-child{margin-bottom:0}
+
+/* Offers */
+.offers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.offer-card{
+  background:#fff;border:2px solid var(--border);border-radius:var(--radius);
+  padding:26px 22px;text-align:center;
+}
+.offer-featured{border-color:var(--accent);box-shadow:0 6px 18px rgba(245,158,11,.18)}
+.offer-price{font-size:2.2rem;font-weight:800;color:var(--blue);margin-bottom:6px}
+.offer-per{font-size:1rem;font-weight:600;color:var(--muted)}
+.offer-card p{color:var(--muted)}
+.promo-banner{
+  margin-top:26px;text-align:center;
+  background:linear-gradient(135deg,#fff7e6,#ffedcc);
+  border:2px dashed var(--accent);border-radius:var(--radius);
+  padding:26px 22px;
+}
+.promo-banner h3{color:var(--accent-dark)}
+.promo-banner p{margin-bottom:16px}
+
+/* Steps */
+.steps{
+  list-style:none;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:18px;margin-top:28px;
+}
+.steps li{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;text-align:center;
+}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--blue);color:#fff;font-weight:800;font-size:1.15rem;
+  margin-bottom:10px;
+}
+.steps p{color:var(--muted);font-size:.95rem}
+
+/* Newsletter */
+.newsletter{text-align:center}
+.newsletter .btn{margin-top:18px}
+
+/* Contacts */
+.contact-mail{text-align:center;font-size:1.15rem;margin:18px 0 22px}
+.social-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Privacy page */
+.narrow h1{font-size:2rem;margin-bottom:20px;color:var(--blue-dark)}
+.narrow h2{text-align:left;font-size:1.3rem;margin:26px 0 8px}
+.narrow p,.narrow li{color:var(--muted)}
+.narrow ul{margin:8px 0 8px 22px}
+
+/* Footer */
+.site-footer{background:var(--blue-dark);color:#cfe4f7;padding:26px 0;margin-top:0}
+.footer-inner{text-align:center;font-size:.95rem}
+.footer-inner a{color:#fff}
+.footer-inner p{margin-bottom:6px}
+
+/* Responsive */
+@media (max-width:860px){
+  .highlights-grid,.services-grid,.offers-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:1.9rem}
+  .header-inner{justify-content:center;text-align:center}
+  .main-nav{justify-content:center}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .section{padding:40px 0}
+  .hero{padding:46px 0 40px}
+}
+
+/* Area clienti: moduli di accesso e registrazione */
+.auth-griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1rem 0}
+.auth-box{border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;background:var(--bg-alt);text-align:left}
+.auth-box h2{text-align:left;font-size:1.3rem}
+.auth-box label{display:block;font-weight:600;margin-bottom:.8rem}
+.auth-box input{display:block;width:100%;margin-top:.3rem;padding:.55rem;border:1px solid var(--muted);border-radius:8px;font:inherit;font-weight:400;background:#fff}
+.auth-box .btn{border:none;cursor:pointer;font:inherit;margin:.2rem .4rem .2rem 0}
+.auth-msg{border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.auth-msg.ok{background:#e6f4ea;color:#1e6b34;border:1px solid #1e6b34}
+.auth-msg.errore{background:#fdecea;color:#a1271b;border:1px solid #a1271b}
+.nota{font-size:.9rem;color:var(--muted)}
+
+/* CENTRATURA GENERALE — regola di Gianluca del 24/12/2026: tutto centrato su tutti i siti, visione ottimale anche su smartphone */
+h1,h2,h3,h4{text-align:center}
+.header-inner{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.brand{justify-content:center;text-align:center;align-items:center}
+.brand-link{text-align:center}
+.main-nav{justify-content:center;text-align:center}
+section p,.section-lead,.lead{text-align:center}
+.promo-banner{text-align:center}
+.site-footer,.footer-inner{text-align:center}
+ul,ol{list-style-position:inside}

@@ -210,7 +210,7 @@ footer a { color: #ffd9ae; }
   nav ul { gap: 0.3rem 0.9rem; }
 }
 
-/* Caratteri particolari e sfondo nei colori del sito (verde e amaranto, niente bandiera ufficiale) */
+/* Caratteri particolari e sfondo nei colori imeresi (verde e amaranto, niente bandiera ufficiale) */
 h1, h2, h3, header .nome-sito { font-family: "Playfair Display", Georgia, serif; }
 header .sottotitolo { font-family: "Dancing Script", cursive; font-size: 1.35rem; }
 header {
@@ -241,3 +241,14 @@ header {
 /* Banner centrale lampeggiante dopo l'invio dell'annuncio */
 .banner-invio { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 999; background: #e6f4ea; color: #137333; border: 2px solid #34a853; border-radius: 14px; padding: 18px 22px; max-width: min(92vw, 480px); text-align: center; font-weight: 700; font-size: 1.05rem; box-shadow: 0 12px 40px rgba(0,0,0,.25); animation: lampeggia 0.8s ease-in-out infinite alternate; }
 @keyframes lampeggia { from { opacity: 1; } to { opacity: 0.5; } }
+
+/* CENTRATURA GENERALE — regola di Gianluca del 24/12/2026: tutto centrato su tutti i siti, visione ottimale anche su smartphone */
+h1,h2,h3,h4{text-align:center}
+.header-inner{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.brand{justify-content:center;text-align:center;align-items:center}
+.brand-link{text-align:center}
+.main-nav{justify-content:center;text-align:center}
+section p,.section-lead,.lead{text-align:center}
+.promo-banner{text-align:center}
+.site-footer,.footer-inner{text-align:center}
+ul,ol{list-style-position:inside}

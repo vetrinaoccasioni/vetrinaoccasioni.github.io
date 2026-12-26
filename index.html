@@ -105,7 +105,7 @@
       <a class="voc-btn2" href="account.html">Registrati gratis</a>
     </div>
     <h2>Categorie</h2>
-    <p class="voc-sub">Diciotto mondi da esplorare: tocca una categoria e vai dritto alle occasioni che cercavi.</p>
+    <p class="voc-sub">Ventidue mondi da esplorare: tocca una categoria e vai dritto alle occasioni che cercavi.</p>
     <div class="voc-grid">
       <a class="voc-card" style="--acc:#ff9f2e" href="categorie.html#casa"><span class="voc-ico">🏠</span><h3>Casa e arredamento</h3><p>Mobili, elettrodomestici e tutto per la casa.</p><span class="voc-go">Entra &rarr;</span></a>
       <a class="voc-card" style="--acc:#22d3ee" href="categorie.html#elettronica"><span class="voc-ico">📱</span><h3>Elettronica e telefoni</h3><p>Smartphone, computer, TV e tecnologia.</p><span class="voc-go">Entra &rarr;</span></a>
@@ -125,6 +125,10 @@
       <a class="voc-card" style="--acc:#34d399" href="categorie.html#corsi"><span class="voc-ico">🎓</span><h3>Corsi, lezioni e ripetizioni</h3><p>Lezioni private, corsi e ripetizioni scolastiche.</p><span class="voc-go">Entra &rarr;</span></a>
       <a class="voc-card" style="--acc:#f472b6" href="categorie.html#eventi"><span class="voc-ico">🎉</span><h3>Eventi e cerimonie</h3><p>Attrezzature e servizi per feste, matrimoni e cerimonie.</p><span class="voc-go">Entra &rarr;</span></a>
       <a class="voc-card" style="--acc:#facc15" href="categorie.html#varie"><span class="voc-ico">🧩</span><h3>Varie e collezionismo</h3><p>Di tutto un po': oggetti, hobby e collezioni.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#f472b6" href="categorie.html#regali"><span class="voc-ico">🎁</span><h3>Regali e scambio</h3><p>Regala o scambia quello che non usi più: il riuso tra vicini.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#38bdf8" href="categorie.html#vacanza"><span class="voc-ico">🏖️</span><h3>Case vacanza e affitti brevi</h3><p>Case vacanza e soggiorni brevi a Termini, Cefalù e dintorni.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#a78bfa" href="categorie.html#telefonia"><span class="voc-ico">📱</span><h3>Telefonia</h3><p>Smartphone, cover e accessori, nuovi e usati.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#fb923c" href="categorie.html#attrezzature"><span class="voc-ico">🧰</span><h3>Attrezzature da lavoro</h3><p>Attrezzature e macchinari per artigiani, negozi e imprese.</p><span class="voc-go">Entra &rarr;</span></a>
     </div>
     <p class="voc-all"><a href="categorie.html">Vedi tutte le categorie</a></p>
     <h2>Come funziona</h2>
@@ -163,6 +167,22 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
 .gann-prezzo{margin:0;font-size:12.5px;color:#445}
 .gann-cat{margin:3px 0 0;font-size:11px;color:#778}
 </style>
+<style>
+.evid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.evid-card{position:relative;background:#fff;border:2px solid #ffb400;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(255,150,0,.18)}
+.evid-card img{width:100%;height:150px;object-fit:cover;display:block}
+.evid-badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#ffb400,#ff7b00);color:#fff;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.evid-body{padding:12px 14px 14px}
+.evid-body h3{margin:0 0 5px;font-size:16px;color:#1f4e79}
+.evid-body p{margin:0 0 3px;font-size:14px;color:#445}
+.evid-cat{font-size:12px!important;color:#b26a00!important;font-weight:700}
+</style>
+<section id="sezione-evidenza">
+  <h2>⭐ Occasioni in evidenza</h2>
+  <p>Gli annunci con foto più recenti della vetrina: le occasioni da non perdere.</p>
+  <div id="in-evidenza"></div>
+</section>
+
 <h2>Ultimi annunci</h2>
   <div id="ultimi-annunci">
     <div class="segnaposto">
@@ -170,6 +190,53 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
       <p>La vetrina è appena partita. Registrati e pubblica il tuo annuncio da solo, oppure mandacelo su Messenger o via email e lo pubblichiamo noi gratis: <a href="pubblica.html">scopri come fare</a>.</p>
     </div>
   </div>
+<style>
+.vsec{max-width:1000px;margin:34px auto;padding:0 16px}
+.vsec h2{text-align:center;color:#1f4e79;margin:0 0 6px}
+.vsec .vsec-sub{text-align:center;color:#5b6b7c;margin:0 0 18px}
+.vsec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.vsec-card{background:#fff;border:1px solid #e3e9f2;border-top:4px solid #ff7b00;border-radius:14px;padding:16px;box-shadow:0 6px 16px rgba(20,40,70,.07)}
+.vsec-card .vsec-ico{font-size:30px;display:block;margin-bottom:8px}
+.vsec-card h3{margin:0 0 6px;font-size:16.5px;color:#1f4e79}
+.vsec-card p{margin:0;font-size:14px;line-height:1.55;color:#4a5a6a}
+.vsec-zone{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.vsec-zone span{background:#eef4fb;color:#1f4e79;border:1px solid #cfdff2;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px}
+.vsec-faq details{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:13px 16px;margin-bottom:10px}
+.vsec-faq summary{font-weight:800;color:#1f4e79;cursor:pointer;font-size:15.5px}
+.vsec-faq p{margin:8px 0 2px;font-size:14.5px;line-height:1.6;color:#4a5a6a}
+</style>
+<section class="vsec">
+  <h2>🛡️ Compra e vendi in sicurezza</h2>
+  <p class="vsec-sub">Quattro regole semplici, come sui grandi portali di annunci.</p>
+  <div class="vsec-grid">
+    <div class="vsec-card"><span class="vsec-ico">🤝</span><h3>Incontra di persona</h3><p>Per gli oggetti della tua zona, incontratevi di persona in un luogo frequentato: vedi l'oggetto e paghi solo se va bene.</p></div>
+    <div class="vsec-card"><span class="vsec-ico">🔍</span><h3>Controlla prima di pagare</h3><p>Guarda l'oggetto da vicino, provalo se puoi e fai tutte le domande al venditore prima di decidere.</p></div>
+    <div class="vsec-card"><span class="vsec-ico">🚫</span><h3>Niente anticipi a sconosciuti</h3><p>Non mandare mai soldi in anticipo a chi non conosci: è la truffa più frequente negli annunci online.</p></div>
+    <div class="vsec-card"><span class="vsec-ico">⚠️</span><h3>Diffida dei prezzi impossibili</h3><p>Se un'offerta sembra troppo bella per essere vera, quasi sempre non lo è: segnalaci gli annunci sospetti.</p></div>
+  </div>
+</section>
+<section class="vsec">
+  <h2>🚀 Consigli per vendere subito</h2>
+  <p class="vsec-sub">Gli annunci fatti bene vendono prima: ecco cosa guardano i compratori.</p>
+  <div class="vsec-grid">
+    <div class="vsec-card"><span class="vsec-ico">📸</span><h3>Foto chiare e luminose</h3><p>Fotografa l'oggetto alla luce del giorno, da più lati: gli annunci con foto belle ricevono molte più risposte.</p></div>
+    <div class="vsec-card"><span class="vsec-ico">🏷️</span><h3>Il prezzo giusto</h3><p>Confronta gli annunci simili e metti un prezzo onesto: le occasioni vere si vendono in pochi giorni.</p></div>
+    <div class="vsec-card"><span class="vsec-ico">✍️</span><h3>Descrizione completa</h3><p>Misure, condizioni, motivo della vendita: chi legge deve trovare subito le risposte alle sue domande.</p></div>
+  </div>
+</section>
+<section class="vsec">
+  <h2>📍 Le zone della vetrina</h2>
+  <p class="vsec-sub">Nata in Sicilia, aperta a tutta Italia: gli annunci arrivano soprattutto da queste zone.</p>
+  <div class="vsec-zone"><span>Termini Imerese</span><span>Cefalù</span><span>Bagheria</span><span>Palermo</span><span>Trabia</span><span>Campofelice di Roccella</span><span>Castelbuono</span><span>Caccamo</span><span>Cerda</span><span>Altavilla Milicia</span><span>Santa Flavia</span><span>Sciara</span><span>…e tutta Italia</span></div>
+</section>
+<section class="vsec vsec-faq">
+  <h2>❓ Domande frequenti</h2>
+  <p class="vsec-sub">Le risposte alle domande che ci fanno più spesso.</p>
+  <details><summary>Pubblicare un annuncio è davvero gratis?</summary><p>Sì: pubblicare è sempre gratis e non prendiamo nessuna commissione sulla vendita. Registrati gratis, compila il modulo con foto e descrizione e l'annuncio entra in vetrina dopo una verifica veloce.</p></details>
+  <details><summary>Come contatto chi ha pubblicato un annuncio?</summary><p>Usa i pulsanti di contatto del sito e la pagina Facebook della vetrina: ti mettiamo in contatto noi, senza esporre indirizzi e numeri in pubblico.</p></details>
+  <details><summary>Chi controlla gli annunci?</summary><p>Noi: ogni annuncio viene letto e approvato prima di comparire in vetrina. Se qualcosa non torna, non viene pubblicato.</p></details>
+  <details><summary>Posso pubblicare anche se non sono di Termini Imerese?</summary><p>Certo: la vetrina è aperta a tutta la Sicilia e a tutta Italia. Indica la tua zona nell'annuncio, così chi cerca vicino a te ti trova subito.</p></details>
+</section>
 </main>
 
 <footer>

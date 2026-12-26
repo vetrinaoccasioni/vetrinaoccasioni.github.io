@@ -59,6 +59,22 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
             esc(a.zona) + '</p><p class="gann-cat">' + esc(a.categoria) + '</p></div></div>';
         });
         ultimi.innerHTML = html + "</div>";
+        const ev = document.getElementById("in-evidenza");
+        if (ev) {
+          const conFoto = approvati.filter((a) => a.foto && a.foto.length).slice(0, 4);
+          if (conFoto.length) {
+            let eh = '<div class="evid-grid">';
+            conFoto.forEach((a) => {
+              eh += '<div class="evid-card"><span class="evid-badge">⭐ IN EVIDENZA</span><img src="' + esc(a.foto[0]) + '" alt="">' +
+                '<div class="evid-body"><h3>' + esc(a.titolo) + '</h3><p><strong>' + esc(a.prezzo) + '</strong> · ' +
+                esc(a.zona) + '</p><p class="evid-cat">' + esc(a.categoria) + '</p></div></div>';
+            });
+            ev.innerHTML = eh + "</div>";
+          } else {
+            const sec = document.getElementById("sezione-evidenza");
+            if (sec) sec.style.display = "none";
+          }
+        }
       } catch (e) {
         ultimi.style.display = "none";
         const tit2 = ultimi.previousElementSibling;

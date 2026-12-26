@@ -53,11 +53,10 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           if (tit && tit.tagName === "H2") tit.style.display = "none";
           return;
         }
-        let html = '<div class="griglia-categorie">';
+        let html = '<div class="gann-grid">';
         approvati.slice(0, 12).forEach((a) => {
-          html += '<div class="riquadro">' + fotoHtml(a) + '<h3>' + esc(a.titolo) + '</h3><p>' +
-            esc(a.descrizione) + '</p><p><strong>' + esc(a.prezzo) + '</strong> · ' +
-            esc(a.zona) + ' · ' + esc(a.categoria) + '</p></div>';
+          html += '<div class="gann-card">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3><p class="gann-prezzo"><strong>' + esc(a.prezzo) + '</strong> · ' +
+            esc(a.zona) + '</p><p class="gann-cat">' + esc(a.categoria) + '</p></div></div>';
         });
         ultimi.innerHTML = html + "</div>";
       } catch (e) {

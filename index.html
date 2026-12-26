@@ -35,127 +35,135 @@
   </nav>
 </header>
 <style>@media (display-mode: standalone){.installa-app{display:none!important}}</style>
-<!-- INSTALLA-APP -->
-<section class="installa-app" style="background:linear-gradient(135deg,#0a2547 0%,#1f4e79 55%,#0a2547 100%);color:#fff;text-align:center;padding:30px 16px;border-top:4px solid #f5a623;border-bottom:4px solid #f5a623">
-  <div style="display:inline-block;background:#f5a623;color:#0d2342;font-weight:800;letter-spacing:2px;border-radius:999px;padding:4px 16px;font-size:.85rem;margin-bottom:10px">APP UFFICIALE</div>
-  <h2 style="margin:0 0 8px;font-size:1.6rem;color:#ffc94d;text-shadow:0 2px 8px rgba(0,0,0,.45)">📱 Prova gratuitamente la nostra app</h2>
-  <p style="margin:0 auto 16px;max-width:560px">Installala sul tuo telefono: veloce, senza store, sempre a portata di tocco. <strong>La prossima potrebbe essere la tua</strong>: realizziamo app su misura per la tua attività.</p>
-  <button id="btn-installa-app" type="button" style="background:#f5a623;color:#14243e;border:0;border-radius:999px;padding:14px 30px;font-size:1.08rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)">Installa l'app gratis</button>
-  <p id="installa-app-hint" style="display:none;margin:14px auto 0;max-width:520px;font-size:.95rem">Per installarla: tocca il menu del browser (⋮ in alto a destra) e scegli «Installa app» oppure «Aggiungi a schermata Home».</p>
-</section>
+
 <script src="installa-app.js"></script>
 
-<section class="ricerca">
-  <form id="cerca-form" class="cerca-box" autocomplete="off">
-    <input type="search" id="cerca-input" placeholder="Cerca nel sito… (es. casa, auto, lavoro)" aria-label="Cerca nel sito">
-    <button type="submit" aria-label="Cerca"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="16" y1="16" x2="21.5" y2="21.5"></line></svg></button>
-    <div id="cerca-risultati" class="cerca-risultati"></div>
-  </form>
+<style>
+.voc,.voc *{box-sizing:border-box}
+.voc{position:relative;overflow:hidden;background:linear-gradient(160deg,#070d1f 0%,#101f3c 55%,#0a2547 100%);color:#eaf2ff;padding:46px 20px 58px;text-align:center}
+.voc::before,.voc::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+.voc::before{width:420px;height:420px;background:#1c5fa8;top:-140px;left:-110px;animation:vocDrift 11s ease-in-out infinite}
+.voc::after{width:380px;height:380px;background:#b35c00;bottom:-150px;right:-100px;animation:vocDrift 13s ease-in-out infinite reverse}
+@keyframes vocDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,34px) scale(1.13)}}
+.voc-in{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.voc-form{display:flex;gap:8px;max-width:640px;margin:0 auto 30px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:6px;backdrop-filter:blur(6px);box-shadow:0 0 0 0 rgba(34,211,238,.0),0 14px 34px rgba(0,0,0,.35);transition:box-shadow .3s ease}
+.voc-form:focus-within{box-shadow:0 0 0 4px rgba(34,211,238,.35),0 14px 34px rgba(0,0,0,.35)}
+.voc-form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:16.5px;padding:10px 16px}
+.voc-form input::placeholder{color:#9db4d8}
+.voc-form button{background:linear-gradient(135deg,#ffb400,#f39c2c);border:0;color:#14243e;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:vocGlow 1.8s ease-in-out infinite;flex:0 0 auto}
+@keyframes vocGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,180,0,.55)}50%{box-shadow:0 0 0 10px rgba(255,180,0,0)}}
+.voc .cerca-risultati{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;text-align:left}
+.voc-searchwrap{position:relative;max-width:640px;margin:0 auto}
+.voc h1{margin:0 0 14px;font-size:clamp(34px,5.6vw,54px);line-height:1.12;background:linear-gradient(100deg,#7dd3fc 5%,#ffb400 42%,#f472b6 75%,#7dd3fc 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vocShine 6s linear infinite;text-shadow:none}
+@keyframes vocShine{from{background-position:120% 0}to{background-position:-120% 0}}
+.voc-intro{max-width:820px;margin:0 auto 26px;font-size:clamp(16px,2vw,18.5px);line-height:1.65;color:#c9d8f2}
+.voc-intro strong{color:#ffd98a}
+.voc-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:46px}
+.voc-btn{display:inline-block;background:linear-gradient(135deg,#ffb400,#f39c2c);color:#14243e;font-weight:800;font-size:17px;padding:15px 32px;border-radius:999px;text-decoration:none;animation:vocBlink 1.15s ease-in-out infinite}
+@keyframes vocBlink{0%,100%{box-shadow:0 0 0 0 rgba(255,180,0,.55);transform:scale(1)}50%{box-shadow:0 0 26px 6px rgba(255,180,0,.75);transform:scale(1.045)}}
+.voc-btn2{display:inline-block;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:17px;padding:14px 30px;border-radius:999px;text-decoration:none;transition:background .3s ease}
+.voc-btn2:hover{background:rgba(255,255,255,.2)}
+.voc h2{margin:38px 0 8px;font-size:clamp(26px,4vw,36px);color:#fff}
+.voc-sub{color:#9db4d8;margin:0 auto 28px;max-width:640px;font-size:16px;line-height:1.55}
+.voc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1100px;text-align:left}
+.voc-card{position:relative;display:block;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-top:4px solid var(--acc);border-radius:16px;padding:20px 20px 16px;text-decoration:none;transition:box-shadow .3s ease;transform-style:preserve-3d;will-change:transform;min-width:0}
+.voc-card:hover{box-shadow:0 18px 38px rgba(0,0,0,.45),0 0 22px -4px var(--acc)}
+.voc-ico{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.10);border:1.5px solid var(--acc);font-size:24px;margin-bottom:11px;box-shadow:0 0 16px -2px var(--acc)}
+.voc-card h3{margin:0 0 6px;font-size:18px;color:#fff}
+.voc-card p{margin:0 0 10px;font-size:14px;line-height:1.55;color:#a9bedd}
+.voc-go{font-size:13.5px;font-weight:800;color:var(--acc)}
+.voc-all{text-align:center;margin-top:22px}
+.voc-all a{color:#7dd3fc;font-weight:700}
+.voc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;position:relative}
+.voc-step{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:24px 22px;min-width:0}
+.voc-num{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffb400,#f39c2c);color:#14243e;font-size:23px;font-weight:900;margin-bottom:13px;box-shadow:0 0 20px -2px rgba(255,180,0,.8);animation:vocGlow 2.2s ease-in-out infinite}
+.voc-step p{margin:0;font-size:15.5px;line-height:1.62;color:#c9d8f2}
+.voc-step strong{color:#fff}
+.voc-center{text-align:center;margin-top:26px}
+.voc-fb{max-width:760px;margin:0 auto;background:linear-gradient(150deg,rgba(24,119,242,.28),rgba(255,255,255,.05));border:1.5px solid rgba(24,119,242,.65);border-radius:20px;padding:30px 28px;box-shadow:0 0 34px -6px rgba(24,119,242,.55)}
+.voc-fb p{margin:0 0 18px;font-size:16.5px;line-height:1.6;color:#dbeafe}
+.voc-fbbtn{display:inline-block;background:linear-gradient(135deg,#1877f2,#0f5fd0);color:#fff;font-weight:800;font-size:16.5px;padding:14px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 26px rgba(24,119,242,.45);transition:transform .3s ease}
+.voc-fbbtn:hover{transform:translateY(-3px)}
+.voc-anim .voc-rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.voc-anim.voc-in .voc-rev{opacity:1;transform:none}
+@media(max-width:860px){.voc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.voc-steps{grid-template-columns:1fr}}
+@media(max-width:520px){.voc-grid{grid-template-columns:1fr}}
+</style>
+<section class="voc" id="voc-hero">
+  <div class="voc-in">
+    <div class="voc-searchwrap">
+      <form id="cerca-form" class="voc-form" autocomplete="off">
+        <input type="search" id="cerca-input" placeholder="Cerca nel sito… (es. casa, auto, lavoro)" aria-label="Cerca nel sito">
+        <button type="submit" aria-label="Cerca"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="16" y1="16" x2="21.5" y2="21.5"></line></svg></button>
+      </form>
+      <div id="cerca-risultati" class="cerca-risultati"></div>
+    </div>
+    <h1>La vetrina degli annunci</h1>
+    <p class="voc-intro">Benvenuto su <strong>Vetrina Occasioni</strong>: qui trovi annunci di compra e vendita di oggetti nuovi e usati e offerte di servizi locali, a Termini Imerese e nei paesi vicini. Puoi <strong>registrarti gratis e pubblicare il tuo annuncio da solo</strong>, oppure mandarcelo su Messenger o via email e lo pubblichiamo noi: in entrambi i casi è <strong>gratis</strong> e ogni annuncio viene controllato dal gestore prima di andare online.</p>
+    <div class="voc-cta">
+      <a class="voc-btn" href="pubblica.html">📣 Pubblica il tuo annuncio</a>
+      <a class="voc-btn2" href="account.html">Registrati gratis</a>
+    </div>
+    <h2>Categorie</h2>
+    <p class="voc-sub">Diciotto mondi da esplorare: tocca una categoria e vai dritto alle occasioni che cercavi.</p>
+    <div class="voc-grid">
+      <a class="voc-card" style="--acc:#ff9f2e" href="categorie.html#casa"><span class="voc-ico">🏠</span><h3>Casa e arredamento</h3><p>Mobili, elettrodomestici e tutto per la casa.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#22d3ee" href="categorie.html#elettronica"><span class="voc-ico">📱</span><h3>Elettronica e telefoni</h3><p>Smartphone, computer, TV e tecnologia.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#a78bfa" href="categorie.html#auto"><span class="voc-ico">🚗</span><h3>Auto, moto e ricambi</h3><p>Veicoli, accessori e ricambi.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#34d399" href="categorie.html#lavoro"><span class="voc-ico">🛠️</span><h3>Lavoro e servizi</h3><p>Servizi locali e offerte di lavoro in zona.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#f472b6" href="categorie.html#animali"><span class="voc-ico">🐾</span><h3>Animali e accessori</h3><p>Accessori e prodotti per i tuoi animali.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#facc15" href="categorie.html#immobili"><span class="voc-ico">🔑</span><h3>Immobili</h3><p>Case, affitti, locali e terreni.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#ff9f2e" href="categorie.html#abbigliamento"><span class="voc-ico">👕</span><h3>Abbigliamento e accessori</h3><p>Vestiti, scarpe, borse e accessori.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#22d3ee" href="categorie.html#sport"><span class="voc-ico">⚽</span><h3>Sport e tempo libero</h3><p>Attrezzatura sportiva, bici, mare e hobby.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#a78bfa" href="categorie.html#bambini"><span class="voc-ico">🧸</span><h3>Bambini e giochi</h3><p>Giochi, passeggini e articoli per bambini.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#34d399" href="categorie.html#faidate"><span class="voc-ico">🔧</span><h3>Strumenti e fai da te</h3><p>Utensili, attrezzi e bricolage.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#f472b6" href="categorie.html#giardino"><span class="voc-ico">🌱</span><h3>Giardino e agricoltura</h3><p>Piante, semi, attrezzi da giardino e per la campagna.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#facc15" href="categorie.html#nautica"><span class="voc-ico">⛵</span><h3>Nautica e pesca</h3><p>Barche, gommoni, motori marini e attrezzatura da pesca.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#ff9f2e" href="categorie.html#prodotti"><span class="voc-ico">🫒</span><h3>Prodotti tipici e alimentari</h3><p>Olio, vino, conserve, dolci e prodotti della terra.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#22d3ee" href="categorie.html#musica"><span class="voc-ico">🎵</span><h3>Musica, libri e film</h3><p>Strumenti musicali, libri, dischi, CD e DVD.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#a78bfa" href="categorie.html#bellezza"><span class="voc-ico">💅</span><h3>Bellezza e cura della persona</h3><p>Prodotti e articoli per bellezza e benessere.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#34d399" href="categorie.html#corsi"><span class="voc-ico">🎓</span><h3>Corsi, lezioni e ripetizioni</h3><p>Lezioni private, corsi e ripetizioni scolastiche.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#f472b6" href="categorie.html#eventi"><span class="voc-ico">🎉</span><h3>Eventi e cerimonie</h3><p>Attrezzature e servizi per feste, matrimoni e cerimonie.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#facc15" href="categorie.html#varie"><span class="voc-ico">🧩</span><h3>Varie e collezionismo</h3><p>Di tutto un po': oggetti, hobby e collezioni.</p><span class="voc-go">Entra &rarr;</span></a>
+    </div>
+    <p class="voc-all"><a href="categorie.html">Vedi tutte le categorie</a></p>
+    <h2>Come funziona</h2>
+    <p class="voc-sub">In tre mosse il tuo annuncio è online, gratis.</p>
+    <div class="voc-steps">
+      <div class="voc-step voc-rev"><span class="voc-num">1</span><p><strong>Mandi l'annuncio</strong> su Messenger della Pagina oppure con il bottone email in fondo alla pagina, con foto, descrizione e prezzo.</p></div>
+      <div class="voc-step voc-rev"><span class="voc-num">2</span><p><strong>Lo pubblichiamo noi gratis</strong> su questa vetrina e sulla Pagina Facebook.</p></div>
+      <div class="voc-step voc-rev"><span class="voc-num">3</span><p><strong>Chi è interessato ti contatta</strong> su Messenger: trattativa e scambio li gestisci tu, in zona.</p></div>
+    </div>
+    <div class="voc-center"><a class="voc-btn" href="pubblica.html">Pubblica il tuo annuncio</a></div>
+    <h2>Seguici su Facebook</h2>
+    <div class="voc-fb voc-rev">
+      <p>Gli annunci escono anche sulla Pagina Facebook <strong>«Vetrina Occasioni»</strong>: seguila per non perdere le nuove occasioni e per mandarci il tuo annuncio su Messenger.</p>
+      <a class="voc-fbbtn" href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Vai alla Pagina Facebook</a>
+    </div>
+  </div>
 </section>
 <script src="cerca.js" defer></script>
+<script>
+(function(){var w=document.getElementById('voc-hero');if(!w)return;w.classList.add('voc-anim');
+document.querySelectorAll('.voc-card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-5px)';});c.addEventListener('mouseleave',function(){c.style.transform='';});});
+if(!('IntersectionObserver' in window)){w.classList.add('voc-in');return;}
+var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add('voc-in');io.disconnect();}},{threshold:.05});io.observe(w);})();
+</script>
 <main>
-  <h1>La vetrina degli annunci</h1>
-  <p>Benvenuto su <strong>Vetrina Occasioni</strong>: qui trovi annunci di compra e vendita di oggetti nuovi e usati e offerte di servizi locali, a Termini Imerese e nei paesi vicini. Puoi <strong>registrarti gratis e pubblicare il tuo annuncio da solo</strong>, oppure mandarcelo su Messenger o via email e lo pubblichiamo noi: in entrambi i casi è <strong>gratis</strong> e ogni annuncio viene controllato dal gestore prima di andare online.</p>
-
-  <h2>Categorie</h2>
-  <div class="griglia-categorie">
-    <a class="riquadro" href="categorie.html#casa">
-      <h3>Casa e arredamento</h3>
-      <p>Mobili, elettrodomestici e tutto per la casa.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#elettronica">
-      <h3>Elettronica e telefoni</h3>
-      <p>Smartphone, computer, TV e tecnologia.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#auto">
-      <h3>Auto, moto e ricambi</h3>
-      <p>Veicoli, accessori e ricambi.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#lavoro">
-      <h3>Lavoro e servizi</h3>
-      <p>Servizi locali e offerte di lavoro in zona.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#animali">
-      <h3>Animali e accessori</h3>
-      <p>Accessori e prodotti per i tuoi animali.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#immobili">
-      <h3>Immobili</h3>
-      <p>Case, affitti, locali e terreni.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#abbigliamento">
-      <h3>Abbigliamento e accessori</h3>
-      <p>Vestiti, scarpe, borse e accessori.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#sport">
-      <h3>Sport e tempo libero</h3>
-      <p>Attrezzatura sportiva, bici, mare e hobby.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#bambini">
-      <h3>Bambini e giochi</h3>
-      <p>Giochi, passeggini e articoli per bambini.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#faidate">
-      <h3>Strumenti e fai da te</h3>
-      <p>Utensili, attrezzi e bricolage.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#giardino">
-      <h3>Giardino e agricoltura</h3>
-      <p>Piante, semi, attrezzi da giardino e per la campagna.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#nautica">
-      <h3>Nautica e pesca</h3>
-      <p>Barche, gommoni, motori marini e attrezzatura da pesca.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#prodotti">
-      <h3>Prodotti tipici e alimentari</h3>
-      <p>Olio, vino, conserve, dolci e prodotti della terra.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#musica">
-      <h3>Musica, libri e film</h3>
-      <p>Strumenti musicali, libri, dischi, CD e DVD.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#bellezza">
-      <h3>Bellezza e cura della persona</h3>
-      <p>Prodotti e articoli per bellezza e benessere.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#corsi">
-      <h3>Corsi, lezioni e ripetizioni</h3>
-      <p>Lezioni private, corsi e ripetizioni scolastiche.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#eventi">
-      <h3>Eventi e cerimonie</h3>
-      <p>Attrezzature e servizi per feste, matrimoni e cerimonie.</p>
-    </a>
-    <a class="riquadro" href="categorie.html#varie">
-      <h3>Varie e collezionismo</h3>
-      <p>Di tutto un po': oggetti, hobby e collezioni.</p>
-    </a>
-  </div>
-  <p><a href="categorie.html">Vedi tutte le categorie</a></p>
-
-  <h2>Come funziona</h2>
-  <div class="passaggi">
-    <div class="passaggio">
-      <span class="numero">1</span>
-      <p><strong>Mandi l'annuncio</strong> su Messenger della Pagina oppure con il bottone email in fondo alla pagina, con foto, descrizione e prezzo.</p>
-    </div>
-    <div class="passaggio">
-      <span class="numero">2</span>
-      <p><strong>Lo pubblichiamo noi gratis</strong> su questa vetrina e sulla Pagina Facebook.</p>
-    </div>
-    <div class="passaggio">
-      <span class="numero">3</span>
-      <p><strong>Chi è interessato ti contatta</strong> su Messenger: trattativa e scambio li gestisci tu, in zona.</p>
-    </div>
-  </div>
-  <p><a class="pulsante" href="pubblica.html">Pubblica il tuo annuncio</a></p>
-
-  <h2>Seguici su Facebook</h2>
-  <p>Gli annunci escono anche sulla Pagina Facebook <strong>«Vetrina Occasioni»</strong>: seguila per non perdere le nuove occasioni e per mandarci il tuo annuncio su Messenger.</p>
-  <p><a class="pulsante" href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Vai alla Pagina Facebook</a></p>
-
-  <h2>Ultimi annunci</h2>
+<style>
+/* Annunci compatti stile gallery (metà misura) — regola Gianluca 26/12/2026 */
+.gann-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.gann-card{background:#fff;border:1px solid #e3e9f2;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(20,40,70,.07);transition:transform .25s ease,box-shadow .25s ease}
+.gann-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(20,40,70,.14)}
+.gann-card .foto-annuncio{width:100%;height:96px;object-fit:cover;display:block}
+.gann-card .foto-mini{display:flex;gap:4px;padding:4px 6px 0}
+.gann-card .foto-mini img{width:30px;height:22px;object-fit:cover;border-radius:4px}
+.gann-body{padding:8px 10px 10px}
+.gann-body h3{margin:0 0 4px;font-size:13.5px;line-height:1.35;color:#1f4e79;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gann-prezzo{margin:0;font-size:12.5px;color:#445}
+.gann-cat{margin:3px 0 0;font-size:11px;color:#778}
+</style>
+<h2>Ultimi annunci</h2>
   <div id="ultimi-annunci">
     <div class="segnaposto">
       <p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>
@@ -164,43 +172,6 @@
   </div>
 </main>
 
-<!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
-<div style="max-width:900px;margin:26px auto;padding:0 16px">
-  <a href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#ff3d2e,#e01e14);border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbSatispayPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#e01e14">S</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Satispay?</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#ffe9e7;margin-top:2px">Scarica l'app dal nostro link e ottieni <strong>5&euro; di benvenuto</strong></span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#e01e14;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
-  </a>
-</div>
-<style>@keyframes gbSatispayPulse{0%,100%{box-shadow:0 10px 26px rgba(224,30,20,.45)}50%{box-shadow:0 0 0 6px rgba(255,61,46,.35),0 0 38px 12px rgba(255,61,46,.55)}}</style>
-
-<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
-  <a href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#15181d,#000000);border:2px solid #2c313a;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevolutPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#000000">R</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Revolut?</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#c9d1d9;margin-top:2px">Unisciti a oltre <strong>80 milioni di utenti</strong>: scarica l'app dal nostro link</span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
-  </a>
-</div>
-<style>@keyframes gbRevolutPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.28),0 0 38px 12px rgba(255,255,255,.35)}}</style>
-
-<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
-  <a href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0a1e3f,#04122b);border:2px solid #1d3f74;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevBizPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#0a1e3f">R</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Hai un'azienda? Prova Revolut Business</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#bcd2f5;margin-top:2px">Il conto business semplice e veloce per pagamenti e spese: <strong>aprilo dal nostro link</strong></span>
-    </span>
-    <span style="display:inline-block;background:#4da3ff;color:#04122b;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Apri il conto</span>
-  </a>
-</div>
-<style>@keyframes gbRevBizPulse{0%,100%{box-shadow:0 10px 26px rgba(4,18,43,.5)}50%{box-shadow:0 0 0 6px rgba(77,163,255,.30),0 0 38px 12px rgba(77,163,255,.40)}}</style> <div style="max-width:900px;margin:0 auto 26px;padding:0 16px">   <a href="https://www.vetrina2027.it/vetrina-duo.html" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(120deg,#6e5514,#c9a227 55%,#a8841c);border:2px solid #8a6d1f;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbDuoPulse 1.6s ease-in-out infinite">     <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#3a2c07;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#f5d76e">VD</span>     <span style="flex:1 1 260px;text-align:left">       <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Nuova iniziativa: VETRINA DUO</span>       <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#fff8e1;margin-top:2px">La card sconti del territorio: fino al <strong>-50%</strong> e <strong>2x1</strong> per chi va in due. Card <strong>4,99 euro/anno</strong>, accredito <strong>gratuito</strong> per le attivita. Attiva da <strong>febbraio 2027</strong>: entra nel giro!</span>     </span>     <span style="display:inline-block;background:#3a2c07;color:#f5d76e;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scopri di piu</span>   </a> </div> <style>@keyframes gbDuoPulse{0%,100%{box-shadow:0 10px 26px rgba(160,125,20,.45)}50%{box-shadow:0 0 0 6px rgba(201,162,39,.35),0 0 38px 12px rgba(201,162,39,.55)}}</style>
-  
 <footer>
   <p>Vetrina Occasioni — annunci locali gestiti da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
   <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni%20da%20Vetrina%20Occasioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>

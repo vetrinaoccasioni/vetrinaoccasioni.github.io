@@ -148,6 +148,12 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       if (e) { e.addEventListener("change", mostraUltimi); e.addEventListener("input", mostraUltimi); }
     });
     const btnResetO = document.getElementById("filtri-reset");
+    const btnCerca = document.getElementById("filtri-cerca");
+    if (btnCerca) btnCerca.addEventListener("click", () => {
+      mostraUltimi();
+      const dest = document.getElementById("ultimi-annunci");
+      if (dest) dest.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     if (btnResetO) btnResetO.addEventListener("click", () => {
       ["filtro-testo", "filtro-categoria", "filtro-provincia", "filtro-data", "filtro-prezzo"].forEach((id) => { const e = document.getElementById(id); if (e) e.value = ""; });
       const fo = document.getElementById("filtro-foto"); if (fo) fo.checked = false;

@@ -138,6 +138,8 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
       <a class="voc-card" style="--acc:#38bdf8" href="categorie.html#vacanza"><span class="voc-ico">🏖️</span><h3>Case vacanza e affitti brevi</h3><p>Case vacanza e soggiorni brevi a Termini, Cefalù e dintorni.</p><span class="voc-go">Entra &rarr;</span></a>
       <a class="voc-card" style="--acc:#a78bfa" href="categorie.html#telefonia"><span class="voc-ico">📱</span><h3>Telefonia</h3><p>Smartphone, cover e accessori, nuovi e usati.</p><span class="voc-go">Entra &rarr;</span></a>
       <a class="voc-card" style="--acc:#fb923c" href="categorie.html#attrezzature"><span class="voc-ico">🧰</span><h3>Attrezzature da lavoro</h3><p>Attrezzature e macchinari per artigiani, negozi e imprese.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#34d399" href="categorie.html#videogiochi"><span class="voc-ico">🎮</span><h3>Videogiochi e console</h3><p>Console, videogiochi, accessori e retro gaming.</p><span class="voc-go">Entra &rarr;</span></a>
+      <a class="voc-card" style="--acc:#f472b6" href="categorie.html#fotografia"><span class="voc-ico">📷</span><h3>Fotografia e video</h3><p>Fotocamere, obiettivi, droni e attrezzatura video.</p><span class="voc-go">Entra &rarr;</span></a>
     </div>
     <p class="voc-all"><a href="categorie.html">Vedi tutte le categorie</a></p>
     <h2>Come funziona</h2>
@@ -177,14 +179,14 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
 .gann-cat{margin:3px 0 0;font-size:11px;color:#778}
 </style>
 <style>
-.evid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.evid-card{position:relative;background:#fff;border:2px solid #ffb400;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(255,150,0,.18)}
-.evid-card img{width:100%;height:150px;object-fit:cover;display:block}
-.evid-badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#ffb400,#ff7b00);color:#fff;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.evid-body{padding:12px 14px 14px}
-.evid-body h3{margin:0 0 5px;font-size:16px;color:#1f4e79}
-.evid-body p{margin:0 0 3px;font-size:14px;color:#445}
-.evid-cat{font-size:12px!important;color:#b26a00!important;font-weight:700}
+.evid-grid{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.evid-card{flex:0 0 148px;scroll-snap-align:start;position:relative;background:#fff;border:2px solid #ffb400;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(255,150,0,.15)}
+.evid-card img{width:100%;height:82px;object-fit:cover;display:block}
+.evid-badge{position:absolute;top:6px;left:6px;background:linear-gradient(135deg,#ffb400,#ff7b00);color:#fff;font-weight:800;font-size:9px;padding:2px 7px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.evid-body{padding:6px 8px 8px}
+.evid-body h3{margin:0 0 3px;font-size:12.5px;color:#1f4e79;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evid-body p{margin:0 0 2px;font-size:11.5px;color:#445;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evid-cat{font-size:10.5px!important;color:#b26a00!important;font-weight:700}
 </style>
 <section id="sezione-evidenza">
   <h2>⭐ Occasioni in evidenza</h2>
@@ -232,7 +234,7 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
           <option value="Regali e scambio">Regali e scambio</option>
           <option value="Case vacanza e affitti brevi">Case vacanza e affitti brevi</option>
           <option value="Telefonia">Telefonia</option>
-          <option value="Attrezzature da lavoro">Attrezzature da lavoro</option>
+          <option value="Attrezzature da lavoro">Attrezzature da lavoro</option><option value="Videogiochi e console">Videogiochi e console</option><option value="Fotografia e video">Fotografia e video</option>
         </select>
       </label>
       <label>Dove (provincia)

@@ -124,7 +124,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           mostraUltimi();
           const ev = document.getElementById("in-evidenza");
           if (ev) {
-            const conFoto = approvati.filter((a) => a.foto && a.foto.length).slice(0, 4);
+            const conFoto = approvati.filter((a) => a.foto && a.foto.length).slice(0, 12);
             if (conFoto.length) {
               let eh = '<div class="evid-grid">';
               conFoto.forEach((a) => {

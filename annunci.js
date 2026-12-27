@@ -37,50 +37,123 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
   // --- Home: ultimi annunci approvati ---
   const ultimi = document.getElementById("ultimi-annunci");
   if (ultimi) {
+    const PROVINCE = ["Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli Piceno", "Asti", "Avellino", "Bari", "Barletta-Andria-Trani", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano", "Brescia", "Brindisi", "Cagliari", "Caltanissetta", "Campobasso", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo", "Enna", "Fermo", "Ferrara", "Firenze", "Foggia", "Forlì-Cesena", "Frosinone", "Genova", "Gorizia", "Grosseto", "Imperia", "Isernia", "La Spezia", "L'Aquila", "Latina", "Lecce", "Lecco", "Livorno", "Lodi", "Lucca", "Macerata", "Mantova", "Massa-Carrara", "Matera", "Messina", "Milano", "Modena", "Monza e della Brianza", "Napoli", "Novara", "Nuoro", "Oristano", "Padova", "Palermo", "Parma", "Pavia", "Perugia", "Pesaro e Urbino", "Pescara", "Piacenza", "Pisa", "Pistoia", "Pordenone", "Potenza", "Prato", "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo", "Salerno", "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Sud Sardegna", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Udine", "Varese", "Venezia", "Verbano-Cusio-Ossola", "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Viterbo"];
+    let approvati = [];
+    function prezzoNumO(a) {
+      const t = String(a.prezzo || "").replace(/\./g, "").replace(",", ".");
+      const m = t.match(/\d+(\.\d+)?/);
+      return m ? parseFloat(m[0]) : null;
+    }
+    function normO(s2) { return String(s2 || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function provinciaDiO(a) {
+      if (a.provincia) return a.provincia;
+      const z = normO(a.zona);
+      for (const p of PROVINCE) { if (z && z.includes(normO(p))) return p; }
+      return "";
+    }
+    function valO(id) { const e = document.getElementById(id); return e ? e.value : ""; }
+    function nascondiUltimi() {
+      ultimi.style.display = "none";
+      const bar = document.getElementById("filtri-annunci");
+      if (bar) bar.style.display = "none";
+      const tit = ultimi.previousElementSibling;
+      if (tit && tit.tagName === "H2") tit.style.display = "none";
+    }
+    function mostraUltimi() {
+      const scelta = valO("filtro-categoria");
+      const testo = normO(valO("filtro-testo")).trim();
+      const prov = valO("filtro-provincia");
+      const giorni = parseInt(valO("filtro-data") || "0", 10);
+      const fascia = valO("filtro-prezzo");
+      const ordinaSel = valO("filtro-ordina");
+      const soloFoto = (document.getElementById("filtro-foto") || {}).checked;
+      const attivi = scelta || testo || prov || giorni || fascia || soloFoto || (ordinaSel && ordinaSel !== "recenti");
+      const adesso = Date.now() / 1000;
+      let lista = approvati.filter((a) => {
+        if (scelta && a.categoria !== scelta) return false;
+        if (testo) {
+          const blob = normO(a.titolo) + " " + normO(a.descrizione) + " " + normO(a.categoria) + " " + normO(a.zona);
+          if (!testo.split(/\s+/).every((w) => blob.includes(w))) return false;
+        }
+        if (prov && provinciaDiO(a) !== prov) return false;
+        if (giorni) { const c = ((a.creato || {}).seconds) || 0; if (!c || c < adesso - giorni * 86400) return false; }
+        if (fascia) {
+          const n = prezzoNumO(a);
+          if (n === null) return false;
+          const parti = fascia.split("-");
+          const min = parseFloat(parti[0] || "0");
+          const max = parti[1] ? parseFloat(parti[1]) : Infinity;
+          if (n < min || (max !== Infinity && n >= max)) return false;
+        }
+        if (soloFoto && !(a.foto && a.foto.length)) return false;
+        return true;
+      });
+      if (ordinaSel === "prezzo-su" || ordinaSel === "prezzo-giu") {
+        const dir = ordinaSel === "prezzo-su" ? 1 : -1;
+        lista = lista.slice().sort((x, y) => {
+          const nx = prezzoNumO(x), ny = prezzoNumO(y);
+          if (nx === null && ny === null) return 0;
+          if (nx === null) return 1;
+          if (ny === null) return -1;
+          return (nx - ny) * dir;
+        });
+      }
+      const cont = document.getElementById("filtri-conteggio");
+      if (cont) cont.textContent = approvati.length ? (lista.length + (lista.length === 1 ? " annuncio trovato" : " annunci trovati")) : "";
+      if (!lista.length) {
+        ultimi.innerHTML = '<p style="text-align:center;color:#666">Nessun annuncio con questi filtri per ora: prova ad allargare la ricerca.</p>';
+        return;
+      }
+      const daMostrare = attivi ? lista : lista.slice(0, 12);
+      let html = '<div class="gann-grid">';
+      daMostrare.forEach((a) => {
+        html += '<div class="gann-card">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3><p class="gann-prezzo"><strong>' + esc(a.prezzo) + '</strong> · ' +
+          esc(a.zona) + '</p><p class="gann-cat">' + esc(a.categoria) + '</p></div></div>';
+      });
+      ultimi.innerHTML = html + "</div>";
+    }
     (async () => {
       try {
         const q = query(collection(db, "annunci"),
           where("stato", "==", "approvato"), limit(60));
         const snap = await getDocs(q);
-        const approvati = [];
         snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") approvati.push(a); });
         ordina(approvati);
-        if (!approvati.length) {
-          // Nessun annuncio: nascondi la sezione (titolo e contenitore),
-          // niente riquadro vuoto. Ricompare da sola al primo annuncio.
-          ultimi.style.display = "none";
-          const tit = ultimi.previousElementSibling;
-          if (tit && tit.tagName === "H2") tit.style.display = "none";
-          return;
-        }
-        let html = '<div class="gann-grid">';
-        approvati.slice(0, 12).forEach((a) => {
-          html += '<div class="gann-card">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3><p class="gann-prezzo"><strong>' + esc(a.prezzo) + '</strong> · ' +
-            esc(a.zona) + '</p><p class="gann-cat">' + esc(a.categoria) + '</p></div></div>';
-        });
-        ultimi.innerHTML = html + "</div>";
-        const ev = document.getElementById("in-evidenza");
-        if (ev) {
-          const conFoto = approvati.filter((a) => a.foto && a.foto.length).slice(0, 4);
-          if (conFoto.length) {
-            let eh = '<div class="evid-grid">';
-            conFoto.forEach((a) => {
-              eh += '<div class="evid-card"><span class="evid-badge">⭐ IN EVIDENZA</span><img src="' + esc(a.foto[0]) + '" alt="">' +
-                '<div class="evid-body"><h3>' + esc(a.titolo) + '</h3><p><strong>' + esc(a.prezzo) + '</strong> · ' +
-                esc(a.zona) + '</p><p class="evid-cat">' + esc(a.categoria) + '</p></div></div>';
-            });
-            ev.innerHTML = eh + "</div>";
-          } else {
-            const sec = document.getElementById("sezione-evidenza");
-            if (sec) sec.style.display = "none";
+        if (!approvati.length) { nascondiUltimi(); }
+        else {
+          mostraUltimi();
+          const ev = document.getElementById("in-evidenza");
+          if (ev) {
+            const conFoto = approvati.filter((a) => a.foto && a.foto.length).slice(0, 4);
+            if (conFoto.length) {
+              let eh = '<div class="evid-grid">';
+              conFoto.forEach((a) => {
+                eh += '<div class="evid-card"><span class="evid-badge">⭐ IN EVIDENZA</span><img src="' + esc(a.foto[0]) + '" alt="">' +
+                  '<div class="evid-body"><h3>' + esc(a.titolo) + '</h3><p><strong>' + esc(a.prezzo) + '</strong> · ' +
+                  esc(a.zona) + '</p><p class="evid-cat">' + esc(a.categoria) + '</p></div></div>';
+              });
+              ev.innerHTML = eh + "</div>";
+            } else {
+              const sec = document.getElementById("sezione-evidenza");
+              if (sec) sec.style.display = "none";
+            }
           }
         }
       } catch (e) {
-        ultimi.style.display = "none";
-        const tit2 = ultimi.previousElementSibling;
-        if (tit2 && tit2.tagName === "H2") tit2.style.display = "none";
+        nascondiUltimi();
       }
     })();
+    ["filtro-testo", "filtro-categoria", "filtro-provincia", "filtro-data", "filtro-prezzo", "filtro-ordina", "filtro-foto"].forEach((id) => {
+      const e = document.getElementById(id);
+      if (e) { e.addEventListener("change", mostraUltimi); e.addEventListener("input", mostraUltimi); }
+    });
+    const btnResetO = document.getElementById("filtri-reset");
+    if (btnResetO) btnResetO.addEventListener("click", () => {
+      ["filtro-testo", "filtro-categoria", "filtro-provincia", "filtro-data", "filtro-prezzo"].forEach((id) => { const e = document.getElementById(id); if (e) e.value = ""; });
+      const fo = document.getElementById("filtro-foto"); if (fo) fo.checked = false;
+      const or = document.getElementById("filtro-ordina"); if (or) or.value = "recenti";
+      mostraUltimi();
+    });
   }
 
   // --- Account: i miei annunci ---
@@ -126,7 +199,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         if (avviso) {
           avviso.style.display = "block";
           avviso.innerHTML = "<strong>Email da verificare.</strong> Per pubblicare devi prima verificare il tuo indirizzo: apri l'email di verifica che ti abbiamo inviato e clicca il link, poi ricarica questa pagina. " +
-            '<button type="button" id="btn-reinvia-verifica2" class="pulsante">Reinvia email di verifica</button>';
+            '<button type="button" id="btn-reinvia-verifica2" class="pulsante">Reinvia email di verifica</button> <a href="account.html" class="pulsante">Registrati</a>';
           const b = document.getElementById("btn-reinvia-verifica2");
           if (b) b.addEventListener("click", async () => {
             try {
@@ -202,6 +275,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           descrizione: document.getElementById("an-descrizione").value.trim(),
           prezzo: document.getElementById("an-prezzo").value.trim(),
           zona: document.getElementById("an-zona").value.trim(),
+          provincia: (document.getElementById("an-provincia") || {}).value || "",
           uid: u.uid,
           email: u.email,
           sito: "occasioni",

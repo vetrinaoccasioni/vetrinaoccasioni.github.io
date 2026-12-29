@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accademia Bisesi Gianluca — Corsi online gratuiti con esame finale</title>
+<meta name="description" content="Accademia Bisesi Gianluca: oltre 200 corsi online gratuiti per persone comuni e piccole attività. Lezioni dalle nostre guide, esame finale gratuito e attestato di frequenza a pagamento con verifica QR. Informatica, social e marketing, patente B, sicurezza online e molto altro in arrivo.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Sora:wght@400;700;800&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Accademia Bisesi Gianluca — Corsi online gratuiti con esame finale">
+<meta property="og:description" content="Accademia Bisesi Gianluca: oltre 200 corsi online gratuiti per persone comuni e piccole attività. Lezioni dalle nostre guide, esame finale gratuito e attestato di frequenza a pagamento con verifica QR. Informatica, social e marketing, patente B, sicurezza online e molto altro in arrivo.">
+<meta property="og:url" content="https://vetrinaoccasioni.site/accademia/">
+<meta property="og:image" content="https://vetrinaoccasioni.site/accademia/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vetrinaoccasioni.site/accademia/og-image.png">
+<script src="firebase-config.js"></script>
+<script src="otp-config.js"></script>
+<style>
+/* Chat Falco lampeggiante in home — regola 25/12/2026 (siti senza lente) */
+@keyframes chatLampeggia{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(201,162,39,.45);filter:brightness(1)}50%{box-shadow:0 4px 18px rgba(0,0,0,.30),0 0 30px 10px rgba(201,162,39,.90);filter:brightness(1.14)}}
+.cf-bottone.chat-lampeggia{animation:chatLampeggia 1.6s ease-in-out infinite}
+</style>
+<style>.pacchetto-lamp{display:block;margin-top:14px;background:#fff3c4;border:2px solid #c9a227;border-radius:12px;padding:12px 14px;animation:lampPac 1.1s ease-in-out infinite alternate}.pacchetto-lamp a{color:#7a2d0e;font-weight:800;text-decoration:underline}@keyframes lampPac{from{box-shadow:0 0 0 rgba(201,162,39,0)}to{box-shadow:0 0 22px rgba(201,162,39,.85)}}@media (prefers-reduced-motion:reduce){.pacchetto-lamp{animation:none}}</style><style> /* ===== Effetti Accademia (gfa-) ===== */ header{background:linear-gradient(120deg,#0a2547,#1f4e79 45%,#0a2547);background-size:220% 100%;animation:gfaHead 12s ease-in-out infinite alternate} @keyframes gfaHead{from{background-position:0% 0}to{background-position:100% 0}} header img{animation:gfaLogo 5s ease-in-out infinite} @keyframes gfaLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}} header .nome-sito{text-shadow:0 3px 14px rgba(0,0,0,.35)} header nav a{position:relative;transition:color .3s ease} header nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:3px;border-radius:3px;background:#f5a623;transition:right .35s ease} header nav a:hover::after{right:0} .hero h1{background:linear-gradient(95deg,#0a2547 10%,#1f4e79 38%,#b8860b 66%,#f5a623 90%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gfaGrad 6.5s ease-in-out infinite alternate} @keyframes gfaGrad{from{background-position:0% 0}to{background-position:100% 0}} .hero .contatore{display:inline-block;background:linear-gradient(145deg,#123f68,#0a2547);color:#ffd968;font-weight:800;border:2px solid rgba(245,166,35,.65);border-radius:999px;padding:9px 22px;box-shadow:0 0 0 rgba(245,166,35,0);animation:gfaPulse 2.6s ease-in-out infinite} @keyframes gfaPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,166,35,.45)}50%{box-shadow:0 0 0 12px rgba(245,166,35,0)}} .hero .banner-gratuito{background-color:#f5a623;background-image:linear-gradient(45deg,rgba(255,255,255,.22) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.22) 75%,transparent 75%);background-size:28px 28px;animation:gfaStripes 1.4s linear infinite;color:#14243e;font-weight:800} @keyframes gfaStripes{from{background-position:0 0}to{background-position:28px 0}} .passaggio{transition:transform .4s ease,box-shadow .4s ease} .passaggio:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(10,37,71,.16)} .passaggio .numero{background:linear-gradient(145deg,#f5a623,#e09500)!important;color:#14243e!important;box-shadow:0 6px 16px rgba(245,166,35,.5)} .riquadro-onesto{animation:gfaGlow 3.2s ease-in-out infinite} @keyframes gfaGlow{0%,100%{box-shadow:0 0 0 rgba(201,162,39,0)}50%{box-shadow:0 0 26px rgba(201,162,39,.5)}} .carta-corso{position:relative;transition:transform .35s ease,box-shadow .35s ease;overflow:hidden} .carta-corso::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#1f4e79,#f5a623);transform:scaleX(0);transform-origin:left;transition:transform .45s ease} .carta-corso:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(10,37,71,.18)} .carta-corso:hover::before{transform:scaleX(1)} .carta-inarrivo{transition:transform .35s ease,box-shadow .35s ease} .carta-inarrivo:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 14px 30px rgba(10,37,71,.14)} .gfa-anim .gfa-rev{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease} .gfa-anim .gfa-rev.gfa-in{opacity:1;transform:none} footer a{transition:color .3s ease,text-shadow .3s ease} footer a:hover{text-shadow:0 0 12px rgba(255,180,0,.8)} @media (prefers-reduced-motion:reduce){header,header img,.hero h1,.hero .contatore,.hero .banner-gratuito,.riquadro-onesto{animation:none!important}} </style> <style>
+/* ===== Catalogo corsi: titolo e carte professionali (Gianluca 26/12/2026) ===== */
+.acc-titolo{position:relative;overflow:hidden;background:linear-gradient(150deg,#0d2137 0%,#173a5e 60%,#3d0a18 130%);border-radius:20px;color:#eef3f9;text-align:center;padding:38px 22px 30px;margin:34px 0 8px;box-shadow:0 18px 40px rgba(13,33,55,.35)}
+.acc-titolo::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 200px at 15% -40px,rgba(255,201,77,.35),transparent 65%),radial-gradient(560px 220px at 85% -40px,rgba(128,0,32,.4),transparent 65%);pointer-events:none}
+.acc-titolo h2{position:relative;margin:0;font-family:'Fraunces',serif;font-size:clamp(32px,5.4vw,50px);font-weight:700;letter-spacing:.5px;color:#fff}
+.acc-titolo h2 .acc-oro{background:linear-gradient(100deg,#ffe9a8,#ffc94d 45%,#e8a91c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.acc-titolo .acc-riga{width:120px;height:4px;border-radius:99px;background:linear-gradient(90deg,#800020,#ffc94d,#800020);margin:14px auto}
+.acc-titolo p{position:relative;margin:0 auto;max-width:640px;color:#c8d6e5;font-size:16.5px;line-height:1.6}
+.acc-stats{position:relative;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.acc-stats span{background:rgba(255,255,255,.09);border:1px solid rgba(255,201,77,.45);color:#ffe9a8;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px}
+.area-catalogo{margin-top:38px}
+.area-catalogo>h2{font-family:'Fraunces',serif;font-size:clamp(24px,3.4vw,32px);color:#0d2137;border-left:6px solid #c9a227;padding-left:14px;margin:0 0 4px}
+.area-desc{color:#5b6b7c;font-size:16px;margin:0 0 18px;padding-left:20px}
+.griglia-corsi{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.carta-corso{position:relative;background:#fff;border:1px solid #e6ebf2;border-top:5px solid #800020;border-radius:16px;padding:22px 22px 18px;box-shadow:0 8px 22px rgba(13,33,55,.08);transition:transform .3s ease,box-shadow .3s ease;display:flex;flex-direction:column}
+.carta-corso:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(13,33,55,.16)}
+.carta-corso h3{font-family:'Fraunces',serif;font-size:20.5px;color:#0d2137;margin:0 0 8px;line-height:1.3}
+.carta-corso .meta-corso{color:#71808f;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin:0 0 8px}
+.carta-corso p{color:#41505f;line-height:1.6;font-size:15px}
+.carta-corso .stato-corso{background:#fdf6e0;border:1px solid #ecd27a;color:#7a5b00;border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.carta-corso .stato-corso.fatto{background:#e7f7e9;border-color:#9ed3a6;color:#1d6b2a}
+.carta-corso .pulsante{margin-top:auto;display:inline-block;background:linear-gradient(135deg,#173a5e,#0d2137);color:#fff!important;font-weight:800;padding:12px 22px;border-radius:12px;text-decoration:none;box-shadow:0 8px 18px rgba(13,33,55,.28);transition:all .3s ease}
+.carta-corso .pulsante:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(13,33,55,.36)}
+.carta-corso.arrivo{border-top-color:#b9c4d0;background:#fbfcfe}
+.carta-corso .etichetta-arrivo{background:linear-gradient(135deg,#800020,#5c0016);color:#ffd98a;font-weight:800;letter-spacing:1px}
+</style>
+<style id="protezione-copia">
+/* Protezione contenuti dalla copia (deterrente) */
+html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+img{-webkit-user-drag:none!important;user-drag:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://gianlucabisesisocialmediamanager.space/" target="_blank" rel="noopener" title="Siti Web & Social Media Manager — sito principale"><img src="logo.webp" alt="Logo Accademia Bisesi Gianluca" style="display:block;margin:10px auto;max-width:200px;height:auto"></a>
+  <p class="nome-sito">Accademia Bisesi Gianluca</p>
+  <p class="sottotitolo">Corsi online gratuiti, con parole semplici</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home e corsi</a></li>
+      <li><a href="verifica.html">Verifica attestato</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+<style>@media (display-mode: standalone){.installa-app{display:none!important}}</style>
+<!-- INSTALLA-APP -->
+<section class="installa-app" style="background:linear-gradient(135deg,#0a2547 0%,#1f4e79 55%,#0a2547 100%);color:#fff;text-align:center;padding:30px 16px;border-top:4px solid #f5a623;border-bottom:4px solid #f5a623">
+  <div style="display:inline-block;background:#f5a623;color:#0d2342;font-weight:800;letter-spacing:2px;border-radius:999px;padding:4px 16px;font-size:.85rem;margin-bottom:10px">APP UFFICIALE</div>
+  <h2 style="margin:0 0 8px;font-size:1.6rem;color:#ffc94d;text-shadow:0 2px 8px rgba(0,0,0,.45)">📱 Prova gratuitamente la nostra app</h2>
+  <p style="margin:0 auto 16px;max-width:560px">Installala sul tuo telefono: veloce, senza store, sempre a portata di tocco. <strong>La prossima potrebbe essere la tua</strong>: realizziamo app su misura per la tua attività.</p>
+  <button id="btn-installa-app" type="button" style="background:#f5a623;color:#14243e;border:0;border-radius:999px;padding:14px 30px;font-size:1.08rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)">Installa l'app gratis</button>
+  <p id="installa-app-hint" style="display:none;margin:14px auto 0;max-width:520px;font-size:.95rem">Per installarla: tocca il menu del browser (⋮ in alto a destra) e scegli «Installa app» oppure «Aggiungi a schermata Home».</p>
+</section>
+<script src="installa-app.js"></script>
+
+<main>
+  <div class="hero">
+    <h1>Impara qualcosa di utile, gratis e senza parole difficili</h1>
+    <p class="lead">Benvenuto nell'<strong>Accademia Bisesi Gianluca</strong>: corsi online pratici per persone comuni e piccole attività. Le lezioni sono le <strong>nostre guide</strong>, scritte e illustrate da noi; alla fine di ogni corso c'è un <strong>esame finale</strong> con le nostre domande. I corsi sono <strong>gratuiti</strong>: serve solo la registrazione gratuita con email verificata.</p>
+    <p><span class="contatore">🎓 Oltre 200 corsi in catalogo</span></p>
+    <p id="conteggio-corsi" class="nota"></p>
+    <p class="banner-gratuito">CORSI GRATUITI — serve solo la registrazione gratuita con email verificata</p>
+  </div>
+
+  <h2>Come funziona</h2>
+  <div class="passaggi">
+    <div class="passaggio"><span class="numero">1</span><p><strong>Scegli il corso</strong> che ti serve tra le aree qui sotto: i corsi attivi si iniziano subito, gli altri sono in arrivo.</p></div>
+    <div class="passaggio"><span class="numero">2</span><p><strong>Segui le lezioni</strong>: sono le nostre guide, una dopo l'altra, con esempi e immagini. Le apri da registrato verificato.</p></div>
+    <div class="passaggio"><span class="numero">3</span><p><strong>Fai l'esame finale</strong>, gratuito: poche domande sulle lezioni, si supera con almeno l'80% di risposte giuste.</p></div>
+    <div class="passaggio"><span class="numero">4</span><p><strong>Se vuoi, richiedi l'attestato</strong> di frequenza: è a pagamento (9,99&nbsp;€ a corso), con codice di verifica e QR di controllo. Il codice di rilascio che ricevi dopo il pagamento è <strong>monouso e nominativo</strong>: vale per un solo attestato, intestato al nome del tuo account.</p></div>
+  </div>
+
+  <div class="riquadro-onesto">
+    <p><strong>Le cose dette chiare.</strong> I corsi, le lezioni e gli esami di questa Accademia sono <strong>gratuiti</strong> per chi si registra con email verificata. L'unica cosa a pagamento è l'<strong>attestato di frequenza</strong> (9,99&nbsp;€ a corso), solo se lo richiedi tu. L'attestato è rilasciato dall'Accademia Bisesi Gianluca e dimostra che hai seguito e completato il corso con l'esame superato: <strong>non è una certificazione ufficiale</strong>, non è rilasciato da enti pubblici o ordini professionali e <strong>non ha valore legale</strong>. Ogni attestato rilasciato porta un <strong>codice di verifica</strong> e un <strong>QR code</strong>: chi lo riceve può controllare sulla <a href="verifica.html">pagina di verifica</a> che è autentico. E vale la regola del singolo diploma: <strong>un pagamento = un solo attestato</strong> — ogni codice di rilascio è unico e monouso e l'attestato è intestato solo al nome dell'account di chi lo richiede, senza possibilità di cambiarlo al momento del rilascio.  <span class="pacchetto-lamp">⭐ <a href="pagamenti.html">PACCHETTO COMPLETO — 39,99&nbsp;€ una sola volta, PER SEMPRE:</a> iscrizione valida per sempre e diplomi certificati con QR per <strong>tutti i corsi, attivi e in arrivo</strong> — sempre intestati a <strong>un solo nominativo</strong>. <a href="pagamenti.html">Vai alla pagina dei pagamenti</a>.</span> Le lezioni si seguono online, nell'area del corso: <strong>non sono scaricabili né stampabili</strong>.</p>
+  </div>
+
+  <div class="acc-titolo">
+  <h2>🎓 <span class="acc-oro">I NOSTRI CORSI</span></h2>
+  <div class="acc-riga"></div>
+  <p>Il catalogo completo dell'Accademia: corsi pratici e gratuiti, con lezioni illustrate passo passo ed esame finale. Scegli un'area e inizia subito.</p>
+  <div class="acc-stats"><span>🎓 200+ corsi in catalogo</span><span>📖 Lezioni illustrate</span><span>📝 Esame finale gratuito</span><span>🏅 Attestato con verifica QR</span></div>
+</div>
+
+<div id="catalogo-aree"></div>
+
+  <h2>📚 In arrivo</h2>
+  <p>Oltre ai corsi segnati «IN ARRIVO» nel catalogo, stiamo preparando intere aree nuove. Le attiviamo a lotti, una per volta, con lezioni ed esami veri: niente scorciatoie e niente programmi copiati.</p>
+  <div class="griglia-inarrivo">
+    <div class="carta-inarrivo"><h3>Lingue straniere</h3><p>Inglese e altre lingue per viaggiare, lavorare e accogliere: i primi corsi sono già in catalogo come «IN ARRIVO».</p><span class="etichetta-arrivo">IN PREPARAZIONE</span></div>
+    <div class="carta-inarrivo"><h3>Cucina e alimentazione</h3><p>Dalle basi della cucina di casa alle ricette della tradizione siciliana.</p><span class="etichetta-arrivo">IN PREPARAZIONE</span></div>
+    <div class="carta-inarrivo"><h3>Fotografia e video</h3><p>Foto e video riusciti con il telefono, per la famiglia e per l'attività.</p><span class="etichetta-arrivo">IN PREPARAZIONE</span></div>
+    <div class="carta-inarrivo"><h3>Crescita personale</h3><p>Memoria, abitudini, comunicazione e organizzazione della giornata.</p><span class="etichetta-arrivo">IN PREPARAZIONE</span></div>
+  </div>
+  <p class="nota" style="text-align:center">Le aree in preparazione non sono ancora disponibili: nel catalogo trovi già i titoli previsti, contrassegnati «IN ARRIVO».</p>
+</main>
+
+<!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
+<style>
+.bp-pill{display:flex;align-items:center;justify-content:center;gap:14px;width:92%;max-width:900px;margin:0 auto 12px;padding:13px 26px;border:2px solid #c9a227;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);font-weight:700;font-size:1.06rem;line-height:1.25;text-align:center;font-family:'Poppins',Arial,Helvetica,sans-serif;box-sizing:border-box}
+.bp-pill .bp-cta{font-weight:900;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.bp-pill>span:last-child{flex:1 1 auto;min-width:0}
+.bp-chip{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;box-sizing:border-box}
+.bp-chip small{font-size:.85rem}
+.bp-satispay{background:linear-gradient(135deg,#ff3d2e,#e01e14);color:#ffffff}
+.bp-satispay .bp-chip{background:#ffffff;color:#e01e14}
+.bp-revolut{background:#0b0b0d;color:#ffffff}
+.bp-revolut .bp-chip{background:#ffffff;color:#0b0b0d}
+.bp-revbiz{background:linear-gradient(135deg,#123a63,#0a1e38);color:#ffffff}
+.bp-revbiz .bp-chip{background:#ffffff;color:#0a2a52}
+.bp-duo{background:linear-gradient(135deg,#d9ab2d,#a87f14);color:#2e2100}
+.bp-duo .bp-chip{background:#3a2c05;color:#f2c94c}
+@media (max-width:560px){.bp-pill{font-size:.95rem;padding:12px 16px;gap:10px}.bp-chip{width:32px;height:32px;font-size:1rem}}
+</style>
+<a class="bp-pill bp-satispay" href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored"><span class="bp-chip">S</span><span>Non hai ancora Satispay? Per te <b>5€ di benvenuto</b> &nbsp;<span class="bp-cta">Scarica ora</span></span></a>
+
+<a class="bp-pill bp-revolut" href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored"><span class="bp-chip">R</span><span>Non hai ancora Revolut? Unisciti a <b>oltre 80 milioni di utenti</b> &nbsp;<span class="bp-cta">Scarica ora</span></span></a>
+
+<a class="bp-pill bp-revbiz" href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored"><span class="bp-chip">R</span><span>Hai un'azienda? <b>Revolut Business</b>, il conto business semplice e veloce &nbsp;<span class="bp-cta">Apri il conto</span></span></a>
+
+<a class="bp-pill bp-duo" href="https://www.vetrina2027.it/vetrina-duo.html"><span class="bp-chip"><small>VD</small></span><span><b>Vetrina Duo</b>: card sconti <b>-50% e 2x1</b> a <b>4,99€/anno</b> &nbsp;<span class="bp-cta">Scopri di più</span></span></a>
+
+
+<!-- BIGLIETTO COMPLETO — sezione «Vuoi che lo facciamo noi?» (regola 25/12/2026: in fondo a TUTTE le pagine di TUTTI i siti) -->
+<style>
+.gbv-box{max-width:900px;margin:26px auto;padding:26px 22px;background:#fff7dd;border:2px solid #f5a300;border-radius:18px;text-align:center;font-family:Arial,Helvetica,sans-serif;color:#1c2b39}
+.gbv-box *{box-sizing:border-box}
+.gbv-riga{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.gbv-foto{flex:0 1 240px;text-align:center}
+.gbv-foto img.pr{width:170px;height:170px;object-fit:cover;border-radius:50%;border:3px solid #f5a623}
+.gbv-nome{font-weight:800;font-size:1.12rem;margin-top:8px}
+.gbv-ruolo{color:#7a5b12;font-size:.95rem;margin-bottom:10px}
+.gbv-foto img.loc{max-width:100%;border-radius:12px}
+.gbv-corpo{flex:1 1 320px;min-width:280px}
+.gbv-corpo h3{color:#e67e00;font-size:1.55rem;margin:2px 0 10px}
+.gbv-scorri{overflow:hidden;white-space:nowrap;border-top:2px solid #f5a300;border-bottom:2px solid #f5a300;padding:6px 0;margin-bottom:12px}
+.gbv-scorri .in{display:inline-block;font-weight:800;animation:gbvScorri 16s linear infinite}
+.gbv-testo{font-size:1.06rem;line-height:1.55;margin:0 0 16px}
+.gbv-serv{background:#fffdf4;border:1.5px solid #f5a300;border-radius:14px;padding:16px 20px;margin:0 auto 16px;max-width:640px}
+.gbv-serv-t{color:#e67e00;font-weight:800;font-size:1.12rem;margin-bottom:8px}
+.gbv-serv ul{list-style:none;margin:0;padding:0;text-align:left}
+.gbv-serv li{padding:4px 0 4px 28px;position:relative;line-height:1.45}
+.gbv-serv li::before{content:"\2714";color:#1e8449;font-weight:900;position:absolute;left:2px}
+.gbv-offerta{display:block;color:#b8860b;font-weight:800;font-size:1.1rem;margin:6px 0;animation:gbvLamp 1.2s ease-in-out infinite}
+.gbv-promo{display:block;color:#1e8449;font-weight:800;font-size:1.1rem;margin:6px 0 16px}
+.gbv-bottoni{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.gbv-wa{display:inline-block;background:#25d366;color:#fff;font-weight:800;font-size:1.12rem;padding:14px 30px;border-radius:999px;text-decoration:none}
+.gbv-prev{display:inline-block;background:#1f4e79;color:#fff;font-weight:800;font-size:1.05rem;padding:14px 26px;border-radius:999px;text-decoration:none}
+@keyframes gbvScorri{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes gbvLamp{0%,100%{opacity:1}50%{opacity:.45}}
+.gbv-gal{overflow:hidden;margin-top:20px}.gbv-gal-in{display:flex;gap:12px;width:max-content;animation:gbvGal 116s linear infinite}.gbv-gal:hover .gbv-gal-in{animation-play-state:paused}.gbv-gal img{height:230px;width:auto;border-radius:12px;cursor:pointer;flex:0 0 auto;box-shadow:0 4px 12px rgba(10,37,71,.18)}@media (max-width:560px){.gbv-gal img{height:160px}}@keyframes gbvGal{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.gbv-gal-in{animation:none}}.gbv-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99999;cursor:pointer}.gbv-lb.open{display:flex}.gbv-lb img{max-width:94vw;max-height:92vh;border-radius:10px} </style>
+<div class="gbv-box">
+  <div class="gbv-riga">
+    <div class="gbv-foto">
+      <img class="pr" src="https://gianlucabisesisocialmediamanager.space/foto-ufficio-gianluca.jpg" alt="Gianluca Bisesi alla scrivania, con i siti realizzati sulla bacheca">
+      <div class="gbv-nome">Gianluca Bisesi</div>
+      <div class="gbv-ruolo">Webmaster &amp; Social Media Manager</div>
+    </div>
+    <div class="gbv-corpo">
+      <h3>Vuoi che lo facciamo noi?</h3>
+      <div class="gbv-scorri"><span class="in"><span style="color:#e67e00">SITO VETRINA 99&euro;</span> <span>&bull;</span> <span style="color:#2471a3">GESTIONE SOCIAL 99&euro;/MESE</span> <span>&bull;</span> <span style="color:#7d3c98">PACCHETTO COMPLETO 150&euro;/MESE</span> <span>&bull;</span> <span style="color:#1e8449">APP VETRINA 249&euro;</span> <span>&bull;</span> <span style="color:#b03a2e">APP SU MISURA DA 499&euro;</span> <span>&bull;</span> <span style="color:#e67e00">PREVENTIVO GRATUITO</span> <span>&bull;</span> <span style="color:#e67e00">SITO VETRINA 99&euro;</span> <span>&bull;</span> <span style="color:#2471a3">GESTIONE SOCIAL 99&euro;/MESE</span> <span>&bull;</span> <span style="color:#7d3c98">PACCHETTO COMPLETO 150&euro;/MESE</span> <span>&bull;</span> <span style="color:#1e8449">APP VETRINA 249&euro;</span> <span>&bull;</span> <span style="color:#b03a2e">APP SU MISURA DA 499&euro;</span> <span>&bull;</span> <span style="color:#e67e00">PREVENTIVO GRATUITO</span> <span>&bull;</span> </span></div>
+      <p class="gbv-testo">Creiamo il tuo sito vetrina a <b>99&euro; una tantum</b> con 3 email personalizzate incluse, lo colleghiamo alla scheda Google e ai social e lo segnaliamo ai motori di ricerca. Gestione social a 99&euro;/mese, pacchetto completo a 150&euro;/mese.</p>
+      <div class="gbv-serv"><div class="gbv-serv-t">COSA FACCIAMO PER TE</div><ul>
+        <li>Sito vetrina professionale con i tuoi servizi e i tuoi contatti</li>
+        <li>Gestione di Facebook e Instagram: post, locandine e sponsorizzate</li>
+        <li>La tua app vetrina e app su misura per la tua attivit&agrave;</li>
+        <li>Email marketing e newsletter ai tuoi clienti</li>
+        <li>Scheda Google e presenza sui motori di ricerca</li>
+      </ul></div>
+      <span class="gbv-offerta">OFFERTA EMAIL MARKETING: 5.000 invii al mese + gestione newsletter a 30&euro;/mese &mdash; valida fino al 31/12/2026</span>
+      <span class="gbv-promo">PROMO APP: la tua app vetrina a 249&euro; una tantum</span>
+      <div class="gbv-bottoni"><a class="gbv-wa" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivimi su WhatsApp</a><a class="gbv-prev" href="https://gianlucabisesisocialmediamanager.space/#contatti">Chiedi un preventivo gratuito</a></div>
+    </div>
+  </div>
+  <div class="gbv-gal" aria-label="Galleria locandine">
+    <div class="gbv-gal-in">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-vetrina-99-codice.jpg" alt="Dietro ogni sito: ore e ore di codice — il tuo sito vetrina a 99 euro" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/buon-natale-2026.jpg" alt="Locandina di auguri: Buon Natale 2026" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-vetrina.jpg" alt="Locandina Sito Vetrina: la tua attività online in una pagina" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/e-commerce.jpg" alt="Locandina E-commerce: vendi online i tuoi prodotti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/gestione-social.jpg" alt="Locandina Gestione Social: pagine Facebook e Instagram curate per te" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/email-marketing.jpg" alt="Locandina Email Marketing: newsletter e invii ai tuoi clienti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/landing-page.jpg" alt="Locandina Landing Page: una pagina che trasforma le visite in contatti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/portfolio.jpg" alt="Locandina Portfolio: mostra i tuoi lavori al meglio" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-hotel-bb.jpg" alt="Locandina Sito per Hotel e B&B: più prenotazioni dirette" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-professionisti.jpg" alt="Locandina Sito per Professionisti: studi e consulenti online" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-ristorante.jpg" alt="Locandina Sito per Ristoranti: menu e prenotazioni online" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/blog.jpg" alt="Locandina Blog: articoli che ti fanno trovare su Google" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-sito.jpg" alt="Offerta Sito Web: il tuo sito vetrina a 99 euro una tantum" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-social.jpg" alt="Offerta Gestione Social a 99 euro al mese" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-completo.jpg" alt="Offerta Pacchetto Completo sito e social a 150 euro al mese" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-app-vetrina.jpg" alt="Offerta App Vetrina per la tua attività" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-app-misura.jpg" alt="Offerta App su Misura per la tua attività" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-fatture.jpg" alt="Locandina App Fatture di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-su-misura.jpg" alt="Locandina App su Misura di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-buste-paga.jpg" alt="Locandina App Buste Paga di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-centri-sportivi.jpg" alt="Locandina App Centri Sportivi di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-cv.jpg" alt="Locandina App Genera CV di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-deliveroo.jpg" alt="Locandina App Deliveroo di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-diario-tratte.jpg" alt="Locandina App Diario Tratte di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-dieta.jpg" alt="Locandina App Dieta di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-risolvi.jpg" alt="Locandina App Risolvi Algebra e Geometria di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/satispay.jpg" alt="Locandina Satispay: 5 euro di benvenuto per te" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/revolut.jpg" alt="Locandina Revolut: unisciti a milioni di utenti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/revolut-business.jpg" alt="Locandina Revolut Business: il conto business semplice e veloce" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-vetrina-99-codice.jpg" alt="Dietro ogni sito: ore e ore di codice — il tuo sito vetrina a 99 euro" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/buon-natale-2026.jpg" alt="Locandina di auguri: Buon Natale 2026" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-vetrina.jpg" alt="Locandina Sito Vetrina: la tua attività online in una pagina" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/e-commerce.jpg" alt="Locandina E-commerce: vendi online i tuoi prodotti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/gestione-social.jpg" alt="Locandina Gestione Social: pagine Facebook e Instagram curate per te" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/email-marketing.jpg" alt="Locandina Email Marketing: newsletter e invii ai tuoi clienti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/landing-page.jpg" alt="Locandina Landing Page: una pagina che trasforma le visite in contatti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/portfolio.jpg" alt="Locandina Portfolio: mostra i tuoi lavori al meglio" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-hotel-bb.jpg" alt="Locandina Sito per Hotel e B&B: più prenotazioni dirette" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-professionisti.jpg" alt="Locandina Sito per Professionisti: studi e consulenti online" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-ristorante.jpg" alt="Locandina Sito per Ristoranti: menu e prenotazioni online" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/blog.jpg" alt="Locandina Blog: articoli che ti fanno trovare su Google" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-sito.jpg" alt="Offerta Sito Web: il tuo sito vetrina a 99 euro una tantum" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-social.jpg" alt="Offerta Gestione Social a 99 euro al mese" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-completo.jpg" alt="Offerta Pacchetto Completo sito e social a 150 euro al mese" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-app-vetrina.jpg" alt="Offerta App Vetrina per la tua attività" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-app-misura.jpg" alt="Offerta App su Misura per la tua attività" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-fatture.jpg" alt="Locandina App Fatture di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-su-misura.jpg" alt="Locandina App su Misura di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-buste-paga.jpg" alt="Locandina App Buste Paga di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-centri-sportivi.jpg" alt="Locandina App Centri Sportivi di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-cv.jpg" alt="Locandina App Genera CV di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-deliveroo.jpg" alt="Locandina App Deliveroo di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-diario-tratte.jpg" alt="Locandina App Diario Tratte di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-dieta.jpg" alt="Locandina App Dieta di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-risolvi.jpg" alt="Locandina App Risolvi Algebra e Geometria di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/satispay.jpg" alt="Locandina Satispay: 5 euro di benvenuto per te" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/revolut.jpg" alt="Locandina Revolut: unisciti a milioni di utenti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/revolut-business.jpg" alt="Locandina Revolut Business: il conto business semplice e veloce" loading="lazy">
+    </div>
+  </div>
+</div>
+<!-- FINE BIGLIETTO COMPLETO -->
+<div class="gbv-lb" id="gbvLb" role="dialog" aria-label="Locandina ingrandita"><img id="gbvLbImg" src="" alt="Locandina ingrandita"></div>
+<script>
+(function(){if(window.__gbvLb)return;window.__gbvLb=1;
+var lb=document.getElementById('gbvLb'),li=document.getElementById('gbvLbImg');
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('.gbv-gal img')){li.src=e.target.src;lb.classList.add('open');}
+  else if(e.target===lb||e.target===li){lb.classList.remove('open');li.src='';}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');li.src='';}});
+})();
+</script>
+
+<script>
+(function(){
+  function build(){
+    if(!window.LOCANDINE||!window.LOCANDINE.length) return false;
+    var base='https://gianlucabisesisocialmediamanager.space/';
+    var strips=document.querySelectorAll('.gbv-gal-in');
+    for(var k=0;k<strips.length;k++){
+      var html='';
+      for(var r=0;r<2;r++){ for(var i=0;i<window.LOCANDINE.length;i++){ var l=window.LOCANDINE[i];
+        html+='<img src="'+base+l.src+'" alt="'+String(l.alt||'').replace(/"/g,'&quot;')+'" loading="lazy">'; } }
+      strips[k].innerHTML=html;
+    }
+    return true;
+  }
+  if(build()) return;
+  var sc=document.createElement('script');
+  sc.src='https://gianlucabisesisocialmediamanager.space/locandine.js';
+  sc.onload=build;
+  document.head.appendChild(sc);
+})();
+</script>
+
+
+
+<footer>
+  <p>Accademia Bisesi Gianluca — corsi online gratuiti di Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p>Sito realizzato da Gianluca Bisesi</p>
+  <p><a class="pulsante" href="https://gianlucabisesisocialmediamanager.space/#contatti">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a> &middot; <a href="verifica.html">Verifica attestato</a> &middot; <a href="account.html">Il mio account</a></p>
+</footer>
+
+<!-- RETE VETRINA -->
+<div class="rete-vetrina" style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://vetrinaoccasioni.site/vetrina-lavoro/" style="color:#ffb400">Vetrina Lavoro</a> &middot;
+<a href="https://vetrinaoccasioni.site/convertitore-file/" style="color:#ffb400">Convertitore File Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/fumetti/" style="color:#ffb400">Fumetti Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/editor-pdf/" style="color:#ffb400">Editor PDF Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/assistenza-remota/" style="color:#ffb400">Assistenza Remota Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/download/" style="color:#ffb400">Download Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/pc-facile/" style="color:#ffb400">PC Facile Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/video-organizer/" style="color:#ffb400">Video Organizer Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/quiz-patente/" style="color:#ffb400">Quiz Patente B di Bisesi Gianluca</a> &middot;
+<strong style="color:#ffffff">Accademia Bisesi Gianluca</strong> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+<script src="corsi.js"></script>
+<script src="codici-attestato.js"></script>
+<script src="quiz-corsi.js"></script>
+<script type="module" src="auth.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+<script src="richieste-corsi.js" defer></script>
+<script src="chat-falco.js" defer></script>
+<script>
+/* Chat Falco: pulsante lampeggiante in home — regola 25/12/2026 */
+(function(){var n=0;var t=setInterval(function(){var b=document.querySelector('.cf-bottone');if(b){b.classList.add('chat-lampeggia');clearInterval(t);}else if(++n>40){clearInterval(t);}},200);})();
+</script>
+<script>(function(){if(!('IntersectionObserver' in window))return;var targets=document.querySelectorAll('.hero,.passaggio,.riquadro-onesto,.carta-inarrivo,.installa-app');if(!targets.length)return;document.documentElement.classList.add('gfa-anim');targets.forEach(function(el){el.classList.add('gfa-rev');});var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('gfa-in');io.unobserve(e.target);}});},{threshold:.08});targets.forEach(function(el){io.observe(el);});})();</script> <script id="protezione-copia-js">
+/* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+document.addEventListener('copy', function(e){ e.preventDefault(); });
+document.addEventListener('cut', function(e){ e.preventDefault(); });
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && ['c','x','u','s','p','a'].includes(e.key.toLowerCase())){ e.preventDefault(); }
+  if(e.key === 'F12'){ e.preventDefault(); }
+});
+</script>
+</body>
+</html>

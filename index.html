@@ -62,7 +62,7 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 .voc-form button{background:linear-gradient(135deg,#ffb400,#f39c2c);border:0;color:#14243e;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:vocGlow 1.8s ease-in-out infinite;flex:0 0 auto}
 @keyframes vocGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,180,0,.55)}50%{box-shadow:0 0 0 10px rgba(255,180,0,0)}}
 .voc .cerca-risultati{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;text-align:left}
-.voc-searchwrap{position:relative;max-width:640px;margin:0 auto}.cf-slot{display:inline-flex;align-items:center}.cf-slot .cf-blocco{display:flex;align-items:center;gap:0;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}.cf-slot .cf-nota{display:none!important}.cf-slot .cf-bottone{width:28px;height:28px;min-width:0;padding:0;font-size:15px}.cf-slot .cf-titolo,.cf-slot .cf-testo,.cf-slot .cf-chiudi{display:none!important}.cf-slot .cf-pannello{position:fixed;right:16px;bottom:66px}.cf-etichetta{font-weight:800;color:#ffd166;font-size:14px;margin-left:6px}
+.voc-searchwrap{position:relative;max-width:640px;margin:0 auto}
 .voc h1{margin:0 0 14px;font-size:clamp(34px,5.6vw,54px);line-height:1.12;background:linear-gradient(100deg,#7dd3fc 5%,#ffb400 42%,#f472b6 75%,#7dd3fc 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vocShine 6s linear infinite;text-shadow:none}
 @keyframes vocShine{from{background-position:120% 0}to{background-position:-120% 0}}
 .voc-intro{max-width:820px;margin:0 auto 26px;font-size:clamp(16px,2vw,18.5px);line-height:1.65;color:#c9d8f2}
@@ -103,7 +103,7 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
     <div class="voc-searchwrap">
       <form id="cerca-form" class="voc-form" autocomplete="off">
         <input type="search" id="cerca-input" placeholder="Cerca nel sito… (es. casa, auto, lavoro)" aria-label="Cerca nel sito">
-        <button type="submit" aria-label="Cerca"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="16" y1="16" x2="21.5" y2="21.5"></line></svg></button><span class="cf-slot" id="cf-slot"></span><span class="cf-etichetta">Falco</span>
+        <button type="submit" aria-label="Cerca"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="16" y1="16" x2="21.5" y2="21.5"></line></svg></button>
       </form>
       <div id="cerca-risultati" class="cerca-risultati"></div>
     </div>
@@ -441,17 +441,6 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
 <script type="module" src="auth.js"></script>
 <script type="module" src="annunci.js"></script>
 
-<!-- RETE VETRINA -->
-<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
-<strong>La nostra rete</strong><br>
-<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
-<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
-<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
-<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
-<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
-<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
-</div>
-
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
@@ -460,7 +449,7 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script data-goatcounter="https://vetrinaoccasioni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="https://gianlucabisesisocialmediamanager.space/biglietto.js"></script><script>document.addEventListener('DOMContentLoaded',function(){var s=document.getElementById('cf-slot'),b=document.querySelector('.cf-blocco');if(s&&b)s.appendChild(b)});</script><script src="https://gianlucabisesisocialmediamanager.space/chat-falco.js" defer></script><script id="protezione-copia-js">
+<script src="https://gianlucabisesisocialmediamanager.space/biglietto.js"></script><script id="protezione-copia-js">
 /* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
 document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 document.addEventListener('dragstart', function(e){ e.preventDefault(); });

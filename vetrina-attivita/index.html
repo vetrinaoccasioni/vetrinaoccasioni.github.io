@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vetrina Attività — Pubblicità gratuita per la tua attività</title>
+<meta name="description" content="La Vetrina Attività di Gianluca Bisesi: la scheda pubblicitaria della tua attività è gratuita, per sempre. Registrati in due minuti e fatti trovare da nuovi clienti.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vetrina Attività — Pubblicità gratuita per la tua attività">
+<meta property="og:description" content="Crea gratis la scheda della tua attività: pubblicità e visibilità in regalo, senza impegno.">
+<meta property="og:url" content="https://vetrinaoccasioni.site/vetrina-attivita/">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=Nunito:wght@400;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',sans-serif;color:#1c2b39;background:#f4f8fc;line-height:1.6}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Intestazione centrata — nuovo standard */
+.va-header{background:linear-gradient(135deg,#0a2547,#1f4e79 55%,#0a2547);color:#fff;text-align:center;padding:34px 18px 30px;border-bottom:5px solid #f5c542}
+.va-header .va-logo{width:92px;height:92px;object-fit:contain;display:block;margin:0 auto 10px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.va-header h1{font-family:'Poppins',sans-serif;font-weight:900;font-size:clamp(30px,6vw,46px);margin:0;line-height:1.15}
+.va-header h1 em{color:#ffc94d;font-style:normal}
+.va-header p{margin:8px auto 0;max-width:640px;color:#dbeafe;font-size:clamp(16px,2.4vw,19px)}
+/* Hero regalo */
+.va-hero{text-align:center;padding:40px 18px 8px}
+.va-hero .va-gift{font-size:54px;display:block}
+.va-hero h2{font-family:'Poppins',sans-serif;font-weight:800;color:#0a2547;font-size:clamp(24px,4.4vw,34px);margin:6px 0 10px}
+.va-hero p{max-width:720px;margin:0 auto;font-size:clamp(16px,2.2vw,18.5px)}
+.va-punti{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px auto 4px;max-width:820px}
+.va-punti span{background:#fff;border:2px solid #f5c542;color:#0a2547;font-weight:800;font-size:.95rem;padding:8px 16px;border-radius:999px;box-shadow:0 3px 8px rgba(10,37,71,.08)}
+/* Modulo */
+.va-formbox{background:#fff;border-radius:20px;box-shadow:0 14px 34px rgba(10,37,71,.13);border-top:6px solid #f5c542;max-width:760px;margin:30px auto;padding:28px 26px}
+.va-formbox h2{font-family:'Poppins',sans-serif;font-weight:800;color:#0a2547;margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);text-align:center}
+.va-formbox .va-sub{text-align:center;margin:0 0 20px;color:#42586c}
+.va-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.va-grid .full{grid-column:1/-1}
+label{display:block;font-weight:800;color:#0a2547;font-size:.95rem;margin-bottom:5px}
+input[type=text],input[type=email],input[type=url],input[type=tel],select,textarea{width:100%;padding:12px 14px;border:2px solid #cfdde9;border-radius:12px;font-family:'Nunito',sans-serif;font-size:1rem;background:#fbfdff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1f4e79}
+textarea{resize:vertical;min-height:84px}
+.va-check{display:flex;gap:10px;align-items:flex-start;background:#fff8e1;border:2px solid #f5c542;border-radius:12px;padding:13px 15px;margin-top:16px}
+.va-check input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.va-check label{font-weight:700;font-size:.95rem;color:#4a3a00;margin:0}
+.va-btn{display:block;width:100%;margin-top:18px;background:linear-gradient(135deg,#ffb400,#f5a300);color:#141414;font-family:'Poppins',sans-serif;font-weight:800;font-size:1.15rem;border:none;border-radius:999px;padding:16px 20px;cursor:pointer;box-shadow:0 10px 24px rgba(245,163,0,.35)}
+.va-btn:hover{transform:translateY(-2px)}
+.va-nota{font-size:.85rem;color:#6b7d8f;text-align:center;margin:12px 0 0}
+.va-ok{display:none;background:#e7f7ec;border:2px solid #1f9d55;border-radius:14px;padding:18px;text-align:center;margin-top:18px}
+.va-ok strong{color:#146c38;font-family:'Poppins',sans-serif}
+/* Schede */
+.va-schede{padding:36px 0 6px}
+.va-schede h2{font-family:'Poppins',sans-serif;font-weight:800;color:#0a2547;text-align:center;font-size:clamp(23px,4.2vw,32px);margin:0 0 6px}
+.va-schede .va-sub{text-align:center;color:#42586c;margin:0 auto 22px;max-width:640px}
+.va-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.va-card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 22px rgba(10,37,71,.10);position:relative;border:2px solid #e3edf5}
+.va-card h3{font-family:'Poppins',sans-serif;font-weight:800;color:#0a2547;margin:0 0 4px;font-size:1.12rem}
+.va-card .va-sett{color:#1565c0;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em}
+.va-card .va-zona{color:#6b7d8f;font-weight:700;font-size:.92rem;margin:2px 0 8px}
+.va-card p{margin:0 0 12px;font-size:.97rem}
+.va-card .va-vai{display:inline-block;background:#1f4e79;color:#fff;font-weight:800;text-decoration:none;padding:9px 18px;border-radius:999px;font-size:.92rem}
+.va-card.evidenza{border:3px solid #f5c542;background:linear-gradient(160deg,#fffdf4,#fff6da);box-shadow:0 14px 30px rgba(245,197,66,.35)}
+.va-badge-ev{position:absolute;top:-13px;right:14px;background:linear-gradient(135deg,#ffb400,#f5a300);color:#141414;font-family:'Poppins',sans-serif;font-weight:800;font-size:.75rem;padding:6px 13px;border-radius:999px;box-shadow:0 6px 14px rgba(245,163,0,.45);letter-spacing:.4px}
+/* Servizi */
+.va-servizi{background:linear-gradient(135deg,#0a2547,#1f4e79 55%,#0a2547);color:#fff;border-top:5px solid #f5c542;border-bottom:5px solid #f5c542;padding:40px 0;margin-top:42px}
+.va-servizi h2{font-family:'Poppins',sans-serif;font-weight:800;text-align:center;margin:0 0 8px;font-size:clamp(23px,4.2vw,32px)}
+.va-servizi .va-sub{text-align:center;color:#dbeafe;margin:0 auto 24px;max-width:620px}
+.va-sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.va-scard{background:rgba(255,255,255,.07);border:1.5px solid rgba(245,197,66,.4);border-radius:18px;padding:22px;text-align:center}
+.va-scard h3{font-family:'Poppins',sans-serif;font-weight:800;color:#ffd968;margin:0 0 6px;font-size:1.08rem}
+.va-scard .va-prezzo{font-family:'Poppins',sans-serif;font-weight:900;font-size:1.7rem;color:#fff;margin:4px 0}
+.va-scard p{margin:0 0 14px;color:#dbeafe;font-size:.95rem}
+.va-scard a{display:inline-block;background:#f5c542;color:#0a2547;font-weight:800;text-decoration:none;padding:11px 22px;border-radius:999px}
+/* Chiusura */
+.va-footer{text-align:center;padding:30px 18px 36px;color:#42586c}
+.va-footer img{width:64px;height:64px;object-fit:contain}
+.va-footer p{margin:8px 0 0;font-size:.95rem}
+@media(max-width:560px){.va-grid{grid-template-columns:1fr}.va-formbox{padding:22px 16px}}
+</style>
+</head>
+<body>
+
+<header class="va-header">
+  <img class="va-logo" src="logo-gb.png" alt="Logo GB di Gianluca Bisesi">
+  <h1>Vetrina <em>Attività</em></h1>
+  <p>Lo spazio online dove le attività si presentano a nuovi clienti.</p>
+</header>
+
+<section class="va-hero wrap">
+  <span class="va-gift" aria-hidden="true">🎁</span>
+  <h2>Pubblicità gratuita per la tua attività</h2>
+  <p>La scheda della tua attività su questa vetrina è <strong>un nostro regalo: gratuita, per sempre</strong>. Nome, descrizione, zona e i contatti che vuoi mostrare, visibili a chi cerca servizi come i tuoi. Nessun costo, nessun impegno: ci vogliono due minuti.</p>
+  <div class="va-punti">
+    <span>✅ Scheda gratuita per sempre</span>
+    <span>🔎 Visibile a nuovi clienti</span>
+    <span>✏️ La controlli tu: mostri solo ciò che vuoi</span>
+    <span>⏱️ Registrazione in 2 minuti</span>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="va-formbox">
+    <h2>Crea la tua scheda gratuita</h2>
+    <p class="va-sub">Compila il modulo in un minuto: ti chiediamo i dati della tua attività e l'autorizzazione alla pubblicazione (obbligatoria). Ogni scheda viene controllata da noi prima di andare in vetrina.</p>
+    <div class="va-punti">
+      <span>🏢 Nome e settore dell'attività</span>
+      <span>📍 Città e zona</span>
+      <span>✏️ Breve descrizione</span>
+      <span>🔗 Sito e contatti che vuoi mostrare</span>
+    </div>
+    <a class="va-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfahxEJ8u9aKueBIIuoHVBye4Ws7jGQd3Id0VYu7B40CBy1-Q/viewform" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🎁 Crea la mia scheda gratuita</a>
+    <p class="va-nota">Il modulo si apre in una nuova scheda e non costa nulla. La pubblicazione della scheda è gratuita, per sempre: è il nostro modo per far conoscere le attività del territorio.</p>
+  </div>
+</div>
+
+<section class="va-schede wrap">
+  <h2>Le attività in vetrina</h2>
+  <p class="va-sub">Ecco come appare una scheda pubblicata. <strong>Le schede qui sotto sono di esempio</strong>, con nomi inventati, per farti vedere il risultato finale.</p>
+  <div class="va-cards">
+    <article class="va-card evidenza">
+      <span class="va-badge-ev">⭐ IN EVIDENZA</span>
+      <h3>Pizzeria d'esempio «Da Mario»</h3>
+      <div class="va-sett">Ristorazione e bar</div>
+      <div class="va-zona">📍 Città d'esempio e dintorni</div>
+      <p>Pizza napoletana con forno a legna, impasto a lunga lievitazione e ingredienti del territorio. Anche da asporto e a domicilio.</p>
+      <a class="va-vai" href="#" onclick="return false">Visita la scheda →</a>
+    </article>
+    <article class="va-card">
+      <h3>Parrucchiera d'esempio «Belli Capelli»</h3>
+      <div class="va-sett">Bellezza e cura della persona</div>
+      <div class="va-zona">📍 Città d'esempio</div>
+      <p>Taglio, colore e trattamenti su appuntamento. Prima consulenza gratuita per le nuove clienti.</p>
+      <a class="va-vai" href="#" onclick="return false">Visita la scheda →</a>
+    </article>
+    <article class="va-card">
+      <h3>Idraulico d'esempio «Pronto Intervento»</h3>
+      <div class="va-sett">Artigiani e impianti</div>
+      <div class="va-zona">📍 Città d'esempio e provincia</div>
+      <p>Riparazioni urgenti, caldaie e bagni completi. Preventivo gratuito e intervento rapido in zona.</p>
+      <a class="va-vai" href="#" onclick="return false">Visita la scheda →</a>
+    </article>
+    <article class="va-card">
+      <h3>B&amp;B d'esempio «Casa Vacanze»</h3>
+      <div class="va-sett">Turismo e ospitalità</div>
+      <div class="va-zona">📍 Città d'esempio</div>
+      <p>Appartamento accogliente per famiglie e lavoratori, a pochi minuti dal centro. Soggiorni brevi e lunghi.</p>
+      <a class="va-vai" href="#" onclick="return false">Visita la scheda →</a>
+    </article>
+  </div>
+</section>
+
+<section class="va-servizi">
+  <div class="wrap">
+    <h2>Vuoi ancora più clienti? Ci pensiamo noi</h2>
+    <p class="va-sub">La scheda in vetrina è gratuita. Se vuoi fare un passo in più, questi sono i nostri servizi — prezzi chiari, IVA inclusa.</p>
+    <div class="va-sgrid">
+      <div class="va-scard">
+        <h3>🌐 Sito vetrina</h3>
+        <div class="va-prezzo">99 €</div>
+        <p>per sempre, con 3 email personalizzate incluse</p>
+        <a href="https://gianlucabisesisocialmediamanager.space/sito-vetrina.html">Scopri di più</a>
+      </div>
+      <div class="va-scard">
+        <h3>🛒 E-commerce</h3>
+        <div class="va-prezzo">299 €</div>
+        <p>per sempre: il tuo negozio online completo</p>
+        <a href="https://gianlucabisesisocialmediamanager.space/e-commerce.html">Scopri di più</a>
+      </div>
+      <div class="va-scard">
+        <h3>📱 Gestione social</h3>
+        <div class="va-prezzo">da 99 €/mese</div>
+        <p>pagine Facebook e Instagram curate da noi</p>
+        <a href="https://gianlucabisesisocialmediamanager.space/gestione-social.html">Scopri di più</a>
+      </div>
+      <div class="va-scard">
+        <h3>🚀 Pacchetto completo</h3>
+        <div class="va-prezzo">150 €/mese</div>
+        <p>sito + social insieme, senza pensieri</p>
+        <a href="https://gianlucabisesisocialmediamanager.space/#offerte">Scopri di più</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="va-footer">
+  <img src="logo-gb.png" alt="Logo GB">
+  <p><strong>Vetrina Attività</strong> — servizio offerto da <strong>Gianluca Bisesi</strong> · Siti Web &amp; Social Media Manager</p>
+  <p>Per informazioni usa i pulsanti e i moduli dei nostri siti: ti risponderemo al più presto.</p>
+</footer>
+
+
+</body>
+</html>

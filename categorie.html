@@ -10,6 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1f4e79">
   <link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Categorie — Vetrina Occasioni">
   <meta property="og:description" content="Le diciotto categorie della Vetrina Occasioni: casa e arredamento, elettronica e telefoni, auto moto e ricambi, immobili, lavoro e servizi, abbigliamento, sport, bambini, fai da te, giardino, nautica e pesca, prodotti tipici, musica e libri, bellezza, corsi, eventi, animali, varie e collezionismo.">
@@ -24,6 +25,22 @@
 /* Protezione contenuti dalla copia (deterrente) */
 html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 img{-webkit-user-drag:none!important;user-drag:none!important}
+</style>
+<style>
+/* Annunci dentro le categorie — stesse card della home (classi .gann-*) */
+.gann-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.gann-card{background:#fff;border:1px solid #e3e9f2;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(20,40,70,.07);transition:transform .25s ease,box-shadow .25s ease}
+a.gann-card{display:block;text-decoration:none;color:inherit;cursor:pointer}
+.gann-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(20,40,70,.14)}
+.gann-card .foto-annuncio{width:100%;height:96px;object-fit:cover;display:block}
+.gann-card .foto-mini{display:flex;gap:4px;padding:4px 6px 0}
+.gann-card .foto-mini img{width:30px;height:22px;object-fit:cover;border-radius:4px}
+.gann-body{padding:8px 10px 10px}
+.gann-body h3{margin:0 0 4px;font-size:13.5px;line-height:1.35;color:#1f4e79;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gann-prezzo{margin:0;font-size:12.5px;color:#445}
+.gann-cat{margin:3px 0 0;font-size:11px;color:#778}
+.cat-annunci{margin-top:10px}
+.cat-vuota{margin:0;color:#778;font-size:.95rem;font-style:italic}
 </style>
 </head>
 <body>
@@ -56,91 +73,109 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
   <div class="categoria" id="casa">
     <h2>Casa e arredamento</h2>
     <p>Mobili, divani, cucine, elettrodomestici, lampade e tutto quello che serve per arredare o rinnovare casa. Ideale per chi svuota una casa, trasloca o cerca un'occasione per la propria abitazione.</p>
+    <div class="cat-annunci" data-cat="Casa e arredamento"></div>
   </div>
 
   <div class="categoria" id="elettronica">
     <h2>Elettronica e telefoni</h2>
     <p>Smartphone, computer, tablet, televisori, console e accessori tecnologici, nuovi o usati in buono stato.</p>
+    <div class="cat-annunci" data-cat="Elettronica e telefoni"></div>
   </div>
 
   <div class="categoria" id="auto">
     <h2>Auto, moto e ricambi</h2>
     <p>Auto e moto usate, scooter, ricambi, pneumatici e accessori per veicoli. Ricorda di indicare sempre anno, chilometri e condizioni del mezzo.</p>
+    <div class="cat-annunci" data-cat="Auto, moto e ricambi"></div>
   </div>
 
   <div class="categoria" id="lavoro">
     <h2>Lavoro e servizi</h2>
     <p>Servizi offerti in tutta Italia — artigiani, assistenza, ripetizioni, piccoli lavori — e annunci di ricerca e offerta di lavoro in tutta Italia.</p>
+    <div class="cat-annunci" data-cat="Lavoro e servizi"></div>
   </div>
 
   <div class="categoria" id="animali">
     <h2>Animali e accessori</h2>
     <p>Accessori, cucce, trasportini, acquari e prodotti per la cura degli animali domestici.</p>
+    <div class="cat-annunci" data-cat="Animali e accessori"></div>
   </div>
 
   <div class="categoria" id="varie">
     <h2>Varie e collezionismo</h2>
     <p>Tutto quello che non rientra nelle altre categorie: attrezzi, strumenti musicali, articoli sportivi, libri, oggetti da collezione e curiosità.</p>
+    <div class="cat-annunci" data-cat="Varie e collezionismo"></div>
   </div>
 
   <div class="categoria" id="immobili">
     <h2>Immobili</h2>
     <p>Case in vendita e in affitto, locali commerciali, garage, magazzini e terreni in tutta Italia. Indica sempre zona, metratura e prezzo.</p>
+    <div class="cat-annunci" data-cat="Immobili"></div>
   </div>
 
   <div class="categoria" id="abbigliamento">
     <h2>Abbigliamento e accessori</h2>
     <p>Abiti, scarpe, borse, occhiali e accessori per uomo, donna e bambino, nuovi o usati in buono stato.</p>
+    <div class="cat-annunci" data-cat="Abbigliamento e accessori"></div>
   </div>
 
   <div class="categoria" id="sport">
     <h2>Sport e tempo libero</h2>
     <p>Biciclette, attrezzatura per la palestra e per il mare, articoli da campeggio e tutto per gli hobby e il tempo libero.</p>
+    <div class="cat-annunci" data-cat="Sport e tempo libero"></div>
   </div>
 
   <div class="categoria" id="bambini">
     <h2>Bambini e giochi</h2>
     <p>Giocattoli, passeggini, seggioloni, vestitini e articoli per la prima infanzia e per i più piccoli.</p>
+    <div class="cat-annunci" data-cat="Bambini e giochi"></div>
   </div>
 
   <div class="categoria" id="faidate">
     <h2>Strumenti e fai da te</h2>
     <p>Trapani, utensili da lavoro, scale, compressori e attrezzi per il fai da te e i piccoli lavori in casa.</p>
+    <div class="cat-annunci" data-cat="Strumenti e fai da te"></div>
   </div>
 
   <div class="categoria" id="giardino">
     <h2>Giardino e agricoltura</h2>
     <p>Piante, vasi, semi, decespugliatori, tagliaerba e attrezzi per il giardino e la campagna.</p>
+    <div class="cat-annunci" data-cat="Giardino e agricoltura"></div>
   </div>
 
   <div class="categoria" id="nautica">
     <h2>Nautica e pesca</h2>
     <p>Barche e gommoni, motori fuoribordo, carrelli, canne da pesca e attrezzatura per il mare e la pesca.</p>
+    <div class="cat-annunci" data-cat="Nautica e pesca"></div>
   </div>
 
   <div class="categoria" id="prodotti">
     <h2>Prodotti tipici e alimentari</h2>
     <p>I sapori del territorio: olio d'oliva, vino, conserve, miele, dolci tipici e prodotti alimentari da tutta Italia.</p>
+    <div class="cat-annunci" data-cat="Prodotti tipici e alimentari"></div>
   </div>
 
   <div class="categoria" id="musica">
     <h2>Musica, libri e film</h2>
     <p>Chitarre, tastiere e altri strumenti musicali, libri nuovi e usati, vinili, CD e DVD.</p>
+    <div class="cat-annunci" data-cat="Musica, libri e film"></div>
   </div>
 
   <div class="categoria" id="bellezza">
     <h2>Bellezza e cura della persona</h2>
     <p>Profumi, cosmetici, articoli per capelli e unghie e prodotti per la cura e il benessere della persona.</p>
+    <div class="cat-annunci" data-cat="Bellezza e cura della persona"></div>
   </div>
 
   <div class="categoria" id="corsi">
     <h2>Corsi, lezioni e ripetizioni</h2>
     <p>Ripetizioni scolastiche e universitarie, lezioni di lingue e di musica, corsi di informatica e formazione di ogni tipo.</p>
+    <div class="cat-annunci" data-cat="Corsi, lezioni e ripetizioni"></div>
   </div>
 
   <div class="categoria" id="eventi">
     <h2>Eventi e cerimonie</h2>
     <p>Noleggio attrezzature per feste, tavoli e sedie, impianti audio e luci, abiti da cerimonia e servizi per matrimoni ed eventi.</p>
+    <div class="cat-annunci" data-cat="Eventi e cerimonie"></div>
   </div>
 
   <p><a class="pulsante" href="pubblica.html">Pubblica il tuo annuncio</a></p>
@@ -148,31 +183,37 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
   <div class="categoria" id="regali">
     <h2>Regali e scambio</h2>
     <p>Oggetti che regali a chi ne ha bisogno e scambi alla pari: la vetrina del riuso tra vicini. Se regali, scrivilo nel titolo: chi cerca un regalo lo vede subito.</p>
+    <div class="cat-annunci" data-cat="Regali e scambio"></div>
   </div>
 
   <div class="categoria" id="vacanza">
     <h2>Case vacanza e affitti brevi</h2>
     <p>Case vacanza, appartamenti e stanze per soggiorni brevi a Termini Imerese, Cefalù e dintorni: indica periodo, posti letto e prezzo a notte o a settimana.</p>
+    <div class="cat-annunci" data-cat="Case vacanza e affitti brevi"></div>
   </div>
 
   <div class="categoria" id="telefonia">
     <h2>Telefonia</h2>
     <p>Smartphone, cover, caricabatterie, auricolari e accessori per telefoni e tablet, nuovi o usati in buono stato.</p>
+    <div class="cat-annunci" data-cat="Telefonia"></div>
   </div>
 
   <div class="categoria" id="attrezzature">
     <h2>Attrezzature da lavoro</h2>
     <p>Attrezzature e macchinari per artigiani, negozi e piccole imprese: banchi, scaffali, registratori di cassa, utensili professionali e altro.</p>
+    <div class="cat-annunci" data-cat="Attrezzature da lavoro"></div>
   </div>
 
   <div class="categoria" id="videogiochi">
     <h2>Videogiochi e console</h2>
     <p>Console nuove e usate, videogiochi, controller e accessori da gaming, anche retro: PlayStation, Xbox, Nintendo e PC.</p>
+    <div class="cat-annunci" data-cat="Videogiochi e console"></div>
   </div>
 
   <div class="categoria" id="fotografia">
     <h2>Fotografia e video</h2>
     <p>Fotocamere, obiettivi, droni, action cam, treppiedi e attrezzatura per foto e video, per appassionati e professionisti.</p>
+    <div class="cat-annunci" data-cat="Fotografia e video"></div>
   </div>
 
 </main>
@@ -182,6 +223,7 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
   <p><a href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Pagina Facebook</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 
+<script type="module" src="annunci.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {

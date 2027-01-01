@@ -6,7 +6,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getFirestore, collection, addDoc, query, where, limit,
+  getFirestore, collection, addDoc, doc, getDoc, query, where, limit,
   getDocs, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -107,8 +107,8 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       const daMostrare = attivi ? lista : lista.slice(0, 12);
       let html = '<div class="gann-grid">';
       daMostrare.forEach((a) => {
-        html += '<div class="gann-card">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3><p class="gann-prezzo"><strong>' + esc(a.prezzo) + '</strong> · ' +
-          esc(a.zona) + '</p><p class="gann-cat">' + esc(a.categoria) + '</p></div></div>';
+        html += '<a class="gann-card gann-link" href="annuncio.html?id=' + encodeURIComponent(a.id || "") + '">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3><p class="gann-prezzo"><strong>' + esc(a.prezzo) + '</strong> · ' +
+          esc(a.zona) + '</p><p class="gann-cat">' + esc(a.categoria) + '</p></div></a>';
       });
       ultimi.innerHTML = html + "</div>";
     }
@@ -117,7 +117,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         const q = query(collection(db, "annunci"),
           where("stato", "==", "approvato"), limit(60));
         const snap = await getDocs(q);
-        snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") approvati.push(a); });
+        snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") approvati.push(Object.assign({ id: d.id }, a)); });
         ordina(approvati);
         if (!approvati.length) { nascondiUltimi(); }
         else {
@@ -128,9 +128,9 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
             if (conFoto.length) {
               let eh = '<div class="evid-grid">';
               conFoto.forEach((a) => {
-                eh += '<div class="evid-card"><span class="evid-badge">⭐ IN EVIDENZA</span><img src="' + esc(a.foto[0]) + '" alt="">' +
+                eh += '<a class="evid-card evid-link" href="annuncio.html?id=' + encodeURIComponent(a.id || "") + '"><span class="evid-badge">⭐ IN EVIDENZA</span><img src="' + esc(a.foto[0]) + '" alt="">' +
                   '<div class="evid-body"><h3>' + esc(a.titolo) + '</h3><p><strong>' + esc(a.prezzo) + '</strong> · ' +
-                  esc(a.zona) + '</p><p class="evid-cat">' + esc(a.categoria) + '</p></div></div>';
+                  esc(a.zona) + '</p><p class="evid-cat">' + esc(a.categoria) + '</p></div></a>';
               });
               ev.innerHTML = eh + "</div>";
             } else {
@@ -162,6 +162,133 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
     });
   }
 
+  // --- Pagina categorie: annunci approvati dentro ogni categoria ---
+  const contenitoriCat = document.querySelectorAll(".cat-annunci");
+  if (contenitoriCat.length) {
+    (async () => {
+      try {
+        const q = query(collection(db, "annunci"),
+          where("stato", "==", "approvato"), limit(60));
+        const snap = await getDocs(q);
+        const approvatiCat = [];
+        snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") approvatiCat.push(Object.assign({ id: d.id }, a)); });
+        ordina(approvatiCat);
+        contenitoriCat.forEach((box) => {
+          const cat = box.getAttribute("data-cat");
+          const lista = approvatiCat.filter((a) => a.categoria === cat);
+          if (!lista.length) {
+            box.innerHTML = '<p class="cat-vuota">Nessun annuncio per ora in questa categoria</p>';
+            return;
+          }
+          let html = '<div class="gann-grid">';
+          lista.forEach((a) => {
+            html += '<a class="gann-card gann-link" href="annuncio.html?id=' + encodeURIComponent(a.id || "") + '">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3><p class="gann-prezzo"><strong>' + esc(a.prezzo) + '</strong> · ' +
+              esc(a.zona) + '</p><p class="gann-cat">' + esc(a.categoria) + '</p></div></a>';
+          });
+          box.innerHTML = html + "</div>";
+        });
+      } catch (e) {
+        contenitoriCat.forEach((box) => {
+          box.innerHTML = '<p class="cat-vuota">Nessun annuncio per ora in questa categoria</p>';
+        });
+      }
+    })();
+  }
+
+  // --- Pagina annuncio: dettaglio del singolo annuncio (annuncio.html?id=...) ---
+  const dettaglio = document.getElementById("dettaglio-annuncio");
+  if (dettaglio) {
+    const idAnnuncio = new URLSearchParams(location.search).get("id") || "";
+    (async () => {
+      try {
+        if (!idAnnuncio) throw new Error("senza-id");
+        const snap = await getDoc(doc(db, "annunci", idAnnuncio));
+        if (!snap.exists()) throw new Error("non-trovato");
+        const a = snap.data();
+        if ((a.sito && a.sito !== "occasioni") || a.stato !== "approvato") throw new Error("non-disponibile");
+        document.title = (a.titolo || "Annuncio") + " — Vetrina Occasioni";
+        let html = "";
+        if (a.foto && a.foto.length) {
+          html += '<div class="dett-foto"><img id="dett-foto-grande" src="' + esc(a.foto[0]) + '" alt="Foto annuncio">';
+          if (a.foto.length > 1) {
+            html += '<div class="dett-mini">';
+            a.foto.forEach((s) => { html += '<img src="' + esc(s) + '" alt="Foto annuncio" data-foto="' + esc(s) + '">'; });
+            html += "</div>";
+          }
+          html += "</div>";
+        }
+        html += "<h1>" + esc(a.titolo) + "</h1>";
+        if (a.prezzo) html += '<p class="dett-prezzo">' + esc(a.prezzo) + "</p>";
+        const meta = [a.categoria, a.zona, a.provincia].filter(Boolean).map(esc).join(" · ");
+        if (meta) html += '<p class="dett-meta">' + meta + "</p>";
+        if (a.creato && a.creato.seconds) {
+          html += '<p class="dett-meta">Pubblicato il ' +
+            new Date(a.creato.seconds * 1000).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) + "</p>";
+        }
+        if (a.descrizione) html += '<h2>Descrizione</h2><p class="dett-descrizione">' + esc(a.descrizione) + "</p>";
+        html += '<div class="dett-contatti"><h2>Ti interessa questo annuncio?</h2>' +
+          "<p>I contatti passano dalla vetrina: scrivi su Messenger alla Pagina Facebook «Vetrina Occasioni» indicando il titolo di questo annuncio e ti mettiamo in contatto con chi lo ha pubblicato, senza esporre indirizzi e numeri in pubblico. Trattativa e scambio li gestite poi direttamente voi, in zona.</p>" +
+          '<p><a class="pulsante" href="https://www.facebook.com/profile.php?id=61597862455380" target="_blank" rel="noopener">Vai alla Pagina Facebook «Vetrina Occasioni»</a></p></div>';
+        html += '<div class="contatta-box"><button type="button" id="btn-contatta" class="pulsante">Contatta il venditore</button>' +
+          '<form id="form-contatta" class="contatta-form" style="display:none">' +
+          "<p>Scrivi la tua domanda a chi ha pubblicato questo annuncio: la vetrina gliela inoltrerà via email.</p>" +
+          '<label for="ct-nome">Il tuo nome</label><input id="ct-nome" type="text" required maxlength="80" autocomplete="name">' +
+          '<label for="ct-email">La tua email</label><input id="ct-email" type="email" required maxlength="120" autocomplete="email">' +
+          '<label for="ct-testo">Il tuo messaggio</label><textarea id="ct-testo" rows="4" required maxlength="2000"></textarea>' +
+          '<p class="nota-privacy">Privacy: la tua richiesta viene inoltrata al venditore, che potrà decidere se e come risponderti all\'indirizzo email che hai indicato. La email del venditore non viene mostrata in chiaro e nessun contatto viene pubblicato su questa pagina.</p>' +
+          '<button type="submit" class="pulsante">Invia la richiesta</button></form>' +
+          '<p id="ct-esito" class="contatta-msg" style="display:none"></p></div>';
+        html += '<p class="dett-torna"><a href="categorie.html">&larr; Vedi gli altri annunci per categoria</a> · <a href="index.html">Torna alla home</a></p>';
+        dettaglio.innerHTML = html;
+        const grande = document.getElementById("dett-foto-grande");
+        if (grande) dettaglio.querySelectorAll("[data-foto]").forEach((mini) => {
+          mini.addEventListener("click", () => { grande.src = mini.getAttribute("data-foto"); });
+        });
+        const btnContatta = document.getElementById("btn-contatta");
+        const formContatta = document.getElementById("form-contatta");
+        if (btnContatta && formContatta) {
+          btnContatta.addEventListener("click", () => {
+            formContatta.style.display = formContatta.style.display === "none" ? "block" : "none";
+          });
+          formContatta.addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            const esito = document.getElementById("ct-esito");
+            try {
+              await addDoc(collection(db, "messaggi-vetrina"), {
+                annuncioId: snap.id,
+                annuncioTitolo: a.titolo || "",
+                sito: "occasioni",
+                venditoreUid: a.uid || "",
+                venditoreEmail: a.email || "",
+                richiedenteNome: document.getElementById("ct-nome").value.trim(),
+                richiedenteEmail: document.getElementById("ct-email").value.trim(),
+                messaggio: document.getElementById("ct-testo").value.trim(),
+                stato: "nuovo",
+                creato: serverTimestamp()
+              });
+              formContatta.reset();
+              formContatta.style.display = "none";
+              btnContatta.style.display = "none";
+              if (esito) {
+                esito.textContent = "Richiesta inviata! La inoltreremo al venditore, che potrà risponderti alla email che hai indicato.";
+                esito.style.display = "block";
+              }
+            } catch (e) {
+              if (esito) {
+                esito.textContent = "Invio non riuscito: riprova tra poco.";
+                esito.style.display = "block";
+              }
+            }
+          });
+        }
+      } catch (e) {
+        dettaglio.innerHTML = '<div class="segnaposto"><p><strong>Annuncio non disponibile.</strong></p>' +
+          '<p>Questo annuncio potrebbe essere stato venduto, rimosso o non è ancora stato approvato. ' +
+          '<a href="categorie.html">Guarda gli altri annunci</a>.</p></div>';
+      }
+    })();
+  }
+
   // --- Account: i miei annunci ---
   const miei = document.getElementById("miei-annunci");
   if (miei) {
@@ -172,7 +299,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           where("uid", "==", u.uid));
         const snap = await getDocs(q);
         const mieiLista = [];
-        snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") mieiLista.push(a); });
+        snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") mieiLista.push(Object.assign({ id: d.id }, a)); });
         ordina(mieiLista);
         if (!mieiLista.length) {
           miei.innerHTML = "<p>Non hai ancora inviato annunci. <a href=\"pubblica.html\">Pubblica il primo</a>.</p>";
@@ -182,7 +309,10 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         mieiLista.forEach((a) => {
           const stato = a.stato === "approvato" ? "Pubblicato"
             : a.stato === "attesa" ? "In attesa di approvazione" : a.stato;
-          html += "<li><strong>" + esc(a.titolo) + "</strong> — " + esc(stato) + "</li>";
+          const titolo = a.stato === "approvato" && a.id
+            ? '<a href="annuncio.html?id=' + encodeURIComponent(a.id) + '"><strong>' + esc(a.titolo) + "</strong></a>"
+            : "<strong>" + esc(a.titolo) + "</strong>";
+          html += "<li>" + titolo + " — " + esc(stato) + "</li>";
         });
         miei.innerHTML = html + "</ul>";
       } catch (e) {

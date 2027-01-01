@@ -49,7 +49,7 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 
 <style>
 .voc,.voc *{box-sizing:border-box}
-.voc{position:relative;overflow:hidden;background:linear-gradient(160deg,#070d1f 0%,#101f3c 55%,#0a2547 100%);color:#eaf2ff;padding:46px 20px 58px;text-align:center}
+.voc{position:relative;overflow:hidden;background:linear-gradient(160deg,#070d1f 0%,#101f3c 55%,#0a2547 100%);color:#eaf2ff;padding:34px 20px 40px;text-align:center}
 .voc::before,.voc::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
 .voc::before{width:420px;height:420px;background:#1c5fa8;top:-140px;left:-110px;animation:vocDrift 11s ease-in-out infinite}
 .voc::after{width:380px;height:380px;background:#b35c00;bottom:-150px;right:-100px;animation:vocDrift 13s ease-in-out infinite reverse}
@@ -72,15 +72,15 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 @keyframes vocBlink{0%,100%{box-shadow:0 0 0 0 rgba(255,180,0,.55);transform:scale(1)}50%{box-shadow:0 0 26px 6px rgba(255,180,0,.75);transform:scale(1.045)}}
 .voc-btn2{display:inline-block;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:17px;padding:14px 30px;border-radius:999px;text-decoration:none;transition:background .3s ease}
 .voc-btn2:hover{background:rgba(255,255,255,.2)}
-.voc h2{margin:38px 0 8px;font-size:clamp(26px,4vw,36px);color:#fff}
-.voc-sub{color:#9db4d8;margin:0 auto 28px;max-width:640px;font-size:16px;line-height:1.55}
-.voc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1100px;text-align:left}
-.voc-card{position:relative;display:block;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-top:4px solid var(--acc);border-radius:16px;padding:20px 20px 16px;text-decoration:none;transition:box-shadow .3s ease;transform-style:preserve-3d;will-change:transform;min-width:0}
+.voc h2{margin:24px 0 6px;font-size:clamp(26px,4vw,36px);color:#fff}
+.voc-sub{color:#9db4d8;margin:0 auto 16px;max-width:640px;font-size:16px;line-height:1.55}
+.voc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;perspective:1100px;text-align:center}
+.voc-card{position:relative;display:block;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-top:3px solid var(--acc);border-radius:14px;padding:12px 10px 10px;text-decoration:none;transition:box-shadow .3s ease;transform-style:preserve-3d;will-change:transform;min-width:0;text-align:center}
 .voc-card:hover{box-shadow:0 18px 38px rgba(0,0,0,.45),0 0 22px -4px var(--acc)}
-.voc-ico{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.10);border:1.5px solid var(--acc);font-size:24px;margin-bottom:11px;box-shadow:0 0 16px -2px var(--acc)}
-.voc-card h3{margin:0 0 6px;font-size:18px;color:#fff}
-.voc-card p{margin:0 0 10px;font-size:14px;line-height:1.55;color:#a9bedd}
-.voc-go{font-size:13.5px;font-weight:800;color:var(--acc)}
+.voc-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.10);border:1.5px solid var(--acc);font-size:19px;margin-bottom:6px;box-shadow:0 0 16px -2px var(--acc)}
+.voc-card h3{margin:0 0 4px;font-size:13.5px;line-height:1.25;color:#fff}
+.voc-card p{display:none}
+.voc-go{font-size:12px;font-weight:800;color:var(--acc)}
 .voc-all{text-align:center;margin-top:22px}
 .voc-all a{color:#7dd3fc;font-weight:700}
 .voc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;position:relative}
@@ -95,8 +95,9 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 .voc-fbbtn:hover{transform:translateY(-3px)}
 .voc-anim .voc-rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .voc-anim.voc-in .voc-rev{opacity:1;transform:none}
+@media(max-width:1150px){.voc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:860px){.voc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.voc-steps{grid-template-columns:1fr}}
-@media(max-width:520px){.voc-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.voc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.voc-card{padding:10px 6px 8px}.voc-card h3{font-size:12.5px}}
 </style>
 <section class="voc" id="voc-hero">
   <div class="voc-in">
@@ -114,7 +115,7 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
       <a class="voc-btn2" href="account.html">Registrati gratis</a>
     </div>
     <h2>Categorie</h2>
-    <p class="voc-sub">Ventidue mondi da esplorare: tocca una categoria e vai dritto alle occasioni che cercavi.</p>
+    <p class="voc-sub">Ventiquattro mondi da esplorare: tocca una categoria e vai dritto alle occasioni che cercavi.</p>
     <div class="voc-grid">
       <a class="voc-card" style="--acc:#ff9f2e" href="categorie.html#casa"><span class="voc-ico">🏠</span><h3>Casa e arredamento</h3><p>Mobili, elettrodomestici e tutto per la casa.</p><span class="voc-go">Entra &rarr;</span></a>
       <a class="voc-card" style="--acc:#22d3ee" href="categorie.html#elettronica"><span class="voc-ico">📱</span><h3>Elettronica e telefoni</h3><p>Smartphone, computer, TV e tecnologia.</p><span class="voc-go">Entra &rarr;</span></a>
@@ -169,6 +170,7 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
 /* Annunci compatti stile gallery (metà misura) — regola Gianluca 26/12/2026 */
 .gann-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
 .gann-card{background:#fff;border:1px solid #e3e9f2;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(20,40,70,.07);transition:transform .25s ease,box-shadow .25s ease}
+a.gann-card{display:block;text-decoration:none;color:inherit;cursor:pointer}
 .gann-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(20,40,70,.14)}
 .gann-card .foto-annuncio{width:100%;height:96px;object-fit:cover;display:block}
 .gann-card .foto-mini{display:flex;gap:4px;padding:4px 6px 0}
@@ -181,6 +183,7 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
 <style>
 .evid-grid{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .evid-card{flex:0 0 148px;scroll-snap-align:start;position:relative;background:#fff;border:2px solid #ffb400;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(255,150,0,.15)}
+a.evid-card{display:block;text-decoration:none;color:inherit;cursor:pointer}
 .evid-card img{width:100%;height:82px;object-fit:cover;display:block}
 .evid-badge{position:absolute;top:6px;left:6px;background:linear-gradient(135deg,#ffb400,#ff7b00);color:#fff;font-weight:800;font-size:9px;padding:2px 7px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .evid-body{padding:6px 8px 8px}

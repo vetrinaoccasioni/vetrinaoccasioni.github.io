@@ -4,16 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Siti Web &amp; Social Media Manager | Sito vetrina 99€ e gestione social - Gianluca Bisesi</title>
-<meta name="description" content="Gianluca Bisesi, Siti Web & Social Media Manager: sito vetrina a 99€ una tantum con 3 email personalizzate, gestione social a 99€/mese, pacchetto completo a 150€/mese. Prezzi IVA inclusa. Termini Imerese e tutta Italia online.">
+<meta name="description" content="Gianluca Bisesi, Siti Web & Social Media Manager: sito vetrina a 99€ per sempre con 3 email personalizzate, gestione social a 99€/mese, pacchetto completo a 150€/mese. Prezzi IVA inclusa. Termini Imerese e tutta Italia online.">
 <link rel="stylesheet" href="style.css">
 <script src="firebase-config.js"></script>
   <link rel="icon" type="image/webp" href="logo.webp">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Siti Web &amp; Social Media Manager | Sito vetrina 99€ e gestione social - Gianluca Bisesi">
-  <meta property="og:description" content="Gianluca Bisesi, Siti Web &amp; Social Media Manager: sito vetrina a 99€ una tantum con 3 email personalizzate, gestione social a 99€/mese, pacchetto completo a 150€/mese. Prezzi IVA inclusa. Termini Imerese e tutta Italia online.">
+  <meta property="og:description" content="Gianluca Bisesi, Siti Web &amp; Social Media Manager: sito vetrina a 99€ per sempre con 3 email personalizzate, gestione social a 99€/mese, pacchetto completo a 150€/mese. Prezzi IVA inclusa. Termini Imerese e tutta Italia online.">
   <meta property="og:url" content="https://vetrinaoccasioni.site/vetrina2027/">
-  <meta property="og:image" content="https://vetrinaoccasioni.site/vetrina2027/logo.webp">
+  <meta property="og:image" content="https://vetrinaoccasioni.site/vetrina2027/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vetrinaoccasioni.site/vetrina2027/og-image.png">
+<style>
+/* Chat Falco lampeggiante in home — regola 25/12/2026 (siti senza lente) */
+@keyframes chatLampeggia{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(201,162,39,.45);filter:brightness(1)}50%{box-shadow:0 4px 18px rgba(0,0,0,.30),0 0 30px 10px rgba(201,162,39,.90);filter:brightness(1.14)}}
+.cf-bottone.chat-lampeggia{animation:chatLampeggia 1.6s ease-in-out infinite}
+</style>
 </head>
 <body>
 
@@ -32,7 +41,8 @@
       <a href="account.html" id="auth-link">Accedi</a>
     </nav>
   </div>
-</header>
+
+<div id="cf-top"></div></header>
 
 <section class="hero">
   <div class="container">
@@ -98,7 +108,7 @@
       <article class="offer-card">
         <p class="offer-price">99€</p>
         <h3>Solo sito vetrina</h3>
-        <p>Una tantum, IVA inclusa e regolare fattura. Incluse 3 email personalizzate con il dominio della tua attività.</p>
+        <p>Per sempre, IVA inclusa e regolare fattura. Incluse 3 email personalizzate con il dominio della tua attività.</p>
       </article>
       <article class="offer-card">
         <p class="offer-price">99€<span class="offer-per">/mese</span></p>
@@ -114,7 +124,7 @@
 
     <div class="promo-banner">
       <h3>Offerta in evidenza: pacchetto email marketing</h3>
-      <p><strong>5.000 invii al mese + gestione newsletter a 30€/mese</strong> — offerta valida fino al 31/12/2026.</p>
+      <p><strong>Offerta di benvenuto 2027: 5.000 invii al mese + gestione newsletter a 29,99€/mese</strong>.</p>
       <a class="btn btn-primary" href="#contatti">Chiedi informazioni</a>
     </div>
   </div>
@@ -191,5 +201,10 @@
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
 </div>
 <script data-goatcounter="https://vetrinaoccasioni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="chat-falco.js" defer></script>
+<script>
+/* Chat Falco: pulsante in alto ben visibile e lampeggiante — regola 25/12/2026 */
+(function(){var slot=document.getElementById('cf-top');var n=0;var t=setInterval(function(){var b=document.querySelector('.cf-blocco');if(b){if(slot){slot.appendChild(b);}var btn=b.querySelector('.cf-bottone');if(btn){btn.classList.add('chat-lampeggia');}clearInterval(t);}else if(++n>40){clearInterval(t);}},200);})();
+</script>
 </body>
 </html>

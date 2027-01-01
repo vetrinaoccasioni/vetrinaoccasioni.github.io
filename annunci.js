@@ -32,11 +32,14 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
   }
 
   function fotoHtml(a) {
-    if (!a.foto || !a.foto.length) return "";
-    let h = '<img class="foto-annuncio" src="' + a.foto[0] + '" alt="Foto annuncio">';
-    if (a.foto.length > 1) {
+    // Tollera anche il caso (dati inseriti a mano) in cui "foto" non sia un
+    // elenco ma una singola stringa: la si tratta come una sola foto.
+    const foto = Array.isArray(a.foto) ? a.foto : (a.foto ? [a.foto] : []);
+    if (!foto.length) return "";
+    let h = '<img class="foto-annuncio" src="' + foto[0] + '" alt="Foto annuncio">';
+    if (foto.length > 1) {
       h += '<div class="foto-mini">';
-      a.foto.slice(1).forEach((s) => { h += '<img src="' + s + '" alt="Foto annuncio">'; });
+      foto.slice(1).forEach((s) => { h += '<img src="' + s + '" alt="Foto annuncio">'; });
       h += "</div>";
     }
     return h;
@@ -120,36 +123,47 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       });
       ultimi.innerHTML = html + "</div>";
     }
-    (async () => {
-      try {
-        const q = query(collection(db, "annunci"),
-          where("stato", "==", "approvato"), limit(60));
-        const snap = await getDocs(q);
-        snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") approvati.push(Object.assign({ id: d.id }, a)); });
-        ordina(approvati);
-        if (!approvati.length) { nascondiUltimi(); }
-        else {
-          mostraUltimi();
-          const ev = document.getElementById("in-evidenza");
-          if (ev) {
-            const conFoto = approvati.filter((a) => a.foto && a.foto.length).slice(0, 12);
-            if (conFoto.length) {
-              let eh = '<div class="evid-grid">';
-              conFoto.forEach((a) => {
-                eh += '<a class="evid-card evid-link" href="annuncio.html?id=' + encodeURIComponent(a.id || "") + '"><span class="evid-badge">⭐ IN EVIDENZA</span><img src="' + esc(a.foto[0]) + '" alt="">' +
-                  '<div class="evid-body"><h3>' + esc(a.titolo) + '</h3><p><strong>' + esc(a.prezzo) + '</strong> · ' +
-                  esc(a.zona) + '</p><p class="evid-cat">' + esc(a.categoria) + '</p></div></a>';
-              });
-              ev.innerHTML = eh + "</div>";
-            } else {
-              const sec = document.getElementById("sezione-evidenza");
-              if (sec) sec.style.display = "none";
-            }
-          }
-        }
-      } catch (e) {
-        nascondiUltimi();
+    // Evidenza e Ultimi annunci si disegnano in modo INDIPENDENTE: un errore
+    // in una sezione non deve mai impedire il disegno dell'altra (prima
+    // condividevano lo stesso try/catch e un errore in mostraUltimi faceva
+    // sparire dal disegno anche l'evidenza, o viceversa).
+    function disegnaEvidenza() {
+      const ev = document.getElementById("in-evidenza");
+      if (!ev) return;
+      const conFoto = approvati.filter((a) => a.foto && a.foto.length).slice(0, 12);
+      if (conFoto.length) {
+        let eh = '<div class="evid-grid">';
+        conFoto.forEach((a) => {
+          const primaFoto = Array.isArray(a.foto) ? a.foto[0] : a.foto;
+          eh += '<a class="evid-card evid-link" href="annuncio.html?id=' + encodeURIComponent(a.id || "") + '"><span class="evid-badge">⭐ IN EVIDENZA</span><img src="' + esc(primaFoto) + '" alt="">' +
+            '<div class="evid-body"><h3>' + esc(a.titolo) + '</h3><p><strong>' + esc(a.prezzo) + '</strong> · ' +
+            esc(a.zona) + '</p><p class="evid-cat">' + esc(a.categoria) + '</p></div></a>';
+        });
+        ev.innerHTML = eh + "</div>";
+      } else {
+        const sec = document.getElementById("sezione-evidenza");
+        if (sec) sec.style.display = "none";
       }
+    }
+    (async () => {
+      let snap = null;
+      // Un tentativo in più: un errore momentaneo di rete/Firestore non deve
+      // lasciare la home senza annunci.
+      for (let tentativo = 0; tentativo < 2 && !snap; tentativo++) {
+        try {
+          const q = query(collection(db, "annunci"),
+            where("stato", "==", "approvato"), limit(60));
+          snap = await getDocs(q);
+        } catch (e) {
+          if (tentativo === 0) await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
+      if (!snap) { nascondiUltimi(); return; }
+      snap.forEach((d) => { const a = d.data(); if (!a.sito || a.sito === "occasioni") approvati.push(Object.assign({ id: d.id }, a)); });
+      ordina(approvati);
+      if (!approvati.length) { nascondiUltimi(); return; }
+      try { disegnaEvidenza(); } catch (e) { /* evidenza ko: gli ultimi annunci si disegnano lo stesso */ }
+      try { mostraUltimi(); } catch (e) { /* ultimi ko: l'evidenza resta visibile */ }
     })();
     ["filtro-testo", "filtro-categoria", "filtro-provincia", "filtro-data", "filtro-prezzo", "filtro-ordina", "filtro-foto"].forEach((id) => {
       const e = document.getElementById(id);

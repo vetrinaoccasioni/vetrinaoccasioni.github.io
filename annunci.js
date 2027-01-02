@@ -247,6 +247,37 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           html += '<p class="dett-meta">Pubblicato il ' +
             new Date(a.creato.seconds * 1000).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) + "</p>";
         }
+        // --- Compra subito con PayPal: SOLO per gli annunci di Gianluca
+        // (venditore = uno dei suoi account). Per gli annunci di altri
+        // venditori resta solo la chat, nessun pagamento verso terzi.
+        // Spedizione Italia +5,00 € come voce a parte (regola VENDI
+        // 02/01/2027), salvo annunci con spedizione già inclusa nel prezzo.
+        const EMAIL_SUOI = ["gianlucabisesi01@gmail.com", "bisesigianluca2@gmail.com", "bisgia1976@gmail.com", "gianlucabisesi6@gmail.com", "contatti@vetrina2027.it"];
+        const prezzoTxtC = String(a.prezzo || "");
+        const prezzoMatchC = prezzoTxtC.replace(/\./g, "").replace(",", ".").match(/\d+(\.\d+)?/);
+        const prezzoValC = prezzoMatchC ? parseFloat(prezzoMatchC[0]) : null;
+        if (EMAIL_SUOI.indexOf(String(a.email || "").toLowerCase()) >= 0 && prezzoValC && prezzoValC > 0) {
+          const fmtC = (n) => n.toFixed(2).replace(".", ",") + " €";
+          const spedInclusaC = /spedizione inclusa/i.test(prezzoTxtC + " " + String(a.descrizione || ""));
+          const spedC = spedInclusaC ? 0 : 5;
+          const totaleC = prezzoValC + spedC;
+          html += '<div class="dett-compra"><h2>🛒 Compra subito</h2>' +
+            '<p class="riga"><span>Prezzo</span><span>' + fmtC(prezzoValC) + "</span></p>" +
+            '<p class="riga"><span>Spedizione in Italia</span><span>' + (spedInclusaC ? "Inclusa" : fmtC(spedC)) + "</span></p>" +
+            '<p class="riga totale"><span>Totale</span><span>' + fmtC(totaleC) + "</span></p>" +
+            '<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">' +
+            '<input type="hidden" name="cmd" value="_xclick">' +
+            '<input type="hidden" name="business" value="Giuliame1975@libero.it">' +
+            '<input type="hidden" name="item_name" value="' + esc(String(a.titolo || "Articolo").slice(0, 120)) + '">' +
+            '<input type="hidden" name="amount" value="' + prezzoValC.toFixed(2) + '">' +
+            (spedC ? '<input type="hidden" name="shipping" value="' + spedC.toFixed(2) + '">' : "") +
+            '<input type="hidden" name="currency_code" value="EUR">' +
+            '<input type="hidden" name="lc" value="IT">' +
+            '<input type="hidden" name="no_shipping" value="2">' +
+            '<input type="hidden" name="return" value="https://vetrinaoccasioni.site/">' +
+            '<button type="submit" class="dett-compra-btn">💳 Compra subito con PayPal — ' + fmtC(totaleC) + "</button></form>" +
+            '<p class="nota">Pagamento protetto dalla Garanzia Acquirenti PayPal. Preferisci il ritiro di persona in zona? Scrivici nella chat qui sotto per accordarci.</p></div>';
+        }
         if (a.descrizione) html += '<h2>Descrizione</h2><p class="dett-descrizione">' + esc(a.descrizione) + "</p>";
         html += '<div class="dett-contatti"><h2>Ti interessa questo annuncio?</h2>' +
           "<p>I contatti passano dalla vetrina: se sei iscritto, usa la chat qui sotto per scrivere direttamente a chi ha pubblicato l'annuncio, senza esporre indirizzi e numeri in pubblico. Altrimenti scrivi su Messenger alla Pagina Facebook «Vetrina Occasioni» indicando il titolo di questo annuncio. Trattativa e scambio li gestite poi direttamente voi, in zona.</p>" +
